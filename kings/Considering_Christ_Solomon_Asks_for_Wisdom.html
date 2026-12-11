@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solomon Asks for Wisdom | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.map{position:relative;min-height:220px;border:1px solid var(--line);border-radius:8px;background:#ede9d9}
+.map button,.north{position:absolute}
+.north{right:10px;top:5px;font-weight:700}
+.map [data-place="jerusalem"]{right:6%;top:62%}
+.map [data-place="gibeon"]{left:6%;top:16%}
+.direction{position:absolute;left:44%;top:42%;font-size:2rem;line-height:1;color:#326650}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+.place-note{margin-top:.65em}
+details{margin-top:12px}
+summary{font-weight:700;cursor:pointer}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Solomon Asks for Wisdom</h1>
+<p class="era">1 Kings 3 · Solomon’s early reign · Exact year open</p>
+</header>
+<nav class="controls" aria-label="Chapter scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">1 Kings 3:1–3</p>
+<h2 id="scene-title">Solomon makes an alliance with Egypt</h2>
+<p id="scene-text">Solomon marries Pharaoh’s daughter and brings her to the City of David. The building projects include his palace, Yahweh’s house, and Jerusalem’s wall. Kings says Solomon loves Yahweh and follows David’s ways, while also naming his sacrifices at the high places.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=1+Kings+3%3A1-3&amp;version=WEB">Read 1 Kings 3:1–3 (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<aside class="panel context" aria-labelledby="map-title">
+<h2 id="map-title">Gibeon and Jerusalem</h2>
+<div class="map" role="group" aria-label="Schematic map, north up. Gibeon lies northwest of Jerusalem.">
+<span class="north" aria-hidden="true">N ↑</span>
+<button type="button" data-place="gibeon" aria-pressed="false">Gibeon</button>
+<button type="button" data-place="jerusalem" aria-pressed="false">Jerusalem</button>
+<span class="direction" id="return-direction" aria-hidden="true" hidden>↘</span>
+</div>
+<p class="place-note" id="place-note" aria-live="polite"></p>
+<p class="muted">Approximate placement and direction. Solomon’s exact road stays open.</p>
+<p><a href="https://www.kontextbibel.com/en/read/bsb/1ki/3/">Place references for 1 Kings 3</a></p>
+<details>
+<summary>Where were the tent and the ark?</summary>
+<dl>
+<dt>Gibeon</dt><dd>The Tent of Meeting and the bronze altar were here.</dd>
+<dt>Jerusalem</dt><dd>David had brought the ark to Jerusalem and pitched a tent for it.</dd>
+</dl>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+1%3A3-6&amp;version=WEB">Read 2 Chronicles 1:3–6</a></p>
+</details>
+</aside>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Solomons_Kingdom_Is_Established.html">Previous chapter · Solomon’s Kingdom Is Established</a>
+<a rel="next" href="Considering_Christ_Solomons_Officials_and_Kingdom.html">Next chapter · Solomon’s Officials and Kingdom</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+4&amp;version=WEB">Next reading · Solomon’s officials and kingdom (1 Kings 4)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "alliance-and-building",
+    "verses": "1–3",
+    "title": "Solomon makes an alliance with Egypt",
+    "text": "Solomon marries Pharaoh’s daughter and brings her to the City of David. The building projects include his palace, Yahweh’s house, and Jerusalem’s wall. Kings says Solomon loves Yahweh and follows David’s ways, while also naming his sacrifices at the high places.",
+    "comparison": "1 Kings 9:15–16, 24",
+    "place": "jerusalem"
+  },
+  {
+    "id": "solomon-goes-to-gibeon",
+    "verses": "4–5",
+    "title": "Yahweh appears to Solomon at Gibeon",
+    "text": "Solomon goes to Gibeon, the great high place, to sacrifice. That night Yahweh appears to him in a dream and invites Solomon to ask what he wants God to give him.",
+    "comparison": "2 Chronicles 1:3–7",
+    "place": "gibeon"
+  },
+  {
+    "id": "an-understanding-heart",
+    "verses": "6–9",
+    "title": "Solomon asks for an understanding heart",
+    "text": "Solomon remembers Yahweh’s kindness to David. He says he lacks the experience to lead so many people. He asks for “an understanding heart” so he can judge Yahweh’s people and tell good from evil.",
+    "comparison": "2 Chronicles 1:8–10",
+    "place": "gibeon"
+  },
+  {
+    "id": "yahweh-answers",
+    "verses": "10–14",
+    "title": "Yahweh grants wisdom, riches, and honor",
+    "text": "Yahweh is pleased that Solomon asks for wisdom to judge. He grants him a wise heart, adds riches and honor, and promises a longer life if Solomon keeps his commands and walks in his ways.",
+    "comparison": "2 Chronicles 1:11–12",
+    "place": "gibeon"
+  },
+  {
+    "id": "back-before-the-ark",
+    "verses": "15",
+    "title": "Solomon returns to Jerusalem",
+    "text": "Solomon wakes and returns from Gibeon to Jerusalem. He stands before the ark of Yahweh’s covenant, offers burnt offerings and peace offerings, and gives a feast for his servants.",
+    "comparison": "2 Chronicles 1:13",
+    "place": "return"
+  },
+  {
+    "id": "two-women-bring-a-case",
+    "verses": "16–22",
+    "title": "Two women bring a case before Solomon",
+    "text": "Two women who live in the same house each claim to be the mother of a living child. One says the other woman’s baby died and that the children were switched during the night. The other woman disputes her account.",
+    "comparison": "",
+    "place": "court"
+  },
+  {
+    "id": "solomon-hears-their-answers",
+    "verses": "23–26",
+    "title": "The women answer Solomon differently",
+    "text": "Solomon restates the two claims and calls for a sword. When he orders the child divided, the child’s mother asks him to give the baby to the other woman so he will live. The other woman agrees to the division.",
+    "comparison": "",
+    "place": "court"
+  },
+  {
+    "id": "wisdom-to-do-justice",
+    "verses": "27–28",
+    "title": "Israel hears Solomon’s judgment",
+    "text": "Solomon gives the living child to the woman who pleaded for his life and identifies her as his mother. Israel hears the judgment and sees that God has given Solomon wisdom to do justice.",
+    "comparison": "1 Kings 3:8–12",
+    "place": "court"
+  }
+];
+const placeNotes = {
+  jerusalem: 'Solomon brings Pharaoh’s daughter to the City of David. The temple has yet to be built.',
+  gibeon: 'Solomon offers sacrifices at Gibeon, northwest of Jerusalem. Chronicles places the Tent of Meeting and bronze altar here.',
+  return: 'Solomon travels from Gibeon back to Jerusalem and stands before the ark. The arrow shows the general direction.',
+  court: 'The women stand before Solomon. The map gives Jerusalem as context and leaves the specific place of the hearing open.'
+};
+const placeButtons = document.querySelectorAll('[data-place]');
+
+function selectPlace(place) {
+  get('place-note').textContent = placeNotes[place];
+  const activePlace = place === 'return' || place === 'court' ? 'jerusalem' : place;
+  for (const button of placeButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.place === activePlace));
+  }
+}
+for (const button of placeButtons) {
+  button.addEventListener('click', () => selectPlace(button.dataset.place));
+}
+const get = id => document.getElementById(id);
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-1-kings-3-wisdom-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = '1 Kings 3:' + scene.verses;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  selectPlace(scene.place);
+  get('return-direction').hidden = scene.place !== 'return';
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

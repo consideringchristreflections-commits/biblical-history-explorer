@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elijah and Elisha Cross the Jordan | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.approx-pin{fill:none;stroke:#777466;stroke-width:2;stroke-dasharray:3 3}
+.scene-place .approx-pin{stroke:#833c2a}
+.selected-place .approx-pin{stroke:#124e43;stroke-width:3}
+.area-bracket{fill:none;stroke:#777466;stroke-width:2}
+.scene-place .area-bracket{stroke:#833c2a}
+.selected-place .area-bracket{stroke:#124e43;stroke-width:3}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Elijah and Elisha Cross the Jordan</h1>
+<p class="era">2 Kings 2 · Israel’s northern kingdom · The year of this journey stays open.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 2:1–3</p>
+<h2 id="scene-title">Elijah and Elisha leave Gilgal for Bethel</h2>
+<p id="scene-text">Yahweh is about to take Elijah away. Elijah asks Elisha to stay at Gilgal, but Elisha swears he will stay with him. At Bethel, a group of prophets asks Elisha if he knows Yahweh will take away his master that day.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+2%3A1-3&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 460 360" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">From Gilgal to the Jordan, then Carmel and Samaria</title>
+<desc id="map-description">North is up. A proposed location for Gilgal is north of Bethel. Jericho is east of Bethel, just west of the Jordan. Mount Carmel is northwest of Samaria. Dashed arrows show general directions. The Jordan crossing is shown in the region near Jericho.</desc>
+<defs>
+<marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker>
+</defs>
+<rect width="460" height="360" rx="9" fill="#f3ead5"/>
+<path d="M0 0H116Q105 50 76 104Q56 141 44 188Q28 229 17 300L8 360H0Z" fill="#cfe4e9"/>
+<path d="M318 0Q309 35 316 66Q326 95 317 136T317 201Q311 218 319 244T315 313" class="map-river"/>
+<path d="M307 307Q321 300 327 319L331 360H300Q298 330 307 307Z" fill="#b9d8e1" stroke="#5c8490"/>
+<text x="8" y="36" class="map-water"><tspan x="8">Med.</tspan><tspan x="8" dy="18">Sea</tspan></text>
+<text x="329" y="106" class="map-water">Jordan River</text>
+<text x="294" y="341" text-anchor="end" class="map-water">Dead Sea</text>
+<text x="413" y="31" class="map-north">N ↑</text>
+<g aria-hidden="true">
+<path data-movement="bethel-out" class="travel-arrow" d="M152 185L164 219" hidden/>
+<path data-movement="jericho-out" class="travel-arrow" d="M178 235L239 255" hidden/>
+<path data-movement="cross-east" class="travel-arrow" d="M260 262Q274 270 291 270H347" hidden/>
+<path data-movement="cross-west" class="travel-arrow" d="M347 270H281" hidden/>
+<path data-movement="bethel-return" class="travel-arrow" d="M240 255L180 235" hidden/>
+<path data-movement="carmel-samaria" class="travel-arrow" d="M162 219L111 74" hidden/>
+<path data-movement="carmel-samaria" class="travel-arrow" d="M117 71L162 104" hidden/>
+</g>
+<g data-point="carmel"><ellipse cx="105" cy="59" rx="14" ry="8" transform="rotate(30 105 59)" class="approx-pin"/><text x="125" y="55">Mount Carmel</text></g>
+<g data-point="samaria"><circle cx="173" cy="112" r="5" class="map-pin"/><text x="184" y="116">Samaria</text><text class="map-person" data-person-at="samaria" x="184" y="134" hidden></text></g>
+<g data-point="gilgal"><circle cx="149" cy="171" r="10" class="approx-pin"/><text x="163" y="169">Gilgal?</text></g>
+<g data-point="bethel"><circle cx="168" cy="231" r="5" class="map-pin"/><text x="155" y="235" text-anchor="end">Bethel</text><text class="map-person" data-person-at="bethel" x="155" y="253" text-anchor="end" hidden></text></g>
+<g data-point="jericho"><circle cx="252" cy="259" r="5" class="map-pin"/><text x="248" y="250" text-anchor="end">Jericho</text><text class="map-person" data-person-at="jericho" x="243" y="278" text-anchor="end" hidden></text></g>
+<g data-point="jordan"><ellipse cx="317" cy="270" rx="12" ry="26" class="approx-pin"/><text x="303" y="313" text-anchor="end">Crossing area</text></g>
+<g data-point="east"><path d="M355 245h-7v47h7" class="area-bracket"/><text x="359" y="249">East side</text><text class="map-person" data-person-at="east" x="359" y="269" hidden></text></g>
+</svg>
+<p class="muted map-caption">Dashed arrows · general travel directions<br>Gilgal and the Jordan crossing are approximate.</p>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Place sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI02.htm">The names and order of the stops in 2 Kings 2</a></li>
+<li><a href="https://classic.biblegateway.com/resources/encyclopedia-of-the-bible/Gilgal">Places called Gilgal and the proposed site for this journey</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">What is a double portion?</h2>
+<p>In Israel’s law, a firstborn son received a double share of the inheritance. That may help explain Elisha’s choice of words when he asks for a double portion of Elijah’s spirit. Watch what the prophets at Jericho say after he crosses back.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=Deuteronomy+21%3A17%3B+2+Kings+2%3A9-15&amp;version=WEB">Compare Deuteronomy 21:17 with 2 Kings 2:9–15</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Ahaziah_and_Elijah.html">Previous chapter · Ahaziah and Elijah</a>
+<a rel="next" href="Considering_Christ_Three_Kings_Against_Moab.html">Next chapter · Three Kings Against Moab</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+3&amp;version=WEB">Next reading · Three kings go to Moab (2 Kings 3)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "gilgal-to-bethel",
+    "passage": "2 Kings 2:1–3",
+    "title": "Elijah and Elisha leave Gilgal for Bethel",
+    "text": "Yahweh is about to take Elijah away. Elijah asks Elisha to stay at Gilgal, but Elisha swears he will stay with him. At Bethel, a group of prophets asks Elisha if he knows Yahweh will take away his master that day.",
+    "places": [
+      "gilgal",
+      "bethel"
+    ],
+    "movement": "bethel-out",
+    "note": "Gilgal begins the journey. The map shows a proposed location north of Bethel. The site and road stay open.",
+    "people": {
+      "bethel": "Elijah, Elisha"
+    }
+  },
+  {
+    "id": "bethel-to-jericho",
+    "passage": "2 Kings 2:4–5",
+    "title": "Elisha stays with Elijah to Jericho",
+    "text": "Elijah says Yahweh has sent him to Jericho. Again Elisha refuses to leave him. At Jericho a second group of prophets asks whether Elisha knows what Yahweh is about to do. He says he knows and asks them to be quiet.",
+    "places": [
+      "bethel",
+      "jericho"
+    ],
+    "movement": "jericho-out",
+    "note": "They go from the hill country at Bethel east toward Jericho in the Jordan Valley.",
+    "people": {
+      "jericho": "Elijah, Elisha"
+    }
+  },
+  {
+    "id": "the-two-cross-east",
+    "passage": "2 Kings 2:6–8",
+    "title": "Elijah and Elisha cross together",
+    "text": "Elisha stays with Elijah a third time. Fifty men from the group of prophets watch from a distance. At the Jordan, Elijah rolls up his cloak and strikes the water. It divides, and both men cross on dry ground.",
+    "places": [
+      "jericho",
+      "jordan",
+      "east"
+    ],
+    "movement": "cross-east",
+    "note": "From Jericho the two cross the Jordan from west to east. The exact crossing place stays open.",
+    "people": {
+      "east": "Elijah, Elisha"
+    }
+  },
+  {
+    "id": "a-double-portion",
+    "passage": "2 Kings 2:9–10",
+    "title": "Elisha asks for a double portion",
+    "text": "Across the Jordan, Elijah asks what he can do for Elisha before he is taken away. Elisha asks for a double portion of Elijah’s spirit. Elijah calls it a hard thing and says the request will be granted if Elisha sees him being taken.",
+    "comparison": "Deuteronomy 21:17",
+    "places": [
+      "east"
+    ],
+    "note": "The conversation follows the crossing, on the east side of the Jordan.",
+    "people": {
+      "east": "Elijah, Elisha"
+    }
+  },
+  {
+    "id": "elijah-goes-up",
+    "passage": "2 Kings 2:11–12",
+    "title": "Elijah goes up in a whirlwind",
+    "text": "As the two walk and talk, a chariot and horses of fire separate them. Elijah goes up in a whirlwind. Elisha sees it, calls out to him as “my father,” and tears his clothes.",
+    "places": [
+      "east"
+    ],
+    "note": "This happens after they cross the river. The chapter leaves the exact place open.",
+    "people": {
+      "east": "Elijah, Elisha"
+    }
+  },
+  {
+    "id": "elisha-crosses-west",
+    "passage": "2 Kings 2:13–14",
+    "title": "Elisha picks up the cloak and crosses back",
+    "text": "Elisha picks up Elijah’s cloak and returns to the riverbank. He strikes the water and asks where Yahweh, the God of Elijah, is. The water divides and Elisha crosses.",
+    "comparison": "2 Kings 2:6–8",
+    "places": [
+      "east",
+      "jordan"
+    ],
+    "movement": "cross-west",
+    "note": "Elisha crosses from east to west. The arrow shows the direction across the river near Jericho.",
+    "people": {}
+  },
+  {
+    "id": "the-prophets-recognize-elisha",
+    "passage": "2 Kings 2:15–18",
+    "title": "The prophets recognize Elisha",
+    "text": "The prophets at Jericho see Elisha and say Elijah’s spirit rests on him. They urge him to let them look for Elijah. Fifty men search for three days and find no trace of him.",
+    "places": [
+      "jericho"
+    ],
+    "note": "Elisha stays in Jericho while the men search. The chapter leaves the search area open.",
+    "people": {
+      "jericho": "Elisha"
+    }
+  },
+  {
+    "id": "jerichos-water",
+    "passage": "2 Kings 2:19–22",
+    "title": "Yahweh heals Jericho’s water",
+    "text": "The people of Jericho tell Elisha that their city is well situated but its water is bad. Elisha goes to the spring with a new bowl containing salt. There he announces Yahweh’s word that the water has been healed.",
+    "places": [
+      "jericho"
+    ],
+    "note": "The scene is at Jericho’s spring. The map marks the city.",
+    "people": {
+      "jericho": "Elisha"
+    }
+  },
+  {
+    "id": "back-toward-bethel",
+    "passage": "2 Kings 2:23–24",
+    "title": "Elisha is mocked on the way to Bethel",
+    "text": "Elisha goes up toward Bethel. A group of youths comes out of the town and mocks him. He curses them in Yahweh’s name, and two bears come out of the woods and maul forty-two of them.",
+    "places": [
+      "jericho",
+      "bethel"
+    ],
+    "movement": "bethel-return",
+    "note": "The encounter takes place on the way up to Bethel. The exact spot stays open.",
+    "people": {}
+  },
+  {
+    "id": "carmel-and-samaria",
+    "passage": "2 Kings 2:25",
+    "title": "Elisha goes to Carmel and then to Samaria",
+    "text": "From the Bethel area, Elisha goes to Mount Carmel. From Carmel he returns to Samaria. The next chapter brings him into the story of Israel’s campaign against Moab.",
+    "comparison": "2 Kings 3:11–12",
+    "places": [
+      "bethel",
+      "carmel",
+      "samaria"
+    ],
+    "movement": "carmel-samaria",
+    "note": "The two arrows follow the order Kings gives. The roads and Elisha’s exact stop on Carmel stay open.",
+    "people": {
+      "samaria": "Elisha"
+    }
+  }
+];
+
+const placeInfo = {
+  "gilgal": [
+    "Gilgal (proposed area)",
+    "A proposed identification is near modern Jiljiliah, north of Bethel. Several places in Scripture are called Gilgal."
+  ],
+  "bethel": [
+    "Bethel",
+    "The hill-country town where one group of prophets speaks to Elisha. He later goes back toward it from Jericho."
+  ],
+  "jericho": [
+    "Jericho",
+    "The town west of the Jordan where the prophets recognize Elisha and the water is healed."
+  ],
+  "jordan": [
+    "Jordan crossing area",
+    "The chapter gives the river and the setting near Jericho. The exact place where they crossed stays open."
+  ],
+  "east": [
+    "East side of the Jordan",
+    "Elisha asks for a double portion after they cross. Elijah is taken before Elisha returns to the river."
+  ],
+  "carmel": [
+    "Mount Carmel",
+    "Elisha goes to Mount Carmel after Bethel. Kings leaves his exact stop in the range open."
+  ],
+  "samaria": [
+    "Samaria",
+    "The northern capital is the last named destination in the chapter."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {Elijah: 'israel', Elisha: 'israel'};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-elijah-and-elisha-cross-the-jordan-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

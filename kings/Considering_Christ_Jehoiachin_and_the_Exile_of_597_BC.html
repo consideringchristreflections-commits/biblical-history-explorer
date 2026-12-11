@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jehoiachin and the Exile of 597 BC | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+[data-realm="babylon"]{--realm-color:#7b3d53}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.reigns p{flex:1 1 160px;background:var(--paper);border-left:4px solid var(--judah);margin:0;padding:7px 9px}
+.region-wash{fill:#d4a657;fill-opacity:.24;stroke:#9b7b4b;stroke-dasharray:4 3}
+.scene-place .region-wash{fill-opacity:.44}
+.selected-place .region-wash{stroke:#124e43;stroke-width:2}
+.milestones dt{font-weight:750}
+.milestones dd{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Jehoiachin and the Exile of 597 BC</h1>
+<p class="era">2 Kings 24 · Jeremiah 24 and 29 · Ezekiel 1</p>
+<div class="reigns" aria-label="Dates at the transition">
+<p><strong>Jehoiachin’s reign</strong> · c. 598–597 BC, about three months</p>
+<p><strong>Deportation to Babylon</strong> · 597 BC</p>
+<p><strong>Ezekiel’s vision at Chebar</strong> · c. 593 BC</p>
+</div>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="era" id="scene-date">c. 598–597 BC · about three months</p>
+<p class="passage" id="passage">2 Kings 24:6–9</p>
+<h2 id="scene-title">Jehoiachin succeeds his father</h2>
+<p id="scene-text">Jehoiachin, the son of Jehoiakim and grandson of Josiah, becomes king in Jerusalem. Kings gives his age as eighteen and names his mother, Nehushta daughter of Elnathan. His reign lasts about three months.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?version=WEB&amp;search=2%20Kings%2024%3A6-9">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 420 305" role="img" aria-labelledby="map-title map-description">
+<title id="map-title">Jerusalem, Babylon, and the Chebar area</title>
+<desc id="map-description">North is up. Babylon is east of Jerusalem. The Chebar canal area is shaded southeast of Babylon. Positions are approximate.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M0 0H148Q145 49 104 84Q96 109 88 148Q81 198 22 210L0 203Z" fill="#cfe4e9"/>
+<path d="M168 0Q177 28 172 60Q164 81 198 101Q247 122 276 146Q315 174 326 212Q332 229 371 246Q401 267 420 271" class="water-line"/>
+<path d="M249 0Q270 38 287 72Q291 116 327 139Q355 169 361 207Q370 236 420 267" class="water-line"/>
+<text x="13" y="69" class="water-label"><tspan x="13">Mediterranean</tspan><tspan x="13" dy="17">Sea</tspan></text>
+<text x="200" y="129" class="water-label">Euphrates</text>
+<text x="323" y="115" class="water-label">Tigris</text>
+<text x="375" y="25">N ↑</text>
+<g data-point="jerusalem"><circle cx="112" cy="198" r="5" class="city-pin"/><text x="99" y="197" text-anchor="end">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="122" y="219" hidden></text></g>
+<g data-point="babylon"><circle cx="321" cy="193" r="5" class="city-pin"/><text x="307" y="190" text-anchor="end">Babylon</text><text class="map-person" data-person-at="babylon" x="308" y="211" text-anchor="end" hidden></text></g>
+<g data-point="chebar"><ellipse cx="365" cy="240" rx="22" ry="14" class="region-wash"/><text x="351" y="263" text-anchor="end">Chebar area</text><text class="map-person" data-person-at="chebar" x="351" y="282" text-anchor="end" hidden></text></g>
+</svg>
+<p class="muted map-caption">Approximate locations. The shaded area marks the likely region of the Chebar canal.</p>
+<div class="local-places" aria-label="Settings in Jerusalem">
+<p data-point="temple" hidden><strong>Yahweh’s house</strong> · The Temple in Jerusalem</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">Judah</span><span data-realm="babylon">Babylon</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and history sources</summary>
+<ul>
+<li><a href="https://ebible.org/eng-web/2KI24.htm">2 Kings 24 · Siege, exile, and Zedekiah</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=Jeremiah+24%3B+Jeremiah+29%3A1-14&amp;version=WEB">Jeremiah’s vision and letter</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=Ezekiel+1%3A1-3&amp;version=NABRE">Ezekiel 1:1–3 and notes on the date and canal</a></li>
+<li><a href="https://cojs.org/the_babylonian_chronicle_-chronicle_5-_nebuchadnezzar_besieges_jerusalem-_597_bce/">Babylonian Chronicle account of the capture</a></li>
+</ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Two kings and two prophets</h2>
+<dl class="milestones">
+<dt>Jerusalem</dt><dd>Zedekiah reigns. Jeremiah speaks in Judah and sends a letter to the exiles.</dd>
+<dt>Babylonia</dt><dd>Jehoiachin is in exile. Ezekiel receives Yahweh’s word among the exiles at Chebar.</dd>
+</dl>
+<details><summary>Jehoiachin, Jeconiah, and Coniah</summary>
+<p>These are names for the same king. Kings calls him Jehoiachin. Jeremiah 24 calls him Jeconiah, and Jeremiah 22 calls him Coniah.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Kings+24%3A8%3B+Jeremiah+24%3A1%3B+Jeremiah+22%3A24&amp;version=WEB">Compare the names</a></p>
+</details>
+<details><summary>Age and length of reign</summary>
+<p>Kings gives eighteen years of age and three months on the throne. Chronicles gives three months and ten days. In Chronicles, manuscript readings differ between eight and eighteen.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Kings+24%3A8%2C2+Chronicles+36%3A9&amp;version=NASB">Compare Kings, Chronicles, and the translation note</a></p>
+</details>
+<details><summary>How do we date the capture?</summary>
+<p>The Babylonian Chronicle records Nebuchadnezzar taking the city of Judah and its king, then appointing another king. Its date places the capture in 597 BC. Jeremiah 24 and 29 both refer back to that deportation. Their exact dates relative to each other are open.</p>
+</details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Jehoiakim_Jeremiah_and_the_Burned_Scroll.html">Previous chapter · Jehoiakim, Jeremiah, and the Burned Scroll</a>
+<a rel="next" href="Considering_Christ_Zedekiah_Jeremiah_and_Babylons_Yoke.html">Next chapter · Zedekiah, Jeremiah, and Babylon’s Yoke</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+24%3A17-20%3B+Jeremiah+27-28&amp;version=WEB">Next reading · Zedekiah and the dispute over Babylon’s yoke</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "jehoiachin-becomes-king",
+    "date": "c. 598–597 BC · about three months",
+    "passage": "2 Kings 24:6–9",
+    "title": "Jehoiachin succeeds his father",
+    "text": "Jehoiachin, the son of Jehoiakim and grandson of Josiah, becomes king in Jerusalem. Kings gives his age as eighteen and names his mother, Nehushta daughter of Elnathan. His reign lasts about three months.",
+    "places": [
+      "jerusalem"
+    ],
+    "people": {
+      "jerusalem": "Jehoiachin"
+    },
+    "note": "Jerusalem is still the capital of Judah.",
+    "comparison": "2 Chronicles 36:9–10"
+  },
+  {
+    "id": "jerusalem-besieged",
+    "date": "597 BC",
+    "passage": "2 Kings 24:10–12",
+    "title": "Jerusalem is besieged and the king surrenders",
+    "text": "Nebuchadnezzar’s troops besiege Jerusalem. When Nebuchadnezzar arrives, Jehoiachin goes out to him with his mother and royal officials. The king of Babylon takes him captive.",
+    "places": [
+      "jerusalem",
+      "babylon"
+    ],
+    "people": {
+      "jerusalem": "Jehoiachin, Nebuchadnezzar"
+    },
+    "note": "The siege takes place at Jerusalem. Babylon is the capital of Nebuchadnezzar’s kingdom.",
+    "comparison": ""
+  },
+  {
+    "id": "people-taken-to-babylon",
+    "date": "597 BC",
+    "passage": "2 Kings 24:13–16",
+    "title": "The royal household and many others are taken to Babylon",
+    "text": "Nebuchadnezzar takes treasures from the Temple and the palace. Jehoiachin, his mother, his wives, officials, soldiers, and skilled workers are among those taken to Babylon. People remain in Judah, including the poorest of the land.",
+    "places": [
+      "jerusalem",
+      "babylon",
+      "temple"
+    ],
+    "people": {
+      "babylon": "Jehoiachin, Nehushta"
+    },
+    "note": "Jerusalem is the place of departure and Babylon the destination named in Kings. The exact route is open.",
+    "comparison": "Jeremiah 24:1"
+  },
+  {
+    "id": "zedekiah-appointed",
+    "date": "597 BC",
+    "passage": "2 Kings 24:17–20",
+    "title": "Nebuchadnezzar installs Zedekiah",
+    "text": "Nebuchadnezzar appoints Mattaniah, Jehoiachin’s uncle, and renames him Zedekiah. Judah still has a king and the Temple still stands. The destruction of Jerusalem and the Temple comes later, near the end of Zedekiah’s reign.",
+    "places": [
+      "jerusalem",
+      "babylon"
+    ],
+    "people": {
+      "jerusalem": "Zedekiah",
+      "babylon": "Jehoiachin"
+    },
+    "note": "Zedekiah reigns in Jerusalem while Jehoiachin is held in Babylonia.",
+    "comparison": "2 Kings 25:1–10"
+  },
+  {
+    "id": "two-baskets-of-figs",
+    "date": "After the deportation · exact year open",
+    "passage": "Jeremiah 24:1–10",
+    "title": "Jeremiah sees two baskets of figs",
+    "text": "Yahweh shows Jeremiah two baskets before the Temple. The good figs represent the exiles Yahweh says he will watch over and bring back. He promises to give them a heart to know him. The bad figs represent Zedekiah and others under judgment.",
+    "places": [
+      "jerusalem",
+      "temple",
+      "babylon"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah"
+    },
+    "note": "The vision is set at the Temple. Its message concerns people already taken to Babylon as well as those living under Zedekiah.",
+    "comparison": ""
+  },
+  {
+    "id": "letter-to-the-exiles",
+    "date": "During Zedekiah’s reign · exact year open",
+    "passage": "Jeremiah 29:1–14",
+    "title": "Jeremiah sends a letter to the exiles",
+    "text": "Jeremiah sends a letter from Jerusalem to the exiles in Babylon. He tells them to build houses, plant gardens, raise families, and seek the welfare of the city. Yahweh promises to hear them when they seek him and to bring them back.",
+    "places": [
+      "jerusalem",
+      "babylon"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah"
+    },
+    "note": "Elasah son of Shaphan and Gemariah son of Hilkiah carry the letter as they travel to Babylon on Zedekiah’s business. The passage leaves their route open.",
+    "comparison": ""
+  },
+  {
+    "id": "ezekiel-by-chebar",
+    "date": "Fifth year of Jehoiachin’s exile · c. 593 BC",
+    "passage": "Ezekiel 1:1–3",
+    "title": "Ezekiel receives Yahweh’s word among the exiles",
+    "text": "Ezekiel is among the exiles by the Chebar when the heavens open and he sees visions of God. The book dates this vision by the years since Jehoiachin was taken away. Jehoiachin’s exile marks time for Ezekiel while Zedekiah reigns in Jerusalem.",
+    "places": [
+      "chebar",
+      "babylon",
+      "jerusalem"
+    ],
+    "people": {
+      "chebar": "Ezekiel",
+      "jerusalem": "Zedekiah"
+    },
+    "note": "Chebar is commonly identified with a canal near Nippur, southeast of Babylon. The shaded area shows its approximate setting.",
+    "comparison": ""
+  }
+];
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "Judah’s capital. Jehoiachin surrenders here, and Zedekiah succeeds him here."
+  ],
+  "temple": [
+    "Yahweh’s house",
+    "The Temple treasures are taken in 597 BC. Jeremiah sees the two baskets before the Temple after the deportation."
+  ],
+  "babylon": [
+    "Babylon",
+    "The Babylonian capital and the named destination of the deportation and Jeremiah’s letter. Families could be settled in the surrounding country."
+  ],
+  "chebar": [
+    "Chebar canal area",
+    "Ezekiel is among the exiles by the Chebar, commonly identified with a canal near Nippur. The precise spot of the vision is open."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Jehoiachin: 'judah', Nehushta: 'judah', Zedekiah: 'judah', Jeremiah: 'judah',
+  Ezekiel: 'judah', Nebuchadnezzar: 'babylon'
+};
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-jehoiachin-and-the-exile-of-597-bc-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-date').textContent = scene.date;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

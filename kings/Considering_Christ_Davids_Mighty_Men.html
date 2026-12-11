@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David’s Mighty Men | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.place-map{position:relative;min-height:145px;margin-bottom:9px;border:1px solid var(--line);border-radius:8px;background:#ede9d9}
+.place-map button,.north,.direction{position:absolute}
+.place-map button{max-width:47%;padding:6px 8px}
+.north{right:10px;top:5px;font-weight:700}
+.adullam{left:6%;top:58%}
+.bethlehem{right:6%;top:19%}
+.direction{top:37%;left:45%;color:#326650;font-weight:700;font-size:1.8rem;transform:rotate(-16deg)}
+#place-note{margin-top:.55em}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+table{width:100%;border-collapse:collapse}
+th,td{padding:5px 8px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>David’s Mighty Men</h1>
+<p class="era">2 Samuel 23:8–39 · Episodes from David’s life · Exact years open</p>
+</header>
+<nav class="controls" aria-label="Chapter scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Samuel 23:8–10</p>
+<h2 id="scene-title">Josheb Basshebeth and Eleazar</h2>
+<p id="scene-text">The list opens with Josheb Basshebeth. Samuel calls him chief of the captains. Then Eleazar stands against the Philistines after the men of Israel withdraw. Samuel credits Yahweh with the victory.</p>
+<p id="scene-note" class="muted">Compare the opening names and numbers in 1 Chronicles 11. Samuel and Chronicles give different forms of the chief’s name and different totals for his feat.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Samuel+23%3A8-10&amp;version=WEB">Read 2 Samuel 23:8–10 (WEB)</a></p>
+<p id="cross-reference"><a id="cross-link" href="https://www.biblegateway.com/passage/?search=1+Chronicles+11%3A10-14&amp;version=WEB">Compare 1 Chronicles 11:10–14</a></p>
+</article>
+<aside class="panel context" id="groups" aria-labelledby="context-title">
+<h2 id="context-title">The Three and the Thirty</h2>
+<dl>
+<dt>The Three</dt>
+<dd>Samuel opens with the leading warriors Josheb Basshebeth, Eleazar, and Shammah.</dd>
+<dt>The Thirty</dt>
+<dd>The larger band includes Asahel and Uriah. Samuel calls the men who fetch water three men from the Thirty.</dd>
+</dl>
+</aside>
+<aside class="panel context" id="geography" aria-labelledby="map-title" hidden>
+<h2 id="map-title">Adullam and Bethlehem</h2>
+<div class="place-map" role="group" aria-label="Schematic map, north up. Adullam is west and slightly south of Bethlehem.">
+<span class="north" aria-hidden="true">N ↑</span>
+<button type="button" data-place="adullam" class="adullam" aria-pressed="false">Adullam</button>
+<button type="button" data-place="bethlehem" class="bethlehem" aria-pressed="false">Bethlehem</button>
+<span class="direction" id="movement" aria-hidden="true" hidden>⇄</span>
+</div>
+<p class="muted">Approximate placement and direction. Valley of Rephaim left unpinned.</p>
+<button type="button" data-place="rephaim" aria-pressed="false">Valley of Rephaim</button>
+<p id="place-note" aria-live="polite"></p>
+<p><a href="https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-places/where-is-the-valley-of-rephaim/">Why the valley’s location is debated</a></p>
+</aside>
+<section class="panel context" id="roster-panel" aria-labelledby="roster-title" hidden>
+<h2 id="roster-title">Roster in 2 Samuel 23:24–39</h2>
+<table><thead><tr><th scope="col">Verse</th><th scope="col">Names and places</th></tr></thead><tbody>
+<tr><th scope="row">24</th><td>Asahel, Joab’s brother<br> Elhanan son of Dodo, of Bethlehem</td></tr>
+<tr><th scope="row">25</th><td>Shammah the Harodite<br> Elika the Harodite</td></tr>
+<tr><th scope="row">26</th><td>Helez the Paltite<br> Ira son of Ikkesh, the Tekoite</td></tr>
+<tr><th scope="row">27</th><td>Abiezer the Anathothite<br> Mebunnai the Hushathite</td></tr>
+<tr><th scope="row">28</th><td>Zalmon the Ahohite<br> Maharai the Netophathite</td></tr>
+<tr><th scope="row">29</th><td>Heleb son of Baanah, the Netophathite<br> Ittai son of Ribai, of Gibeah in Benjamin</td></tr>
+<tr><th scope="row">30</th><td>Benaiah the Pirathonite<br> Hiddai of the brooks of Gaash</td></tr>
+<tr><th scope="row">31</th><td>Abialbon the Arbathite<br> Azmaveth the Barhumite</td></tr>
+<tr><th scope="row">32</th><td>Eliahba the Shaalbonite<br> sons of Jashen<br> Jonathan</td></tr>
+<tr><th scope="row">33</th><td>Shammah the Hararite<br> Ahiam son of Sharar, the Ararite</td></tr>
+<tr><th scope="row">34</th><td>Eliphelet son of Ahasbai, the son of the Maacathite<br> Eliam son of Ahithophel, the Gilonite</td></tr>
+<tr><th scope="row">35</th><td>Hezro the Carmelite<br> Paarai the Arbite</td></tr>
+<tr><th scope="row">36</th><td>Igal son of Nathan, of Zobah<br> Bani the Gadite</td></tr>
+<tr><th scope="row">37</th><td>Zelek the Ammonite<br> Naharai the Beerothite. This verse also mentions Joab’s armor bearers.</td></tr>
+<tr><th scope="row">38</th><td>Ira the Ithrite<br> Gareb the Ithrite</td></tr>
+<tr><th scope="row">39</th><td>Uriah the Hittite</td></tr>
+</tbody></table>
+</section>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Davids_Last_Words.html">Previous chapter · David’s Last Words</a>
+<a rel="next" href="Considering_Christ_Davids_Census_and_Araunahs_Threshing_Floor.html">Next chapter · David’s Census and Araunah’s Threshing Floor</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Samuel+24&amp;version=WEB">Next reading · David’s census and the threshing floor (2 Samuel 24)</a>
+</nav>
+<noscript><p><a href="https://www.biblegateway.com/passage/?search=2+Samuel+23%3A8-39&amp;version=WEB">Read about David’s mighty men (WEB)</a></p></noscript>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "josheb-and-eleazar",
+    "verses": "8–10",
+    "title": "Josheb Basshebeth and Eleazar",
+    "text": "The list opens with Josheb Basshebeth. Samuel calls him chief of the captains. Then Eleazar stands against the Philistines after the men of Israel withdraw. Samuel credits Yahweh with the victory.",
+    "note": "Compare the opening names and numbers in 1 Chronicles 11. Samuel and Chronicles give different forms of the chief’s name and different totals for his feat.",
+    "comparison": [
+      "Compare 1 Chronicles 11:10–14",
+      "1 Chronicles 11:10–14"
+    ]
+  },
+  {
+    "id": "the-lentil-field",
+    "verses": "11–12",
+    "title": "Shammah stands in the lentil field",
+    "text": "When the Philistines gather and the people flee, Shammah stands in the middle of the lentil field and defends it. Again the account credits Yahweh with the victory.",
+    "note": "Samuel’s World English Bible text leaves the field unnamed. The parallel passage in Chronicles names Pas Dammim and describes a barley field. The two accounts can be read side by side.",
+    "comparison": [
+      "Compare 1 Chronicles 11:12–14",
+      "1 Chronicles 11:12–14"
+    ]
+  },
+  {
+    "id": "adullam-and-bethlehem",
+    "verses": "13–15",
+    "title": "David is at Adullam during harvest",
+    "text": "Three men from the Thirty come to David at the cave of Adullam. Philistines are camped in the Valley of Rephaim and hold a garrison in Bethlehem. David longs for water from the well by Bethlehem’s gate.",
+    "note": "The passage gives the season as harvest. The year and the precise location of the Valley of Rephaim are open.",
+    "comparison": [
+      "Compare 1 Chronicles 11:15–17",
+      "1 Chronicles 11:15–17"
+    ],
+    "map": "positions"
+  },
+  {
+    "id": "water-from-the-gate",
+    "verses": "16–17",
+    "title": "The three bring water from Bethlehem",
+    "text": "The men break through the Philistine lines, draw water at Bethlehem’s gate, and carry it back to David. David pours it out to Yahweh. To drink it, he says, would be like drinking the blood of the men who risked their lives.",
+    "note": "Samuel leaves the three men in this scene unnamed. The map shows the direction of the trip and return. The route and the exact sites of the cave and well are open.",
+    "comparison": [
+      "Compare 1 Chronicles 11:18–19",
+      "1 Chronicles 11:18–19"
+    ],
+    "map": "journey"
+  },
+  {
+    "id": "abishai",
+    "verses": "18–19",
+    "title": "Abishai earns a name among the mighty men",
+    "text": "Abishai is Joab’s brother and a son of Zeruiah, David’s sister. Samuel tells of his feat against three hundred men. He is honored as a commander. Verse 19 distinguishes him from the elite Three.",
+    "comparison": [
+      "Read about Zeruiah’s family · 1 Chronicles 2:13–17",
+      "1 Chronicles 2:13–17"
+    ]
+  },
+  {
+    "id": "benaiah",
+    "verses": "20–23",
+    "title": "Benaiah is put over David’s guard",
+    "text": "The account remembers Benaiah son of Jehoiada for deeds involving two men of Moab, a lion in a snowy pit, and an Egyptian. David puts him over his guard. Verse 23 places him above the Thirty in honor and distinguishes him from the Three.",
+    "note": "Moab and Egypt help identify people in these verses. The passage leaves the sites of these encounters open.",
+    "comparison": [
+      "Compare 1 Chronicles 11:22–25",
+      "1 Chronicles 11:22–25"
+    ]
+  },
+  {
+    "id": "roster",
+    "verses": "24–39",
+    "title": "The list closes with Uriah",
+    "text": "Asahel, Joab’s brother, opens this part of the roster. The list names men with ties to places as far apart as Zobah and Ammon. Uriah the Hittite is the last man named. The chapter’s closing tally is thirty-seven.",
+    "note": "The names and place descriptions in the roster follow Samuel. Chronicles has a parallel list that continues beyond Uriah.",
+    "comparison": [
+      "Compare 1 Chronicles 11:26–47",
+      "1 Chronicles 11:26–47"
+    ]
+  }
+];
+
+const get = id => document.getElementById(id);
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-2-samuel-23-mighty-men-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = '2 Samuel 23:' + scene.verses;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('scene-note').textContent = scene.note || '';
+  get('scene-note').hidden = !scene.note;
+  get('geography').hidden = !scene.map;
+  get('movement').hidden = scene.map !== 'journey';
+  get('groups').hidden = Boolean(scene.map) || scene.id === 'roster';
+  get('roster-panel').hidden = scene.id !== 'roster';
+  get('place-note').textContent = scene.map === 'journey'
+    ? 'The men go to Bethlehem and bring the water back to David.'
+    : 'Select a place to see who is there.';
+  for (const pin of document.querySelectorAll('[data-place]')) {
+    pin.setAttribute('aria-pressed', 'false');
+  }
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  const [label, reference] = scene.comparison;
+  get('cross-link').textContent = label;
+  get('cross-link').href = bibleUrl(reference);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+const placeNotes = {
+  adullam: 'David and the three men meet at the cave of Adullam. The button marks the general Adullam area.',
+  bethlehem: 'The Philistine garrison is in Bethlehem. The men draw water from a well by the town gate.',
+  rephaim: 'The Philistine force camps in the Valley of Rephaim. Scholars have proposed several locations for the valley.'
+};
+for (const pin of document.querySelectorAll('[data-place]')) {
+  pin.addEventListener('click', () => {
+    document.querySelector('[data-place][aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+    pin.setAttribute('aria-pressed', 'true');
+    get('place-note').textContent = placeNotes[pin.dataset.place];
+  });
+}
+syncScene();
+</script>
+</body>
+</html>

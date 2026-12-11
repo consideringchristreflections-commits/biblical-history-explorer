@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeremiah and the Judeans in Egypt | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+[data-realm="babylon"]{--realm-color:#7b3d53}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.reigns p{flex:1 1 160px;background:var(--paper);border-left:4px solid var(--judah);margin:0;padding:7px 9px}
+.region-wash{fill:#d4a657;fill-opacity:.24;stroke:#9b7b4b;stroke-dasharray:4 3}
+.scene-place .region-wash{fill-opacity:.44}
+.selected-place .region-wash{stroke:#124e43;stroke-width:2}
+.milestones dt{font-weight:750}
+.milestones dd{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Jeremiah and the Judeans in Egypt</h1>
+<p class="era">Jeremiah 43–44 · From Judah to Egypt</p>
+<div class="reigns" aria-label="Time and setting">
+<p><strong>After Gedaliah’s death</strong> · The group leaves Judah for Egypt.</p>
+<p><strong>During the time in Egypt</strong> · Jeremiah’s messages reach Judeans in the Delta and Upper Egypt.</p>
+</div>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="era" id="scene-date">After Gedaliah’s death · exact year open</p>
+<p class="passage" id="passage">Jeremiah 43:1–4</p>
+<h2 id="scene-title">The leaders reject Jeremiah’s answer</h2>
+<p id="scene-text">Yahweh has told the people to stay in Judah. Azariah, Johanan, and others tell Jeremiah that Yahweh did not send him to say this. They accuse Baruch of turning Jeremiah against them so that the Babylonians will kill them or take them captive.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?version=WEB&amp;search=Jeremiah%2043%3A1-4">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" id="local-map" viewBox="0 0 420 305" role="img" aria-labelledby="local-title local-description">
+<title id="local-title">Judean communities named in Egypt</title>
+<desc id="local-description">Tahpanhes is in the eastern Nile Delta. Migdol is shown as an uncertain region to the northeast. Memphis is near the southern end of the Delta. Pathros is Upper Egypt, farther south.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M0 0H420V44Q335 50 290 47Q242 43 205 51Q156 62 105 55Q49 49 0 70Z" fill="#cfe4e9"/>
+<path d="M144 305Q151 254 173 216Q191 178 173 150Q159 122 173 106L214 53M173 106Q162 85 125 58M173 106Q190 83 250 50" class="water-line"/>
+<text x="16" y="31" class="water-label">Mediterranean Sea</text>
+<text x="92" y="191" class="water-label">Nile</text>
+<text x="379" y="26">N ↑</text>
+<g data-point="migdol"><ellipse cx="323" cy="71" rx="30" ry="16" class="region-wash"/><text x="404" y="59" text-anchor="end">Migdol area</text></g>
+<g data-point="tahpanhes"><circle cx="257" cy="98" r="5" class="city-pin"/><text x="272" y="103">Tahpanhes</text><text class="map-person" data-person-at="tahpanhes" x="272" y="123" hidden></text></g>
+<g data-point="memphis"><circle cx="160" cy="159" r="5" class="city-pin"/><text x="143" y="163" text-anchor="end">Memphis</text></g>
+<g data-point="pathros"><ellipse cx="165" cy="257" rx="39" ry="35" class="region-wash"/><text x="217" y="252">Pathros</text><text x="217" y="272">Upper Egypt</text></g>
+</svg>
+<svg class="scene-map" id="regional-map" viewBox="0 0 420 305" role="img" aria-labelledby="regional-title regional-description" hidden>
+<title id="regional-title">Judah and Egypt</title>
+<desc id="regional-description">North is up. Tahpanhes is southwest of Bethlehem. The map shows approximate positions and gives no specific route.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M0 0H277Q261 70 223 112Q186 154 143 177Q112 162 72 180L0 198Z" fill="#cfe4e9"/>
+<path d="M62 305Q55 265 75 226L59 185M75 226L112 174" class="water-line"/>
+<path d="M339 64Q347 56 350 75L348 96L341 106L336 87Z" class="sea-shape"/>
+<text x="19" y="83" class="water-label">Mediterranean Sea</text>
+<text x="21" y="247" class="water-label">Nile</text>
+<text x="379" y="26">N ↑</text>
+<g data-point="bethlehem"><circle cx="303" cy="102" r="5" class="city-pin"/><text x="317" y="120">Bethlehem</text></g>
+<g data-point="tahpanhes"><circle cx="115" cy="195" r="5" class="city-pin"/><text x="131" y="196">Tahpanhes</text><text class="map-person" data-person-at="tahpanhes" x="131" y="217" hidden></text></g>
+<g data-point="egypt"><ellipse cx="83" cy="258" rx="37" ry="21" class="region-wash"/><text x="80" y="262">Egypt</text></g>
+</svg>
+<p class="muted map-caption">Approximate locations and directions. Shading marks general areas.</p>
+<div class="local-places" aria-label="Settings near map markers">
+<p data-point="entrance" hidden><strong>Pharaoh’s house</strong> · The entrance at Tahpanhes</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">People from Judah</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and map sources</summary>
+<ul>
+<li><a href="https://www.biblegateway.com/passage/?version=WEB&amp;search=Jeremiah%2043-44">Jeremiah 43–44 · The journey and the messages in Egypt</a></li>
+<li><a href="https://biblical-archaeology.org/en/locations/tahpanhes-tell-defenneh/">Tahpanhes and Tell Defenneh</a></li>
+<li><a href="https://classic.net.bible.org/bible.php?book=Jer&amp;chapter=44&amp;mode=print">NET Bible notes on Migdol, Memphis, and Pathros</a></li>
+</ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Two signs in Egypt</h2>
+<dl class="milestones">
+<dt>The stones at Tahpanhes</dt><dd>Yahweh says Nebuchadnezzar will set his throne above the stones Jeremiah hides.</dd>
+<dt>Pharaoh Hophra</dt><dd>Yahweh says Hophra will be handed over to his enemies. This will be a sign for the people who chose to live in Egypt.</dd>
+</dl>
+<details><summary>Where have we seen the Queen of Heaven before?</summary>
+<p>In Jeremiah 7, children gather wood, fathers light the fire, and women make cakes for the Queen of Heaven. In Jeremiah 44 the people recall worshiping her in Judah, and the women say their husbands knew about the offerings. Jeremiah gives her title, translated “queen of the sky” in the World English Bible.</p>
+<p><a href="https://www.biblegateway.com/passage/?version=WEB&amp;search=Jeremiah%207%3A16-20%3B%20Jeremiah%2044%3A15-23">Read the two passages together</a></p>
+</details>
+<details><summary>Where does chapter 44 place the Judeans?</summary>
+<p>Three places are named in northern Egypt. Pathros is Upper Egypt, farther south along the Nile. These are places where Judeans live when the message is given.</p>
+</details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Gedaliah_at_Mizpah_and_the_People_Left_in_Judah.html">Previous chapter · Gedaliah at Mizpah and the People Left in Judah</a>
+<a rel="next" href="Considering_Christ_Jehoiachins_Release_in_Babylon.html">Next chapter · Jehoiachin’s Release in Babylon</a>
+<a href="https://www.biblegateway.com/passage/?version=WEB&amp;search=2%20Kings%2025%3A27-30%3B%20Jeremiah%2052%3A31-34">Next reading · Jehoiachin’s release in Babylon</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "leaders-reject-the-word",
+    "date": "After Gedaliah’s death · exact year open",
+    "passage": "Jeremiah 43:1–4",
+    "title": "The leaders reject Jeremiah’s answer",
+    "text": "Yahweh has told the people to stay in Judah. Azariah, Johanan, and others tell Jeremiah that Yahweh did not send him to say this. They accuse Baruch of turning Jeremiah against them so that the Babylonians will kill them or take them captive.",
+    "places": [
+      "bethlehem"
+    ],
+    "people": {},
+    "note": "The group last stopped near Bethlehem in Jeremiah 41:17. Chapter 43 gives no new location for this exchange.",
+    "comparison": "Jeremiah 42:7–22",
+    "regional": true
+  },
+  {
+    "id": "group-reaches-tahpanhes",
+    "date": "After the decision to leave Judah",
+    "passage": "Jeremiah 43:5–7",
+    "title": "The group reaches Tahpanhes",
+    "text": "Johanan and the officers take the group into Egypt, including men, women, children, the king’s daughters, Jeremiah, and Baruch. They arrive at Tahpanhes in the eastern Nile Delta.",
+    "places": [
+      "bethlehem",
+      "tahpanhes"
+    ],
+    "people": {
+      "tahpanhes": "Jeremiah, Baruch"
+    },
+    "note": "The map shows the last named area in Judah and the arrival point in Egypt. The account leaves the route open.",
+    "comparison": "2 Kings 25:26",
+    "regional": true
+  },
+  {
+    "id": "stones-at-pharaohs-house",
+    "date": "At Tahpanhes",
+    "passage": "Jeremiah 43:8–10",
+    "title": "Jeremiah hides stones at Pharaoh’s house",
+    "text": "Yahweh tells Jeremiah to hide large stones in the brickwork at the entrance to Pharaoh’s house while the Judeans watch. Yahweh says Nebuchadnezzar will set his throne over those stones.",
+    "places": [
+      "tahpanhes",
+      "entrance"
+    ],
+    "people": {
+      "tahpanhes": "Jeremiah"
+    },
+    "note": "Tahpanhes is commonly identified with Tell Defenneh. The exact location of the entrance and stones remains open.",
+    "comparison": "",
+    "regional": false
+  },
+  {
+    "id": "warning-reaches-egypt",
+    "date": "At Tahpanhes",
+    "passage": "Jeremiah 43:10–13",
+    "title": "Jeremiah warns that Babylon will come to Egypt",
+    "text": "The sign points to what Yahweh says Nebuchadnezzar will do. He will strike Egypt, take captives, and burn temples. The threat the group hoped to escape in Judah reaches into Egypt in Jeremiah’s warning.",
+    "places": [
+      "tahpanhes",
+      "egypt"
+    ],
+    "people": {
+      "tahpanhes": "Jeremiah"
+    },
+    "note": "This scene locates Jeremiah’s warning. The passage is an announcement of what will happen.",
+    "comparison": "Jeremiah 42:13–17",
+    "regional": true
+  },
+  {
+    "id": "word-to-judeans-in-egypt",
+    "date": "During the Judeans’ time in Egypt · exact year open",
+    "passage": "Jeremiah 44:1–14",
+    "title": "Yahweh addresses Judeans across Egypt",
+    "text": "The message names Judeans living in Migdol, Tahpanhes, Memphis, and Pathros. Yahweh reminds them of Jerusalem’s ruin and of the prophets he sent. He asks why they keep burning incense to other gods now that they live in Egypt.",
+    "places": [
+      "migdol",
+      "tahpanhes",
+      "memphis",
+      "pathros"
+    ],
+    "people": {},
+    "note": "The named communities stretch from northern Egypt into Upper Egypt. These names identify the audience.",
+    "comparison": "Jeremiah 44:1",
+    "regional": false
+  },
+  {
+    "id": "queen-of-heaven",
+    "date": "In Egypt · the reply names Pathros",
+    "passage": "Jeremiah 44:15–19",
+    "title": "The people say they will keep their vows",
+    "text": "The people say they had plenty of food when they offered incense and drink offerings to the Queen of Heaven. They blame war and famine on stopping those offerings. The women speak of making cakes and say their husbands knew what they were doing.",
+    "places": [
+      "pathros"
+    ],
+    "people": {},
+    "note": "Pathros is a region in Upper Egypt. The passage gives no town for the gathering.",
+    "comparison": "Jeremiah 7:16–20",
+    "regional": false
+  },
+  {
+    "id": "jeremiah-answers",
+    "date": "In Egypt",
+    "passage": "Jeremiah 44:20–23",
+    "title": "Jeremiah gives a different account of Judah’s ruin",
+    "text": "Jeremiah answers the men and women. He says Yahweh remembered the incense they burned in Judah and Jerusalem. The disaster came because they sinned against Yahweh and refused to listen to him.",
+    "places": [
+      "pathros"
+    ],
+    "people": {},
+    "note": "Jeremiah’s reply continues the exchange with the Judeans in Egypt.",
+    "comparison": "Jeremiah 44:2–6",
+    "regional": false
+  },
+  {
+    "id": "hophra-as-a-sign",
+    "date": "In Egypt",
+    "passage": "Jeremiah 44:24–30",
+    "title": "Yahweh gives a sign concerning Pharaoh Hophra",
+    "text": "Yahweh says only a few will escape and return to Judah. He gives the people a sign that his warning will stand. Pharaoh Hophra will be handed over to his enemies, just as Zedekiah was handed over to Nebuchadnezzar.",
+    "places": [
+      "egypt"
+    ],
+    "people": {},
+    "note": "Hophra is Pharaoh of Egypt. The passage gives no location for the event announced in the sign.",
+    "comparison": "Jeremiah 52:8–11",
+    "regional": true
+  }
+];
+const placeInfo = {
+  "bethlehem": [
+    "Near Bethlehem",
+    "The previous entry ends near Bethlehem, where the survivors were preparing to go to Egypt."
+  ],
+  "tahpanhes": [
+    "Tahpanhes",
+    "The group arrives here. The town in the eastern Nile Delta is commonly identified with Tell Defenneh."
+  ],
+  "entrance": [
+    "Entrance to Pharaoh’s house",
+    "Jeremiah hides stones in the brickwork in front of the Judeans. The precise site is open."
+  ],
+  "migdol": [
+    "Migdol area",
+    "A northern border site named in Jeremiah 44. Its identification is uncertain, so the map marks a general area."
+  ],
+  "memphis": [
+    "Memphis",
+    "The city called Noph in some translations lies near the southern end of the Nile Delta."
+  ],
+  "pathros": [
+    "Pathros",
+    "The name refers to Upper Egypt, a region along the Nile south of the Delta."
+  ],
+  "egypt": [
+    "Egypt",
+    "The land the survivors chose for refuge. Jeremiah announces that Babylon will also come against it."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Jeremiah: 'judah', Baruch: 'judah'
+};
+
+function renderGeography(scene) {
+  get('local-map').toggleAttribute('hidden', scene.regional);
+  get('regional-map').toggleAttribute('hidden', !scene.regional);
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place && !point.closest('svg[hidden]'));
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-jeremiah-and-the-judeans-in-egypt-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-date').textContent = scene.date;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

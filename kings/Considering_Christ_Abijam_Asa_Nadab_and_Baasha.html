@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abijam, Asa, Nadab, and Baasha | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.districts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.districts button{text-align:left;line-height:1.2}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.map-region-mark,.map-approx{fill:none;stroke:#6f604c;stroke-width:2}
+.map-approx{stroke-dasharray:2 3}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.map-route{fill:none;stroke:#a04f38;stroke-width:3;stroke-dasharray:5 4;marker-end:url(#route-arrow)}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+.map-event{margin:9px 0;padding:8px 10px;border-left:3px solid #796990;background:#f6f1f7}
+.map-event p{margin:.12em 0 .4em}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 7px}
+.reigns .panel{padding:8px 11px}
+.north-reign{border-left:4px solid var(--israel)}
+.south-reign{border-left:4px solid var(--judah)}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span,.person-note strong{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.person-note{border-left:3px solid var(--line);padding-left:9px;margin:6px 0 10px;font-size:.92rem}
+#scene-kingdom{font-size:.87rem;font-weight:750;margin:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Abijam, Asa, Nadab, and Baasha</h1>
+<div class="reigns" aria-label="Approximate reigns">
+<div class="panel north-reign"><strong>Israel · North</strong><br>Nadab · c. 910/909–909/908 BC<br>Baasha · c. 909/908–886/885 BC</div>
+<div class="panel south-reign"><strong>Judah · South</strong><br>Abijam · c. 913–911/910 BC<br>Asa · c. 911/910–870/869 BC</div>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · The reign ranges are approximate. The map leaves the year of the Ramah episode open.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p id="scene-kingdom" class="passage">Judah</p>
+<p class="passage" id="passage">1 Kings 15:1–8</p>
+<h2 id="scene-title">Abijam succeeds Rehoboam</h2>
+<p id="scene-text">Abijam, called Abijah in Chronicles, begins to reign in Jeroboam’s eighteenth year. Kings says his heart was not fully devoted to Yahweh and records that Yahweh kept a lamp in Jerusalem for David’s sake.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=1+Kings+15%3A1-8&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 450 432" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Map from Judah to Damascus</title>
+<desc id="map-description">North is up. Damascus lies northeast of Dan. Tirzah lies north of Ramah and Jerusalem. Geba and Mizpah are near Ramah.</desc>
+<defs><marker id="route-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a04f38"/></marker></defs>
+<rect width="450" height="432" rx="9" fill="#f3ead5"/>
+<path d="M0 0H185Q164 32 154 81Q145 123 110 163Q92 206 62 251Q39 282 0 328Z" fill="#cfe4e9"/>
+<text x="20" y="43" class="map-water"><tspan x="20">Mediterranean</tspan><tspan x="20" dy="19">Sea</tspan></text>
+<path d="M298 111Q302 150 297 189T301 235Q291 273 300 323" class="map-river"/>
+<ellipse cx="299" cy="144" rx="14" ry="20" fill="#b9d8e1" stroke="#5c8490" stroke-width="2"/>
+<ellipse cx="300" cy="365" rx="15" ry="44" fill="#b9d8e1" stroke="#5c8490" stroke-width="2"/>
+<text x="313" y="232" class="map-water">Jordan</text>
+<text x="324" y="370" class="map-water">Dead Sea</text>
+<text x="402" y="25" class="map-north">N ↑</text>
+<path data-route="mareshah-gerar" d="M147 364Q134 386 103 395" class="map-route" hidden/>
+<path data-route="jerusalem-damascus" d="M231 315Q390 223 390 55" class="map-route" hidden/>
+<path data-route="damascus-dan" d="M381 48Q337 48 295 88" class="map-route" hidden/>
+<g data-route="ramah-neighbors" hidden>
+<path d="M238 280Q250 279 257 271" class="map-route"/>
+<path d="M224 275L215 267" class="map-route"/>
+</g>
+<g data-point="damascus"><circle cx="390" cy="43" r="5" class="map-pin"/><text x="378" y="48" text-anchor="end">Damascus</text><text class="map-person" data-person-at="damascus" x="378" y="65" text-anchor="end" hidden></text></g>
+<g data-point="dan"><circle cx="287" cy="96" r="5" class="map-pin"/><text x="275" y="101" text-anchor="end">Dan</text><text class="map-person" data-person-at="dan" x="275" y="118" text-anchor="end" hidden></text></g>
+<g data-point="tirzah"><circle cx="260" cy="184" r="5" class="map-pin"/><circle cx="260" cy="184" r="9" class="map-approx"/><text x="272" y="189" text-anchor="start">Tirzah*</text><text class="map-person" data-person-at="tirzah" x="272" y="206" text-anchor="start" hidden></text></g>
+<g data-point="shiloh"><circle cx="246" cy="217" r="5" class="map-pin"/><text x="258" y="222" text-anchor="start">Shiloh</text><text class="map-person" data-person-at="shiloh" x="258" y="239" text-anchor="start" hidden></text></g>
+<g data-point="bethel"><circle cx="233" cy="248" r="5" class="map-pin"/><circle cx="233" cy="248" r="9" class="map-approx"/><text x="221" y="253" text-anchor="end">Bethel*</text><text class="map-person" data-person-at="bethel" x="221" y="270" text-anchor="end" hidden></text></g>
+<g data-point="ephraim"><path d="M173 205l8 -8m-7 0l8 8" class="map-region-mark"/><text x="166" y="206" text-anchor="end">Ephraim</text><text class="map-person" data-person-at="ephraim" x="166" y="223" text-anchor="end" hidden></text></g>
+<g data-point="ramah"><circle cx="229" cy="282" r="5" class="map-pin"/><circle cx="229" cy="282" r="9" class="map-approx"/><text x="217" y="289" text-anchor="end">Ramah*</text><text class="map-person" data-person-at="ramah" x="217" y="306" text-anchor="end" hidden></text></g>
+<g data-point="geba"><circle cx="265" cy="267" r="5" class="map-pin"/><text x="276" y="272" text-anchor="start">Geba</text><text class="map-person" data-person-at="geba" x="276" y="289" text-anchor="start" hidden></text></g>
+<g data-point="mizpah"><circle cx="210" cy="261" r="5" class="map-pin"/><circle cx="210" cy="261" r="9" class="map-approx"/><text x="198" y="262" text-anchor="end">Mizpah*</text><text class="map-person" data-person-at="mizpah" x="198" y="279" text-anchor="end" hidden></text></g>
+<g data-point="jerusalem"><circle cx="222" cy="323" r="5" class="map-pin"/><text x="234" y="328" text-anchor="start">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="234" y="345" text-anchor="start" hidden></text></g>
+<g data-point="philistia"><path d="M83 325l8 -8m-7 0l8 8" class="map-region-mark"/><text x="100" y="326" text-anchor="start">Philistia</text><text class="map-person" data-person-at="philistia" x="100" y="343" text-anchor="start" hidden></text></g>
+<g data-point="mareshah"><circle cx="154" cy="356" r="5" class="map-pin"/><text x="166" y="361" text-anchor="start">Mareshah</text><text class="map-person" data-person-at="mareshah" x="166" y="378" text-anchor="start" hidden></text></g>
+<g data-point="gerar"><circle cx="91" cy="401" r="5" class="map-pin"/><circle cx="91" cy="401" r="9" class="map-approx"/><text x="79" y="405" text-anchor="end">Gerar*</text><text class="map-person" data-person-at="gerar" x="79" y="422" text-anchor="end" hidden></text></g>
+</svg>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Other kingdoms</span>
+</div>
+<p id="people-note" class="person-note" hidden><strong id="people-note-names"></strong> <span id="people-note-text"></span></p>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<p class="muted">* Proposed locations. Arrows show general direction. Exact roads and borders stay open.</p>
+<details>
+<summary>Place sources</summary>
+<ul>
+<li><a href="https://biblical-archaeology.org/en/locations/tirzah/">Tirzah and Tell el-Far’ah North</a></li>
+<li><a href="https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Shechem">The hill country around Shechem</a></li>
+<li><a href="https://www.openbible.com/pulpit/1_kings/15.htm">Place notes for 1 Kings 15</a></li>
+</ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="time-title">
+<h2 id="time-title">How the two reigns line up</h2>
+<ul>
+<li>Abijam begins in Jeroboam’s eighteenth year.</li>
+<li>Asa begins in Jeroboam’s twentieth year.</li>
+<li>Nadab begins in Asa’s second year, and Baasha takes the throne in Asa’s third.</li>
+</ul>
+<p><a href="https://www.biblegateway.com/passage/?search=1+Kings+15%3A1%2C9%2C25-33&amp;version=WEB">Read the reign markers in 1 Kings 15</a></p>
+<details><summary>Why the Ramah episode has no BC year</summary>
+<p>Chronicles puts Baasha’s move in Asa’s thirty-sixth year. Kings places Baasha’s successor Elah on the throne in Asa’s twenty-sixth year. Both references are given here, with the episode’s BC year left open.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+16%3A1%3B+1+Kings+16%3A8&amp;version=WEB">Compare 2 Chronicles 16:1 and 1 Kings 16:8</a></p>
+</details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Jeroboam_and_Rehoboam.html">Previous chapter · Jeroboam and Rehoboam</a>
+<a rel="next" href="Considering_Christ_From_Baasha_to_Ahab.html">Next chapter · From Baasha to Ahab</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+16&amp;version=WEB">Next reading · Jehu’s warning and the rise of Omri (1 Kings 16)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "abijam-takes-throne",
+    "passage": "1 Kings 15:1–8",
+    "title": "Abijam succeeds Rehoboam",
+    "text": "Abijam, called Abijah in Chronicles, begins to reign in Jeroboam’s eighteenth year. Kings says his heart was not fully devoted to Yahweh and records that Yahweh kept a lamp in Jerusalem for David’s sake.",
+    "comparison": "2 Chronicles 13:1–2",
+    "places": [
+      "jerusalem",
+      "tirzah"
+    ],
+    "route": "",
+    "note": "Jerusalem is Abijam’s royal seat.",
+    "people": {
+      "jerusalem": "Abijam",
+      "tirzah": "Jeroboam"
+    },
+    "kingdom": "Judah"
+  },
+  {
+    "id": "abijah-at-zemaraim",
+    "passage": "2 Chronicles 13:3–20",
+    "title": "Abijah addresses Israel from Mount Zemaraim",
+    "text": "Abijah speaks from a mountain in Ephraim. He appeals to Yahweh’s covenant with David and compares the priests and worship of the two kingdoms. Judah calls out to Yahweh, prevails, and takes Bethel and other towns.",
+    "comparison": "1 Kings 15:6–8",
+    "places": [
+      "ephraim",
+      "bethel"
+    ],
+    "route": "",
+    "note": "Mount Zemaraim is in the hill country of Ephraim. The exact site stays open.",
+    "people": {"ephraim": "Abijah"},
+    "kingdom": "Both kingdoms"
+  },
+  {
+    "id": "asa-and-zerah",
+    "passage": "2 Chronicles 14:9–15",
+    "title": "Asa calls on Yahweh at Mareshah",
+    "text": "Zerah the Cushite comes against Asa at Mareshah. Asa prays for help, and Chronicles says Yahweh defeats the army before Judah. Asa and his men pursue it toward Gerar.",
+    "comparison": "",
+    "places": [
+      "mareshah",
+      "gerar"
+    ],
+    "route": "mareshah-gerar",
+    "note": "The pursuit runs southwest from Mareshah toward the proposed Gerar area.",
+    "people": {
+      "mareshah": "Asa, Zerah"
+    },
+    "kingdom": "Judah"
+  },
+  {
+    "id": "azariah-and-reform",
+    "passage": "1 Kings 15:9–15; 2 Chronicles 15:1–15",
+    "title": "Azariah urges Asa to seek Yahweh",
+    "text": "Azariah son of Oded urges Asa and Judah to seek Yahweh. Chronicles describes a covenant gathering in Jerusalem. Kings records Asa’s removal of idols and of Maacah from her position as queen mother. It also says the high places remained.",
+    "comparison": "2 Chronicles 15:16–19",
+    "places": [
+      "jerusalem"
+    ],
+    "route": "",
+    "note": "Jerusalem is the gathering place. Chronicles leaves Azariah’s exact meeting site open.",
+    "people": {
+      "jerusalem": "Asa"
+    },
+    "kingdom": "Judah"
+  },
+  {
+    "id": "nadab-at-gibbethon",
+    "passage": "1 Kings 15:25–28",
+    "title": "Baasha kills Nadab at Gibbethon",
+    "text": "Nadab, son of Jeroboam, begins to reign in Asa’s second year. While Israel besieges Gibbethon, a Philistine town, Baasha kills Nadab and takes the throne in Asa’s third year.",
+    "comparison": "1 Kings 14:19–20",
+    "places": [
+      "philistia"
+    ],
+    "route": "",
+    "note": "Gibbethon is named in the text. Its exact site stays open.",
+    "people": {},
+    "kingdom": "Israel"
+  },
+  {
+    "id": "baasha-rules-from-tirzah",
+    "passage": "1 Kings 15:29–34",
+    "title": "Baasha ends Jeroboam’s dynasty",
+    "text": "Baasha destroys Jeroboam’s household. Kings connects this to Yahweh’s warning through Ahijah the Shilonite. Baasha reigns at Tirzah, and Kings says he continues in Jeroboam’s ways.",
+    "comparison": "1 Kings 14:7–16",
+    "places": [
+      "tirzah",
+      "shiloh"
+    ],
+    "route": "",
+    "note": "Tirzah is Baasha’s capital. Shiloh is where Ahijah gave the earlier warning.",
+    "people": {
+      "tirzah": "Baasha", "shiloh": "Ahijah (earlier)"
+    },
+    "kingdom": "Israel"
+  },
+  {
+    "id": "ramah-and-damascus",
+    "passage": "1 Kings 15:16–19",
+    "title": "Baasha blocks travel through Ramah",
+    "text": "Baasha fortifies Ramah to stop people going in or out to Asa. Asa sends silver and gold from the temple and palace to Ben-Hadad at Damascus and asks him to break his treaty with Baasha.",
+    "comparison": "2 Chronicles 16:1–3",
+    "places": [
+      "ramah",
+      "jerusalem",
+      "damascus"
+    ],
+    "route": "jerusalem-damascus",
+    "note": "The arrow shows the direction of Asa’s appeal to Damascus. The messengers’ road stays open.",
+    "people": {
+      "ramah": "Baasha",
+      "jerusalem": "Asa",
+      "damascus": "Ben-Hadad"
+    },
+    "kingdom": "Both kingdoms"
+  },
+  {
+    "id": "raids-in-the-north",
+    "passage": "1 Kings 15:20–21",
+    "title": "Ben-Hadad strikes northern Israel",
+    "text": "Ben-Hadad sends commanders against Israel. Kings names Ijon, Dan, Abel Beth Maacah, Chinneroth, and the land of Naphtali. Baasha stops building at Ramah and goes back to Tirzah.",
+    "comparison": "2 Chronicles 16:4–5",
+    "places": [
+      "damascus",
+      "dan",
+      "tirzah",
+      "ramah"
+    ],
+    "route": "damascus-dan",
+    "note": "Dan anchors the northern area of the raids. The order of the attacks and the roads stay open.",
+    "people": {
+      "damascus": "Ben-Hadad",
+      "tirzah": "Baasha"
+    },
+    "kingdom": "Both kingdoms"
+  },
+  {
+    "id": "asa-reuses-ramah",
+    "passage": "1 Kings 15:22; 2 Chronicles 16:6",
+    "title": "Asa moves Ramah’s stone and timber",
+    "text": "Asa calls out the people of Judah. They take the stone and timber from Baasha’s work at Ramah. Asa uses them to build up Geba of Benjamin and Mizpah.",
+    "comparison": "",
+    "places": [
+      "ramah",
+      "geba",
+      "mizpah"
+    ],
+    "route": "ramah-neighbors",
+    "note": "Geba and Mizpah are close to Ramah. The map spreads them slightly so each place can be read.",
+    "people": {},
+    "kingdom": "Judah"
+  },
+  {
+    "id": "hanani-warns-asa",
+    "passage": "2 Chronicles 16:7–10",
+    "title": "Hanani questions Asa’s trust",
+    "text": "Hanani tells Asa that he relied on the king of Aram instead of Yahweh. He recalls how Yahweh helped Asa against the much larger army. Asa is angry, puts Hanani in prison, and oppresses some of the people.",
+    "comparison": "2 Chronicles 14:9–15",
+    "places": [
+      "jerusalem",
+      "damascus"
+    ],
+    "route": "",
+    "note": "Asa rules from Jerusalem. Chronicles leaves the place of Hanani’s encounter open.",
+    "people": {
+      "jerusalem": "Asa",
+      "damascus": "Ben-Hadad"
+    },
+    "kingdom": "Judah"
+  }
+];
+const placeInfo = {"damascus": ["Damascus", "Asa’s messengers go to Ben-Hadad, who rules from Damascus in Aram."], "dan": ["Dan", "One of the northern places struck by Ben-Hadad’s commanders."], "tirzah": ["Tirzah", "Baasha reigns here and returns when he hears of the northern attacks."], "shiloh": ["Shiloh", "Ahijah warns Jeroboam’s wife of what will happen to his house."], "bethel": ["Bethel", "Chronicles names Bethel among the towns Abijah takes from Jeroboam."], "ephraim": ["Ephraim", "Abijah speaks from Mount Zemaraim in the hill country of Ephraim. Its exact site stays open."], "ramah": ["Ramah", "Baasha builds up Ramah to block travel to and from Asa’s kingdom."], "geba": ["Geba", "Asa builds up Geba of Benjamin with material from Ramah."], "mizpah": ["Mizpah", "Asa builds up Mizpah with material from Ramah. The map uses a proposed area."], "jerusalem": ["Jerusalem", "Royal seat of Abijam and Asa. Asa sends treasure from the temple and palace to Ben-Hadad."], "philistia": ["Philistia", "The town of Gibbethon belonged to the Philistines. The marker shows the region only."], "mareshah": ["Mareshah", "Asa meets Zerah in the Valley of Zephathah at Mareshah."], "gerar": ["Gerar", "The pursuit reaches Gerar. Its location is shown in a proposed area."]};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapRoutes = [...document.querySelectorAll('[data-route]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Abijam: 'judah', Abijah: 'judah', Asa: 'judah', Azariah: 'judah', Hanani: 'judah',
+  Jeroboam: 'israel', Nadab: 'israel', Baasha: 'israel', 'Ahijah (earlier)': 'israel',
+  'Ben-Hadad': 'other', Zerah: 'other'
+};
+const peopleNotes = {
+  'azariah-and-reform': ['Azariah', 'A prophet speaking to Asa and the people of Judah. His meeting place stays open.'],
+  'nadab-at-gibbethon': ['Nadab and Baasha', 'King of Israel and his successor. They were at Gibbethon, whose exact site stays open.'],
+  'hanani-warns-asa': ['Hanani', 'A seer speaking to Asa. His meeting place stays open.']
+};
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const line of mapRoutes) line.toggleAttribute('hidden', line.dataset.route !== scene.route);
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.textContent = (index ? ', ' : '') + name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  const note = peopleNotes[scene.id];
+  get('people-note').hidden = !note;
+  if (note) {
+    const [names, message] = note;
+    const label = get('people-note-names');
+    label.textContent = names + ' ·';
+    label.dataset.realm = scene.kingdom === 'Israel' ? 'israel' : 'judah';
+    get('people-note-text').textContent = message;
+  }
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-abijam-asa-nadab-baasha-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-kingdom').textContent = scene.kingdom;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

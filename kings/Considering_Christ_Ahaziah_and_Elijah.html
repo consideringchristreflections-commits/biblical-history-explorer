@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahaziah and Elijah | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 7px}
+.reigns .panel{padding:8px 11px}
+.north-reign{border-left:4px solid var(--israel)}
+.south-reign{border-left:4px solid var(--judah)}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+#scene-kingdom{font-size:.87rem;font-weight:750;margin:0}
+.scene-map .map-kingdom{fill:var(--realm-color);font-size:13px;letter-spacing:1px}
+.map-caption{font-size:.86rem;margin-top:6px}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.approx-pin{fill:none;stroke:#777466;stroke-width:2;stroke-dasharray:3 3}
+.scene-place .approx-pin{stroke:#833c2a}
+.selected-place .approx-pin{stroke:#124e43;stroke-width:3}
+.unplaced{padding:6px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.unplaced strong{color:var(--realm-color)}
+.unplaced.selected-place{border-color:#1b5b50;background:#e0ece7}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Ahaziah and Elijah</h1>
+<div class="reigns" aria-label="Approximate reigns">
+<div class="panel north-reign"><strong>Israel · North</strong><br>Ahaziah · c. 853–852 BC</div>
+<div class="panel south-reign"><strong>Judah · South</strong><br>Jehoshaphat · c. 873/872–848 BC</div>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · Jehoshaphat’s range includes his early overlap with Asa.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p id="scene-kingdom" class="passage">Israel and Judah</p>
+<p class="passage" id="passage">2 Kings 1:1</p>
+<h2 id="scene-title">Moab rebels after Ahab’s death</h2>
+<p id="scene-text">Second Kings opens with a short notice. Once Ahab is dead, Moab rebels against Israel. Chapter 3 will return to what happened and name Moab’s king, Mesha.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+1%3A1&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 440 306" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Samaria, Ekron, Jerusalem, and Moab</title>
+<desc id="map-description">North is up. Ekron is southwest of Samaria and west of Jerusalem. Moab is east of the Dead Sea. The dashed arrow, when shown, indicates the intended direction toward Ekron.</desc>
+<defs>
+<marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker>
+</defs>
+<rect width="440" height="306" rx="9" fill="#f3ead5"/>
+<path d="M0 0H129Q114 53 88 101Q71 141 55 190Q39 228 29 263L17 306H0Z" fill="#cfe4e9"/>
+<path d="M291 0Q296 30 290 54Q282 87 288 108T285 161Q281 184 288 218" class="map-river"/>
+<ellipse cx="291" cy="35" rx="10" ry="15" fill="#b9d8e1" stroke="#5c8490"/>
+<path d="M282 216Q297 210 301 232Q304 253 305 271L297 285L279 276Q276 256 278 232Z" fill="#b9d8e1" stroke="#5c8490"/>
+<text x="9" y="41" class="map-water"><tspan x="9">Med.</tspan><tspan x="9" dy="18">Sea</tspan></text>
+<text x="275" y="39" text-anchor="end" class="map-water">Sea of Galilee</text>
+<text x="300" y="153" class="map-water">Jordan</text>
+<text x="293" y="299" text-anchor="middle" class="map-water">Dead Sea</text>
+<text x="398" y="28" class="map-north">N ↑</text>
+<text x="119" y="92" data-realm="israel" class="map-kingdom">ISRAEL</text>
+<text x="180" y="286" data-realm="judah" class="map-kingdom">JUDAH</text>
+<text x="55" y="277" data-realm="other" class="map-kingdom">PHILISTIA</text>
+<path data-movement="intended" class="travel-arrow" d="M191 128L117 223" aria-hidden="true" hidden/>
+<g data-point="samaria"><circle cx="199" cy="116" r="5" class="map-pin"/><text x="212" y="121">Samaria</text><text class="map-person" data-person-at="samaria" x="210" y="140" hidden></text></g>
+<g data-point="ekron"><circle cx="108" cy="234" r="5" class="map-pin"/><text x="96" y="239" text-anchor="end">Ekron</text></g>
+<g data-point="jerusalem"><circle cx="212" cy="233" r="5" class="map-pin"/><text x="224" y="224" text-anchor="end">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="223" y="256" text-anchor="end" hidden></text></g>
+<g data-point="moab"><ellipse cx="357" cy="259" rx="45" ry="24" class="approx-pin"/><text x="357" y="264" text-anchor="middle">Moab</text></g>
+</svg>
+<p class="muted map-caption">Dashed outline · Moab region<br>Dashed arrow · intended direction toward Ekron</p>
+<p data-point="hill" class="unplaced" hidden><strong data-realm="israel">Elijah</strong> · Unnamed hill, location open</p>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Other kingdoms</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Place sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI01.htm">Samaria, Ekron, and the unnamed hill in 2 Kings 1</a></li>
+<li><a href="https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/miqne-tel-ekron/">Tel Miqne and the identification of Ekron</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Whose word does the king seek?</h2>
+<p>Ahaziah wants to know whether he will recover. Elijah’s question is about where the king turns for an answer. The question appears three times as the word moves from Elijah to the messengers and then to the king himself.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Kings+1%3A3%2C6%2C16&amp;version=WEB">Compare the three times Elijah’s question appears</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Micaiah_and_Ramoth_Gilead.html">Previous chapter · Micaiah and Ramoth Gilead</a>
+<a rel="next" href="Considering_Christ_Elijah_and_Elisha_Cross_the_Jordan.html">Next chapter · Elijah and Elisha Cross the Jordan</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+2&amp;version=WEB">Next reading · Elijah and Elisha cross the Jordan (2 Kings 2)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "moab-breaks-away",
+    "passage": "2 Kings 1:1",
+    "title": "Moab rebels after Ahab’s death",
+    "text": "Second Kings opens with a short notice. Once Ahab is dead, Moab rebels against Israel. Chapter 3 will return to what happened and name Moab’s king, Mesha.",
+    "comparison": "2 Kings 3:4–7",
+    "places": [
+      "samaria",
+      "moab"
+    ],
+    "kingdom": "Israel and Moab",
+    "note": "Moab lies east of the Dead Sea. This verse records the revolt without naming a battle or a route.",
+    "people": {}
+  },
+  {
+    "id": "ahaziah-sends-to-ekron",
+    "passage": "2 Kings 1:2",
+    "title": "Ahaziah sends messengers toward Ekron",
+    "text": "Ahaziah, Ahab’s son, falls through the lattice of his upstairs room in Samaria. He sends messengers to ask Baal Zebub, the god of Ekron, whether he will recover.",
+    "places": [
+      "samaria",
+      "ekron"
+    ],
+    "kingdom": "Israel and Philistia",
+    "movement": "intended",
+    "note": "Ekron is southwest of Samaria. The arrow points toward the intended destination. The road stays open.",
+    "people": {
+      "samaria": "Ahaziah"
+    }
+  },
+  {
+    "id": "elijah-turns-them-back",
+    "passage": "2 Kings 1:3–8",
+    "title": "Elijah sends the messengers back",
+    "text": "Yahweh’s angel tells Elijah to meet the messengers. Elijah asks why the king is sending to Ekron, as if there were no God in Israel. He says Ahaziah will die. The messengers return to Samaria, and Ahaziah recognizes Elijah from their description.",
+    "places": [
+      "samaria",
+      "ekron"
+    ],
+    "kingdom": "Israel and Philistia",
+    "note": "Ekron was their intended destination. Kings describes an early return and leaves the meeting place open.",
+    "people": {
+      "samaria": "Ahaziah"
+    }
+  },
+  {
+    "id": "the-first-two-captains",
+    "passage": "2 Kings 1:9–12",
+    "title": "Two captains order Elijah to come down",
+    "text": "Ahaziah sends a captain and his company, then sends a second. Each orders Elijah down from the hill in the king’s name. In both encounters, fire comes down and the company dies.",
+    "places": [
+      "samaria",
+      "hill"
+    ],
+    "kingdom": "Israel · North",
+    "note": "The account places Elijah on a hilltop. Its name and location stay open.",
+    "people": {}
+  },
+  {
+    "id": "the-third-captain-pleads",
+    "passage": "2 Kings 1:13–15",
+    "title": "The third captain pleads for their lives",
+    "text": "The third captain kneels before Elijah and asks him to spare his life and the lives of his men. Yahweh’s angel tells Elijah to go down with him and says he need not be afraid.",
+    "places": [
+      "hill"
+    ],
+    "kingdom": "Israel · North",
+    "note": "The scene is still at the unnamed hill. The chapter gives no route from there to the king.",
+    "people": {}
+  },
+  {
+    "id": "elijah-tells-the-king",
+    "passage": "2 Kings 1:15–16",
+    "title": "Elijah brings the same word to Ahaziah",
+    "text": "Elijah goes to the king and repeats the question the messengers heard. Why had Ahaziah sent to ask Baal Zebub of Ekron when he could have sought the word of the God of Israel? Elijah tells him again that he will die.",
+    "places": [
+      "samaria"
+    ],
+    "kingdom": "Israel · North",
+    "note": "The king’s upper room is in Samaria. There Elijah delivers Yahweh’s word to him in person.",
+    "people": {
+      "samaria": "Ahaziah, Elijah"
+    }
+  },
+  {
+    "id": "jehoram-succeeds-ahaziah",
+    "passage": "2 Kings 1:17–18",
+    "title": "Jehoram succeeds Ahaziah in Israel",
+    "text": "Ahaziah dies without a son. His brother Jehoram, also called Joram, becomes king of Israel. This chapter also mentions a different Jehoram, the son of Jehoshaphat in Judah. Both houses have a king by that name.",
+    "comparison": "2 Kings 3:1",
+    "places": [
+      "samaria",
+      "jerusalem"
+    ],
+    "kingdom": "Israel and Judah",
+    "note": "Samaria is the northern royal seat. Jerusalem gives the setting for the other Jehoram’s kingdom.",
+    "people": {
+      "samaria": "Jehoram of Israel",
+      "jerusalem": "Jehoram of Judah"
+    }
+  }
+];
+
+const placeInfo = {
+  "samaria": [
+    "Samaria",
+    "Israel’s capital. Ahaziah falls through the lattice of his upper room here and later hears Elijah’s message in person."
+  ],
+  "ekron": [
+    "Ekron",
+    "A Philistine city identified with Tel Miqne. Ahaziah sends to ask its god, Baal Zebub, about his recovery."
+  ],
+  "moab": [
+    "Moab",
+    "Moab lies east of the Dead Sea. Chapter 3 names Mesha as the king who rebels."
+  ],
+  "hill": [
+    "Unnamed hill",
+    "Elijah encounters the three captains at a hill whose location is left open in the account."
+  ],
+  "jerusalem": [
+    "Jerusalem",
+    "Judah’s capital. The Jehoram of Judah named in verse 17 is Jehoshaphat’s son."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Ahaziah: 'israel', Elijah: 'israel',
+  'Jehoram of Israel': 'israel', 'Jehoram of Judah': 'judah'
+};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.dataset.point === 'hill') point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-ahaziah-and-elijah-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-kingdom').textContent = scene.kingdom;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

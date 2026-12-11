@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fall of Samaria | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.region-name{font-size:14px;letter-spacing:1px}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.scene-map .region-name{font-size:14px;letter-spacing:1px}
+.scene-map .selected-place .region-name{text-decoration:underline}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 15px}
+.reigns p{flex:1 1 130px;background:var(--paper);border-left:4px solid var(--realm-color);margin:0;padding:7px 9px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>The Fall of Samaria</h1>
+<p class="era">2 Kings 17 · The end of the northern kingdom · Around 722 BC</p>
+<div class="reigns" aria-label="Rulers during the crisis">
+<p data-realm="israel"><strong>Israel</strong><br>Hoshea · last king of Israel</p>
+<p data-realm="judah"><strong>Judah</strong><br>Ahaz and Hezekiah in this period</p>
+<p data-realm="other"><strong>Assyria</strong><br>Shalmaneser V and Sargon II</p>
+</div>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 17:1–3</p>
+<h2 id="scene-title">Hoshea pays tribute to Assyria</h2>
+<p id="scene-text">Hoshea son of Elah rules Israel from Samaria for nine years. Kings says he does evil, though it distinguishes him from the earlier kings of Israel. When Shalmaneser of Assyria comes against him, Hoshea becomes his subject and pays tribute.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+17%3A1-3&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 480 345" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Samaria, Egypt, and the regions named in the resettlements</title>
+<desc id="map-description">North is up. Egypt is southwest of Samaria. Hamath is north of Samaria. Assyria and the Habor River are east of Hamath, and Babylonia lies farther southeast. Media is farther east. Arrows show general movement in each scene.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="480" height="345" rx="9" fill="#f3ead5"/>
+<path d="M0 0H172Q161 38 146 73Q121 117 106 159Q88 204 66 237L42 261L0 270Z" fill="#cfe4e9"/>
+<path d="M213 12Q232 35 230 60Q228 87 254 105Q292 132 311 164T379 237" class="water-line"/>
+<path d="M291 12Q298 46 319 80Q348 111 352 153T389 234" class="water-line"/>
+<path d="M262 49Q269 74 256 103" class="water-line"/>
+<text x="18" y="95" class="water-label"><tspan x="18">Med.</tspan><tspan x="18" dy="17">Sea</tspan></text>
+<text x="266" y="142" class="water-label" text-anchor="end">Euphrates</text>
+<text x="355" y="109" class="water-label">Tigris</text>
+<text x="433" y="27">N ↑</text>
+<g aria-hidden="true">
+<path data-movement="egypt" class="travel-arrow" d="M121 205Q96 243 66 280" hidden/>
+<path data-movement="out" class="travel-arrow" d="M133 185Q171 144 239 71" hidden/>
+<path data-movement="out" class="travel-arrow" d="M133 195Q224 229 387 165" hidden/>
+<path data-movement="in" class="travel-arrow" d="M156 122L132 178" hidden/>
+<path data-movement="in" class="travel-arrow" d="M318 187Q243 186 143 192" hidden/>
+</g>
+<g data-point="egypt"><text x="20" y="303" class="region-name">EGYPT</text></g>
+<g data-point="samaria"><circle cx="125" cy="192" r="5" class="city-pin"/><text x="116" y="183" text-anchor="end">Samaria</text><text class="map-person" data-person-at="samaria" x="111" y="202" text-anchor="end" hidden></text></g>
+<g data-point="bethel"><circle cx="132" cy="221" r="5" class="city-pin"/><text x="143" y="226">Bethel</text></g>
+<g data-point="jerusalem"><circle cx="132" cy="247" r="5" class="city-pin"/><text x="143" y="251">Jerusalem</text></g>
+<g data-point="dan"><circle cx="152" cy="137" r="5" class="city-pin"/><text x="139" y="141" text-anchor="end">Dan</text></g>
+<g data-point="hamath"><circle cx="161" cy="105" r="5" class="city-pin"/><text x="173" y="104">Hamath</text></g>
+<g data-point="gozan"><circle cx="260" cy="59" r="5" class="city-pin"/><text x="246" y="49" text-anchor="end">Habor / Gozan</text></g>
+<g data-point="assyria"><text x="320" y="58" class="region-name">ASSYRIA</text></g>
+<g data-point="media"><text x="396" y="160" class="region-name">MEDIA</text></g>
+<g data-point="cuthah"><circle cx="361" cy="200" r="5" class="city-pin"/><text x="371" y="198">Cuthah</text></g>
+<g data-point="babylon"><circle cx="349" cy="222" r="5" class="city-pin"/><text x="337" y="229" text-anchor="end">Babylon</text></g>
+</svg>
+<p class="muted map-caption">Dashed arrows · general movement. Exact routes stay open.</p>
+<div class="local-places" aria-label="Places with open locations">
+<p data-point="halah" hidden><strong>Halah</strong> · Deportation destination, precise site open</p>
+<p data-point="avva" hidden><strong>Avva</strong> · Place people were taken from, precise site open</p>
+<p data-point="sepharvaim" hidden><strong>Sepharvaim</strong> · Place people were taken from, precise site open</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Other kingdoms</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and place sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI17.htm">2 Kings 17 in the World English Bible</a></li>
+<li><a href="https://www.openbible.info/geo/ancient/a924b16">Gozan and Tell Halaf</a></li>
+<li><a href="https://www.openbible.info/geo/ancient/abf176f/halah">Proposed locations for Halah</a></li>
+<li><a href="https://www.openbible.info/geo/ancient/a538831">Cuthah and Tell Ibrahim</a></li></ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">From compassion to exile</h2>
+<p>Earlier, Kings says Yahweh saw the suffering of Israel and showed compassion because of his covenant with Abraham, Isaac, and Jacob. Here Kings recalls that Yahweh kept sending prophets to call Israel back. Hosea lets us hear Yahweh’s grief over Ephraim as Assyria closes in.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Kings+13%3A22-23%3B+2+Kings+17%3A13-15%3B+Hosea+11%3A1-9&amp;version=WEB">Read Kings and Hosea together</a></p>
+<details><summary>Why the date is approximate</summary>
+<p>A Babylonian chronicle associates Samaria with Shalmaneser V. Sargon II also claims victory at Samaria. Scholars differ on how to fit these records together, including the relationship between the fall around 722 BC and Sargon’s campaign in 720 BC.</p>
+<p><a href="https://www.sbl-site.org/wp-content/uploads/2024/12/Historical-Roots_SBL_Nelson.pdf#page=145">Read a historical discussion of the records</a></p></details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Ahaz_Isaiah_and_Assyria.html">Previous chapter · Ahaz, Isaiah, and Assyria</a>
+<a rel="next" href="Considering_Christ_Hezekiah_and_Assyria_at_Jerusalem.html">Next chapter · Hezekiah and Assyria at Jerusalem</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+18&amp;version=WEB">Next reading · Hezekiah and Judah (2 Kings 18)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "hoshea-pays-tribute",
+    "passage": "2 Kings 17:1–3",
+    "title": "Hoshea pays tribute to Assyria",
+    "text": "Hoshea son of Elah rules Israel from Samaria for nine years. Kings says he does evil, though it distinguishes him from the earlier kings of Israel. When Shalmaneser of Assyria comes against him, Hoshea becomes his subject and pays tribute.",
+    "places": [
+      "samaria",
+      "assyria"
+    ],
+    "note": "Samaria is Hoshea’s royal seat. Assyria is the empire demanding tribute.",
+    "people": {
+      "samaria": "Hoshea"
+    },
+    "movement": null,
+    "comparison": "2 Kings 15:29–30"
+  },
+  {
+    "id": "an-appeal-to-egypt",
+    "passage": "2 Kings 17:4",
+    "title": "Hoshea appeals to Egypt",
+    "text": "Hoshea sends messengers to So, king of Egypt, and stops paying his yearly tribute. The king of Assyria discovers what Hoshea has done and puts him in prison.",
+    "places": [
+      "samaria",
+      "egypt"
+    ],
+    "note": "The arrow shows the general direction of the appeal. The routes and the prison site stay open.",
+    "people": {},
+    "movement": "egypt",
+    "comparison": "Hosea 7:8–12"
+  },
+  {
+    "id": "samaria-falls",
+    "passage": "2 Kings 17:5–6",
+    "title": "Samaria falls after a three-year siege",
+    "text": "The king of Assyria invades the land and besieges Samaria for three years. In Hoshea’s ninth year, the city falls. The northern kingdom comes to an end.",
+    "places": [
+      "samaria",
+      "assyria"
+    ],
+    "note": "Kings names Shalmaneser when pressure begins and calls the conqueror “the king of Assyria” in verse 6.",
+    "people": {},
+    "movement": null,
+    "comparison": "2 Kings 18:9–12"
+  },
+  {
+    "id": "israelites-are-deported",
+    "passage": "2 Kings 17:6",
+    "title": "Israelites are deported eastward",
+    "text": "Assyria takes people away from Israel and settles them in Halah, by the Habor River in the region of Gozan, and in cities of the Medes.",
+    "places": [
+      "samaria",
+      "gozan",
+      "media",
+      "halah"
+    ],
+    "note": "The arrow shows the general direction of deportation. The route, the exact site of Halah, and the particular cities in Media stay open.",
+    "people": {},
+    "movement": "out",
+    "comparison": null
+  },
+  {
+    "id": "why-kings-says-israel-fell",
+    "passage": "2 Kings 17:7–18",
+    "title": "Kings explains why Israel fell",
+    "text": "Kings remembers that Yahweh brought Israel out of Egypt. It says Israel turned to other gods, built high places, set up Asherah poles, and made two calves. Yahweh sent prophets and seers to call Israel and Judah back. The people refused to listen.",
+    "places": [
+      "samaria",
+      "bethel",
+      "dan"
+    ],
+    "note": "Bethel and Dan are the locations of the two calves named in the earlier account of Jeroboam.",
+    "people": {},
+    "movement": null,
+    "comparison": "1 Kings 12:26–33"
+  },
+  {
+    "id": "kings-looks-back-to-jeroboam",
+    "passage": "2 Kings 17:19–23",
+    "title": "Kings traces the story back to Jeroboam",
+    "text": "Kings looks back to the division of the kingdom and to Jeroboam son of Nebat. It says Israel continued in his ways until the exile. The account also says Judah followed practices Israel had introduced.",
+    "places": [
+      "samaria",
+      "jerusalem"
+    ],
+    "note": "Both kingdoms appear in the narrator’s account. At this point Judah remains, with Jerusalem as its capital.",
+    "people": {},
+    "movement": null,
+    "comparison": "2 Kings 13:22–23"
+  },
+  {
+    "id": "assyria-settles-new-people",
+    "passage": "2 Kings 17:24",
+    "title": "Assyria moves other peoples into Samaria",
+    "text": "Assyria brings people from Babylon, Cuthah, Avva, Hamath, and Sepharvaim to live in the cities of Samaria. These are the communities the chapter names as it turns to life in the region after the fall.",
+    "places": [
+      "hamath",
+      "babylon",
+      "cuthah",
+      "avva",
+      "sepharvaim",
+      "samaria"
+    ],
+    "note": "The arrows show the broad movement into the Samaria region. Avva and Sepharvaim are listed with their sites left open.",
+    "people": {},
+    "movement": "in",
+    "comparison": null
+  },
+  {
+    "id": "a-priest-returns-to-bethel",
+    "passage": "2 Kings 17:25–33",
+    "title": "A priest returns to teach at Bethel",
+    "text": "After lions kill some of the settlers, the king of Assyria sends back a priest who had been taken from Samaria. The priest lives at Bethel and teaches the people how to fear Yahweh. The communities continue to serve their own gods as well.",
+    "places": [
+      "bethel",
+      "samaria"
+    ],
+    "note": "Bethel is the place where the returned priest teaches. The account describes worship across the cities of Samaria.",
+    "people": {},
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "the-covenant-at-the-close",
+    "passage": "2 Kings 17:34–41",
+    "title": "Kings closes with Yahweh’s covenant",
+    "text": "The chapter recalls Yahweh’s covenant with the children of Jacob, whom he named Israel. Yahweh had called Israel to worship him and remember his commands. Kings ends by saying the peoples in the land continued to serve their images as they had before.",
+    "places": [
+      "samaria"
+    ],
+    "note": "The chapter closes in the Samaria region. Hosea’s words about Ephraim give another view of Yahweh’s care for Israel.",
+    "people": {},
+    "movement": null,
+    "comparison": "Hosea 11:1–9"
+  }
+];
+
+const placeInfo = {
+  "samaria": [
+    "Samaria",
+    "Hoshea’s capital. The city falls after three years of siege, and the chapter then describes resettlement in its region."
+  ],
+  "assyria": [
+    "Assyria",
+    "Shalmaneser receives Hoshea’s tribute. The Assyrian empire conquers Samaria and moves populations in both directions."
+  ],
+  "egypt": [
+    "Egypt",
+    "Hoshea sends to So, whom Kings calls king of Egypt. This map shows Egypt as a region."
+  ],
+  "gozan": [
+    "Habor and Gozan",
+    "Gozan is commonly identified with Tell Halaf. The Habor is commonly identified with the Khabur River."
+  ],
+  "media": [
+    "Cities of the Medes",
+    "Kings names cities of the Medes as destinations. The specific cities are left open."
+  ],
+  "halah": [
+    "Halah",
+    "A destination named in 2 Kings 17:6. The precise location stays open."
+  ],
+  "dan": [
+    "Dan",
+    "The northern sanctuary where Jeroboam I set up one of his two calves."
+  ],
+  "bethel": [
+    "Bethel",
+    "Jeroboam placed one of his calves here. After the fall, a priest returned from exile and taught here."
+  ],
+  "jerusalem": [
+    "Jerusalem",
+    "Judah’s capital. Judah remains after the fall of Samaria."
+  ],
+  "hamath": [
+    "Hamath",
+    "One of the places from which Assyria moves people into Samaria’s cities."
+  ],
+  "babylon": [
+    "Babylon",
+    "One of the places in Babylonia named as a source of settlers."
+  ],
+  "cuthah": [
+    "Cuthah",
+    "A city in Babylonia, commonly identified with Tell Ibrahim."
+  ],
+  "avva": [
+    "Avva",
+    "One of the places listed in verse 24. The precise site stays open."
+  ],
+  "sepharvaim": [
+    "Sepharvaim",
+    "One of the places listed in verse 24. The precise site stays open."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {Hoshea: 'israel'};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-the-fall-of-samaria-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

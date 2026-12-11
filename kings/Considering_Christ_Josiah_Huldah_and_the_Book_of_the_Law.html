@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josiah, Huldah, and the Book of the Law | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.reigns p{flex:1 1 160px;background:var(--paper);border-left:4px solid var(--judah);margin:0;padding:7px 9px}
+.region-wash{fill:#d4a657;fill-opacity:.24;stroke:#9b7b4b;stroke-dasharray:4 3}
+.scene-place .region-wash{fill-opacity:.44}
+.selected-place .region-wash{stroke:#124e43;stroke-width:2}
+.milestones dt{font-weight:750}
+.milestones dd{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Josiah, Huldah, and the Book of the Law</h1>
+<p class="era">2 Kings 22 · With 2 Chronicles 34 and Jeremiah 1</p>
+<div class="reigns" aria-label="Approximate dates">
+<p><strong>Josiah’s reign</strong> · c. 640–609 BC</p>
+<p><strong>Book found</strong> · Eighteenth year, c. 622/621 BC</p>
+</div>
+<p class="era"><a href="https://www.americanbible.org/engage/bible-resources/articles/josiah/">Reign and discovery dates</a></p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 22:1–2</p>
+<h2 id="scene-title">Josiah becomes king at eight</h2>
+<p id="scene-text">Josiah, the son of Amon, begins to reign at eight years old. He rules Judah for thirty-one years. Kings says he does what is right in Yahweh’s eyes and walks in the ways of David.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+22%3A1-2&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 420 305" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Jerusalem, Anathoth, and the areas to the north</title>
+<desc id="map-description">North is up. Anathoth is northeast of Jerusalem. Shading in the north indicates the general area where Chronicles describes Josiah removing idols. Sites within Jerusalem are listed below the map.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M0 0H142Q130 52 95 103Q70 151 48 204L15 305H0Z" fill="#cfe4e9"/>
+<path d="M287 14Q280 44 283 70T280 112Q275 148 279 196L280 234" class="water-line"/>
+<ellipse cx="284" cy="68" rx="11" ry="18" fill="#b9d8e1"/>
+<path d="M273 228Q286 219 291 244L291 269L283 293L272 278Z" class="sea-shape"/>
+<text x="15" y="63" class="water-label"><tspan x="15">Med.</tspan><tspan x="15" dy="17">Sea</tspan></text>
+<text x="300" y="73" class="water-label">Sea of Galilee</text>
+<text x="303" y="275" class="water-label">Dead Sea</text>
+<text x="375" y="28">N ↑</text>
+<g data-point="north"><path d="M201 39Q238 31 256 56L252 121Q244 154 216 164Q180 147 185 113Z" class="region-wash"/><text x="170" y="83" text-anchor="end">Former</text><text x="170" y="102" text-anchor="end">northern</text><text x="170" y="121" text-anchor="end">kingdom</text></g>
+<g data-point="anathoth"><circle cx="235" cy="196" r="5" class="city-pin"/><text x="249" y="193">Anathoth</text><text class="map-person" data-person-at="anathoth" x="250" y="213" hidden></text></g>
+<g data-point="jerusalem"><circle cx="219" cy="230" r="5" class="city-pin"/><text x="206" y="229" text-anchor="end">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="205" y="249" text-anchor="end" hidden></text></g>
+</svg>
+<p class="muted map-caption">Shading · general northern area named in Chronicles</p>
+<div class="local-places" aria-label="Settings in Jerusalem">
+<p data-point="temple" hidden><strong>Yahweh’s house</strong> · Where Hilkiah finds the book</p>
+<p data-point="royal" hidden><strong>Before the king</strong> · Where Shaphan reads the book</p>
+<p data-point="huldah" hidden><strong>Second Quarter</strong> · Huldah’s district, precise site open</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">Judah · South</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI22.htm">2 Kings 22 in the World English Bible</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+34&amp;version=WEB">Josiah’s early reforms and the parallel account</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=Jeremiah+1%3A1-3%3B+Zephaniah+1%3A1&amp;version=WEB">Jeremiah and Zephaniah in Josiah’s reign</a></li></ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Four dates within Josiah’s reign</h2>
+<dl class="milestones">
+<dt>Eighth year</dt><dd>Josiah begins seeking the God of David.</dd>
+<dt>Twelfth year</dt><dd>He begins removing the high places and idols.</dd>
+<dt>Thirteenth year</dt><dd>Yahweh’s word comes to Jeremiah.</dd>
+<dt>Eighteenth year</dt><dd>Hilkiah finds the book during the Temple repairs. Josiah sends to Huldah.</dd>
+</dl>
+<details><summary>What book did Hilkiah find?</summary>
+<p>Kings calls it the book of the law. Many scholars associate the scroll with a form of Deuteronomy. Its exact contents stay open in the account.</p>
+<p><a href="https://academic.oup.com/book/10899">Read the historical discussion</a></p>
+</details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Manasseh_and_Amon.html">Previous chapter · Manasseh and Amon</a>
+<a rel="next" href="Considering_Christ_Josiahs_Covenant_Passover_and_Megiddo.html">Next chapter · Josiah’s Covenant, Passover, and Megiddo</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+23&amp;version=WEB">Next reading · Josiah’s reforms, Passover, and Megiddo (2 Kings 23)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "josiah-becomes-king",
+    "passage": "2 Kings 22:1–2",
+    "title": "Josiah becomes king at eight",
+    "text": "Josiah, the son of Amon, begins to reign at eight years old. He rules Judah for thirty-one years. Kings says he does what is right in Yahweh’s eyes and walks in the ways of David.",
+    "places": [
+      "jerusalem"
+    ],
+    "note": "Jerusalem is Josiah’s royal seat.",
+    "people": {
+      "jerusalem": "Josiah"
+    },
+    "comparison": "2 Kings 21:23–26"
+  },
+  {
+    "id": "josiah-seeks-yahweh",
+    "passage": "2 Chronicles 34:3–7",
+    "title": "Josiah seeks Yahweh and begins to remove idols",
+    "text": "Chronicles says that in his eighth year as king, Josiah begins to seek the God of David. In his twelfth year he begins to remove the high places, Asherah poles, images, and altars. Chronicles names places in Judah and in the former northern kingdom.",
+    "places": [
+      "jerusalem",
+      "north"
+    ],
+    "note": "The northern shading shows the reach of the account toward Naphtali. The exact route and the locations of most altars stay open.",
+    "people": {
+      "jerusalem": "Josiah"
+    },
+    "comparison": null
+  },
+  {
+    "id": "jeremiah-receives-yahwehs-word",
+    "passage": "Jeremiah 1:1–3",
+    "title": "Yahweh’s word comes to Jeremiah",
+    "text": "Jeremiah is from the priests of Anathoth in Benjamin. Yahweh’s word comes to him in Josiah’s thirteenth year, five regnal years before the discovery of the book. Zephaniah’s book also places his message in Josiah’s reign and leaves the year open.",
+    "places": [
+      "anathoth",
+      "jerusalem"
+    ],
+    "note": "Anathoth is Jeremiah’s home, northeast of Jerusalem. The text leaves the exact place where he receives the word open.",
+    "people": {
+      "anathoth": "Jeremiah",
+      "jerusalem": "Josiah"
+    },
+    "comparison": "Zephaniah 1:1"
+  },
+  {
+    "id": "josiah-orders-repairs",
+    "passage": "2 Kings 22:3–7",
+    "title": "Josiah sends Shaphan to arrange Temple repairs",
+    "text": "In Josiah’s eighteenth year, he sends Shaphan the scribe to Hilkiah the high priest. The money given at Yahweh’s house is to pay the workers and buy timber and stone for the repairs.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "note": "The funds go to repair Yahweh’s house in Jerusalem.",
+    "people": {
+      "jerusalem": "Shaphan, Hilkiah"
+    },
+    "comparison": "2 Chronicles 34:8–13"
+  },
+  {
+    "id": "hilkiah-finds-the-book",
+    "passage": "2 Kings 22:8",
+    "title": "Hilkiah finds the book of the law",
+    "text": "Hilkiah tells Shaphan that he has found the book of the law in Yahweh’s house. He gives it to Shaphan, who reads it.",
+    "places": [
+      "temple",
+      "jerusalem"
+    ],
+    "note": "Hilkiah finds the book in the Temple. Kings does not specify where within the Temple he found it.",
+    "people": {
+      "jerusalem": "Hilkiah, Shaphan"
+    },
+    "comparison": "2 Chronicles 34:14–16"
+  },
+  {
+    "id": "shaphan-reads-to-the-king",
+    "passage": "2 Kings 22:9–13",
+    "title": "Shaphan reads the book to Josiah",
+    "text": "Shaphan reports back on the repairs and reads the book aloud to Josiah. The king tears his clothes. He says their ancestors failed to obey what was written and sends five men to ask Yahweh what it means for Judah.",
+    "places": [
+      "royal",
+      "jerusalem"
+    ],
+    "note": "The chapter moves from the Temple to the king and then to the prophet Huldah.",
+    "people": {
+      "jerusalem": "Josiah, Shaphan"
+    },
+    "comparison": "2 Chronicles 34:16–21"
+  },
+  {
+    "id": "huldah-speaks-about-judah",
+    "passage": "2 Kings 22:14–17",
+    "title": "Huldah speaks about what will happen to Judah",
+    "text": "Hilkiah and the other men go to Huldah, a prophet who lives in Jerusalem’s Second Quarter. She says Yahweh will bring the disaster spoken of in the book because the people have forsaken him and burned incense to other gods.",
+    "places": [
+      "huldah",
+      "jerusalem"
+    ],
+    "note": "Kings names the district where Huldah lives. The location of her house stays open.",
+    "people": {
+      "jerusalem": "Huldah"
+    },
+    "comparison": "2 Chronicles 34:22–25"
+  },
+  {
+    "id": "yahweh-hears-josiah",
+    "passage": "2 Kings 22:18–20",
+    "title": "Huldah tells Josiah that Yahweh has heard him",
+    "text": "Huldah also has a word for Josiah himself. Yahweh has seen his tender heart, heard him, and taken notice of his tears. Huldah tells him he will be gathered to his grave in peace and will be spared from seeing the disaster that is coming on Jerusalem. The men bring this answer back to him.",
+    "places": [
+      "huldah",
+      "royal",
+      "jerusalem"
+    ],
+    "note": "The message goes back to Josiah within Jerusalem. The precise path stays open.",
+    "people": {
+      "jerusalem": "Josiah"
+    },
+    "comparison": "2 Chronicles 34:26–28"
+  }
+];
+
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "The capital of Judah and the setting of the Temple work, the reading before Josiah, and Huldah’s answer."
+  ],
+  "north": [
+    "Former northern kingdom",
+    "Chronicles names Manasseh, Ephraim, and Naphtali among the areas where Josiah removes altars and images."
+  ],
+  "anathoth": [
+    "Anathoth",
+    "Jeremiah comes from the priests of Anathoth in Benjamin."
+  ],
+  "temple": [
+    "Yahweh’s house",
+    "Hilkiah finds the book of the law during the Temple repairs."
+  ],
+  "royal": [
+    "Where Shaphan reads to Josiah",
+    "Shaphan reads the book before the king. The passage leaves the precise room open."
+  ],
+  "huldah": [
+    "Jerusalem’s Second Quarter",
+    "Huldah’s district, also called the New Quarter in some translations. The map leaves its precise boundaries open."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Josiah: 'judah', Jeremiah: 'judah', Hilkiah: 'judah', Shaphan: 'judah', Huldah: 'judah'
+};
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-josiah-huldah-and-the-book-of-the-law-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

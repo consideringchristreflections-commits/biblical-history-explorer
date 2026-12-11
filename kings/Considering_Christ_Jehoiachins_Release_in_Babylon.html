@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jehoiachin’s Release in Babylon | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+[data-realm="babylon"]{--realm-color:#7b3d53}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.reigns p{flex:1 1 160px;background:var(--paper);border-left:4px solid var(--judah);margin:0;padding:7px 9px}
+.region-wash{fill:#d4a657;fill-opacity:.24;stroke:#9b7b4b;stroke-dasharray:4 3}
+.scene-place .region-wash{fill-opacity:.44}
+.selected-place .region-wash{stroke:#124e43;stroke-width:2}
+.milestones dt{font-weight:750}
+.milestones dd{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Jehoiachin’s Release in Babylon</h1>
+<p class="era">2 Kings 25:27–30 · Jeremiah 52:31–34 · 1 Chronicles 3</p>
+<div class="reigns" aria-label="Dates in exile">
+<p><strong>597 BC</strong> · Jehoiachin is taken from Jerusalem to Babylon.</p>
+<p><strong>c. 561/560 BC</strong> · Jehoiachin is released in the thirty-seventh year of his exile.</p>
+</div>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="era" id="scene-date">597 BC</p>
+<p class="passage" id="passage">2 Kings 24:12–17</p>
+<h2 id="scene-title">A king taken from Jerusalem</h2>
+<p id="scene-text">Jehoiachin surrenders to Nebuchadnezzar and is taken to Babylon with his household and other Judeans. Nebuchadnezzar appoints his uncle Zedekiah in Jerusalem. This deportation is the starting point for the years of exile counted at Jehoiachin’s release.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?version=WEB&amp;search=2%20Kings%2024%3A12-17">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 420 305" role="img" aria-labelledby="map-title map-description">
+<title id="map-title">Jerusalem and Babylon</title>
+<desc id="map-description">North is up. Babylon is east of Jerusalem. Positions are approximate.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M0 0H148Q145 49 104 84Q96 109 88 148Q81 198 22 210L0 203Z" fill="#cfe4e9"/>
+<path d="M168 0Q177 28 172 60Q164 81 198 101Q247 122 276 146Q315 174 326 212Q332 229 371 246Q401 267 420 271" class="water-line"/>
+<path d="M249 0Q270 38 287 72Q291 116 327 139Q355 169 361 207Q370 236 420 267" class="water-line"/>
+<text x="13" y="69" class="water-label"><tspan x="13">Mediterranean</tspan><tspan x="13" dy="17">Sea</tspan></text>
+<text x="200" y="129" class="water-label">Euphrates</text>
+<text x="323" y="115" class="water-label">Tigris</text>
+<text x="375" y="25">N ↑</text>
+<g data-point="jerusalem"><circle cx="112" cy="198" r="5" class="city-pin"/><text x="99" y="197" text-anchor="end">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="122" y="219" hidden></text></g>
+<g data-point="babylon"><circle cx="321" cy="193" r="5" class="city-pin"/><text x="307" y="190" text-anchor="end">Babylon</text><text class="map-person" data-person-at="babylon" x="308" y="211" text-anchor="end" hidden></text></g>
+</svg>
+<p class="muted map-caption">Approximate locations. Settings within Babylon are listed below the map.</p>
+<div class="local-places" aria-label="Settings in Babylon">
+<p data-point="storehouses" hidden><strong>Royal storehouses</strong> · Supplies recorded on clay tablets</p>
+<p data-point="prison" hidden><strong>Prison</strong> · Where Jehoiachin is released</p>
+<p data-point="court" hidden><strong>Royal court</strong> · Where Jehoiachin receives a place at the table</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">Judah</span><span data-realm="babylon">Babylon</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and history sources</summary>
+<ul>
+<li><a href="https://www.biblegateway.com/passage/?version=WEB&amp;search=2%20Kings%2025%3A27-30%3B%20Jeremiah%2052%3A31-34">The two accounts of the release</a></li>
+<li><a href="https://cojs.org/babylonian_ration_list-_king_jehoiakhin_in_exile-_592-1_bce/">Babylonian ration tablets and historical dates</a></li>
+<li><a href="https://www.biblegateway.com/passage/?version=WEB&amp;search=1%20Chronicles%203%3A10-19">1 Chronicles 3:10–19 · David’s family through the exile</a></li>
+</ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">The two endings side by side</h2>
+<dl class="milestones">
+<dt>2 Kings 25:27</dt><dd>Twelfth month, twenty-seventh day.</dd>
+<dt>Jeremiah 52:31</dt><dd>Twelfth month, twenty-fifth day.</dd>
+</dl>
+<p>Both place the release in the thirty-seventh year of Jehoiachin’s exile, when Amel-Marduk begins to reign. The thirty-seven years are counted from the exile. The length of the imprisonment is open.</p>
+<p><a href="https://www.biblegateway.com/passage/?version=WEB&amp;search=2%20Kings%2025%3A27-30%3B%20Jeremiah%2052%3A31-34">Compare the two endings</a></p>
+<details><summary>Who is Jeconiah?</summary>
+<p>Jeconiah is the name used for Jehoiachin in Jeremiah 24 and in the list of David’s descendants in 1 Chronicles 3. Matthew 1 carries that name into its genealogy of Jesus.</p>
+<p><a href="https://www.biblegateway.com/passage/?version=WEB&amp;search=Jeremiah%2024%3A1%3B%201%20Chronicles%203%3A15-19%3B%20Matthew%201%3A11-13">Follow the name through the three passages</a></p>
+</details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Jeremiah_and_the_Judeans_in_Egypt.html">Previous chapter · Jeremiah and the Judeans in Egypt</a>
+<a href="https://www.biblegateway.com/passage/?version=WEB&amp;search=Daniel%205%3A25-31%3B%20Ezra%201%3A1-4">Next reading · Babylon falls and Cyrus opens the way home</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "taken-to-babylon",
+    "date": "597 BC",
+    "passage": "2 Kings 24:12–17",
+    "title": "A king taken from Jerusalem",
+    "text": "Jehoiachin surrenders to Nebuchadnezzar and is taken to Babylon with his household and other Judeans. Nebuchadnezzar appoints his uncle Zedekiah in Jerusalem. This deportation is the starting point for the years of exile counted at Jehoiachin’s release.",
+    "places": [
+      "jerusalem",
+      "babylon"
+    ],
+    "people": {
+      "babylon": "Jehoiachin"
+    },
+    "note": "Jerusalem is the place of departure. Babylon is the named destination.",
+    "comparison": "Jeremiah 29:1–3"
+  },
+  {
+    "id": "rations-in-exile",
+    "date": "Early in the exile · one list dated c. 592/591 BC",
+    "passage": "Babylonian ration lists",
+    "title": "Babylonian records name Jehoiachin and his sons",
+    "text": "Clay tablets found at Babylon record supplies from the royal storehouses. The lists include oil for Jehoiachin and his sons. They give us a glimpse of the family in Babylon years before the biblical account of his release.",
+    "places": [
+      "babylon",
+      "storehouses"
+    ],
+    "people": {
+      "babylon": "Jehoiachin"
+    },
+    "note": "The tablets were found at Babylon. They record provisions and leave the family’s day-to-day circumstances open.",
+    "comparison": "2 Kings 24:15",
+    "sourceUrl": "https://cojs.org/babylonian_ration_list-_king_jehoiakhin_in_exile-_592-1_bce/"
+  },
+  {
+    "id": "prison-release",
+    "date": "Thirty-seventh year of the exile · c. 561/560 BC",
+    "passage": "2 Kings 25:27–28",
+    "title": "Amel-Marduk releases Jehoiachin",
+    "text": "When the new king of Babylon begins to reign, he releases Jehoiachin from prison. He speaks kindly to him and gives him a place above the other kings who are with him in Babylon. The Bible calls the new king Evil-merodach, the Hebrew form of Amel-Marduk.",
+    "places": [
+      "babylon",
+      "prison",
+      "court"
+    ],
+    "people": {
+      "babylon": "Jehoiachin, Amel-Marduk"
+    },
+    "note": "The release and the new standing both belong to the story in Babylon. The prison’s exact site is open.",
+    "comparison": "Jeremiah 52:31–32"
+  },
+  {
+    "id": "at-the-kings-table",
+    "date": "After the release",
+    "passage": "2 Kings 25:29–30",
+    "title": "Jehoiachin eats at the king’s table",
+    "text": "Jehoiachin changes out of his prison clothes and eats regularly before the king. He receives a daily allowance for the rest of his life. Both 2 Kings and Jeremiah close with his new circumstances in Babylon.",
+    "places": [
+      "babylon",
+      "court"
+    ],
+    "people": {
+      "babylon": "Jehoiachin"
+    },
+    "note": "The closing scene takes place in Babylon at the king’s court.",
+    "comparison": "Jeremiah 52:33–34"
+  },
+  {
+    "id": "davidic-family-in-exile",
+    "date": "Family record · placed here alongside the release",
+    "passage": "1 Chronicles 3:15–19",
+    "title": "Chronicles records Jehoiachin’s descendants",
+    "text": "Chronicles lists the descendants of Jeconiah, another name for Jehoiachin. It carries the record of David’s family through exile and includes Zerubbabel in this part of the family list.",
+    "places": [
+      "babylon"
+    ],
+    "people": {
+      "babylon": "Jehoiachin"
+    },
+    "note": "The map marks Jehoiachin’s place of exile. The genealogy does not give locations for each descendant.",
+    "comparison": "Matthew 1:11–13"
+  }
+];
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "Jehoiachin surrenders here in 597 BC. Zedekiah then takes the throne in Judah."
+  ],
+  "babylon": [
+    "Babylon",
+    "The city named in the deportation and in the account of Jehoiachin’s release."
+  ],
+  "storehouses": [
+    "Royal storehouses",
+    "The ration lists record supplies for Jehoiachin and his sons during Nebuchadnezzar’s reign."
+  ],
+  "prison": [
+    "Prison",
+    "Jehoiachin is released in the thirty-seventh year of his exile. Scripture leaves the start of his imprisonment open."
+  ],
+  "court": [
+    "Royal court",
+    "Jehoiachin receives a place of honor and eats before the king in Babylon."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Jehoiachin: 'judah', 'Amel-Marduk': 'babylon'
+};
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-jehoiachins-release-in-babylon-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-date').textContent = scene.date;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = scene.sourceUrl ? 'Read about the ration lists' : 'Read ' + passage + ' (WEB)';
+  get('read').href = scene.sourceUrl || bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micaiah and Ramoth Gilead | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 7px}
+.reigns .panel{padding:8px 11px}
+.north-reign{border-left:4px solid var(--israel)}
+.south-reign{border-left:4px solid var(--judah)}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+#scene-kingdom{font-size:.87rem;font-weight:750;margin:0}
+.scene-map .map-kingdom{fill:var(--realm-color);font-size:13px;letter-spacing:1px}
+.map-caption{font-size:.86rem;margin-top:6px}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.approx-pin{fill:none;stroke:#777466;stroke-width:2;stroke-dasharray:3 3}
+.scene-place .approx-pin{stroke:#833c2a}
+.selected-place .approx-pin{stroke:#124e43;stroke-width:3}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Micaiah and Ramoth Gilead</h1>
+<div class="reigns" aria-label="Approximate reigns">
+<div class="panel north-reign"><strong>Israel · North</strong><br>Ahab · c. 874/873–853 BC</div>
+<div class="panel south-reign"><strong>Judah · South</strong><br>Jehoshaphat · c. 873/872–848 BC</div>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · Includes Jehoshaphat’s early overlap with Asa. Ahab’s final campaign falls around 853 BC in this chronology.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p id="scene-kingdom" class="passage">Israel and Judah</p>
+<p class="passage" id="passage">1 Kings 22:1–5</p>
+<h2 id="scene-title">Ahab asks Jehoshaphat to go with him</h2>
+<p id="scene-text">Israel and Aram have been at peace. In the third year, Jehoshaphat of Judah visits Ahab of Israel. Ahab says Ramoth Gilead belongs to Israel, but Aram holds it. Jehoshaphat agrees to help and asks that they first seek Yahweh’s word.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=1+Kings+22%3A1-5&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 440 306" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Samaria, the Ramoth Gilead area, and Jerusalem</title>
+<desc id="map-description">North is up. Ramoth Gilead is shown in an approximate area northeast of Samaria and east of the Jordan. Jerusalem is south of Samaria. Dashed arrows appear in scenes with travel and show general direction.</desc>
+<defs>
+<marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker>
+</defs>
+<rect width="440" height="306" rx="9" fill="#f3ead5"/>
+<path d="M0 0H128Q118 53 89 108Q63 157 37 209Q19 242 9 306H0Z" fill="#cfe4e9"/>
+<path d="M259 0Q264 27 259 50Q252 79 258 105T255 161Q250 187 257 218T256 259" class="map-river"/>
+<ellipse cx="260" cy="46" rx="11" ry="18" fill="#b9d8e1" stroke="#5c8490"/>
+<path d="M252 250Q265 246 268 267L269 306H243Q243 274 252 250Z" fill="#b9d8e1" stroke="#5c8490"/>
+<text x="8" y="45" class="map-water"><tspan x="8">Med.</tspan><tspan x="8" dy="18">Sea</tspan></text>
+<text x="244" y="48" text-anchor="end" class="map-water">Sea of Galilee</text>
+<text x="267" y="199" class="map-water">Jordan</text>
+<text x="397" y="28" class="map-north">N ↑</text>
+<text x="94" y="115" data-realm="israel" class="map-kingdom">ISRAEL</text>
+<text x="63" y="232" data-realm="judah" class="map-kingdom">JUDAH</text>
+<text x="321" y="65" data-realm="other" class="map-kingdom">ARAM</text>
+<g aria-hidden="true">
+<path data-movement="outbound" class="travel-arrow" d="M179 149L313 113" hidden/>
+<path data-movement="ahab-return" class="travel-arrow" d="M315 114L177 151" hidden/>
+<path data-movement="judah-return" class="travel-arrow" d="M320 120L183 234" hidden/>
+</g>
+<g data-point="samaria"><circle cx="165" cy="154" r="5" class="map-pin"/><text x="152" y="160" text-anchor="end">Samaria</text><text class="map-person" data-person-at="samaria" x="152" y="179" text-anchor="end" hidden></text></g>
+<g data-point="ramoth"><circle cx="329" cy="109" r="11" class="approx-pin"/><text x="339" y="91" text-anchor="middle">Ramoth Gilead</text><text class="map-person" data-person-at="ramoth" x="333" y="142" text-anchor="middle" hidden></text></g>
+<g data-point="jerusalem"><circle cx="173" cy="246" r="5" class="map-pin"/><text x="160" y="252" text-anchor="end">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="160" y="270" text-anchor="end" hidden></text></g>
+</svg>
+<p class="muted map-caption">Dashed circle · proposed site area<br>Dashed arrows · general direction of travel</p>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Other kingdoms</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Place sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/1KI22.htm">Samaria and Ramoth Gilead in 1 Kings 22</a></li>
+<li><a href="https://www.openbible.info/geo/ancient/a2fe63c/ramoth-gilead">Proposed locations for Ramoth Gilead</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Two scenes with thrones</h2>
+<p>At Samaria’s gate, the two kings sit on thrones while the prophets promise victory. Then Micaiah tells them who he saw on the heavenly throne and what he heard about Ahab. Ahab himself had just asked Micaiah to tell the truth.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=1+Kings+22%3A10-23&amp;version=WEB">Read the two scenes together (1 Kings 22:10–23)</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Naboths_Vineyard.html">Previous chapter · Naboth’s Vineyard</a>
+<a rel="next" href="Considering_Christ_Ahaziah_and_Elijah.html">Next chapter · Ahaziah and Elijah</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+1&amp;version=WEB">Next reading · Ahaziah sends for help (2 Kings 1)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "the-kings-meet",
+    "kingdom": "Israel and Judah",
+    "passage": "1 Kings 22:1–5",
+    "title": "Ahab asks Jehoshaphat to go with him",
+    "text": "Israel and Aram have been at peace. In the third year, Jehoshaphat of Judah visits Ahab of Israel. Ahab says Ramoth Gilead belongs to Israel, but Aram holds it. Jehoshaphat agrees to help and asks that they first seek Yahweh’s word.",
+    "comparison": "2 Chronicles 18:1–4",
+    "places": [
+      "samaria",
+      "ramoth"
+    ],
+    "note": "The kings meet in Samaria. Ramoth Gilead, across the Jordan, is the city they discuss.",
+    "people": {
+      "samaria": "Ahab, Jehoshaphat"
+    }
+  },
+  {
+    "id": "four-hundred-prophets",
+    "kingdom": "Israel and Judah",
+    "passage": "1 Kings 22:6–12",
+    "title": "Four hundred prophets urge Ahab to go",
+    "text": "About four hundred prophets promise victory. Jehoshaphat asks if there is another prophet of Yahweh. Ahab calls for Micaiah son of Imlah, though he says he hates hearing what Micaiah says about him. At the gate of Samaria, both kings sit on thrones as the prophets speak.",
+    "places": [
+      "samaria"
+    ],
+    "note": "The account names the open place near the entrance of Samaria’s gate.",
+    "people": {
+      "samaria": "Ahab, Jehoshaphat"
+    }
+  },
+  {
+    "id": "sheep-without-a-shepherd",
+    "kingdom": "Israel and Judah",
+    "passage": "1 Kings 22:13–18",
+    "title": "Micaiah sees sheep without a shepherd",
+    "text": "A messenger urges Micaiah to agree with the others. Micaiah says he will speak what Yahweh gives him. His first answer echoes the other prophets. When Ahab demands the truth, Micaiah says he saw Israel scattered on the mountains like sheep without a shepherd.",
+    "places": [
+      "samaria"
+    ],
+    "note": "The kings hear Micaiah at Samaria. The mountains belong to his vision.",
+    "people": {
+      "samaria": "Micaiah, Ahab, Jehoshaphat"
+    }
+  },
+  {
+    "id": "the-heavenly-throne",
+    "kingdom": "Israel and Judah",
+    "passage": "1 Kings 22:19–28",
+    "title": "Micaiah speaks of Yahweh’s throne",
+    "text": "Micaiah says he saw Yahweh on his throne. In the vision a spirit offers to entice Ahab through the words of his prophets so that Ahab will fall at Ramoth Gilead. Ahab has Micaiah put in prison until he comes back safely. Micaiah says Ahab’s return in peace would show Yahweh had not spoken through him.",
+    "places": [
+      "samaria"
+    ],
+    "note": "Micaiah reports this vision to the kings at Samaria. The prison’s exact location stays open.",
+    "people": {
+      "samaria": "Micaiah, Ahab, Jehoshaphat"
+    }
+  },
+  {
+    "id": "to-ramoth-gilead",
+    "kingdom": "Israel, Judah, and Aram",
+    "passage": "1 Kings 22:29–33",
+    "title": "The two kings go to Ramoth Gilead",
+    "text": "Ahab enters the battle in disguise while Jehoshaphat wears his royal robes. The men of Aram mistake Jehoshaphat for Ahab. Jehoshaphat cries out, and they turn away when they realize who he is. Chronicles adds that Yahweh helped him.",
+    "comparison": "2 Chronicles 18:28–32",
+    "places": [
+      "samaria",
+      "ramoth"
+    ],
+    "movement": "outbound",
+    "note": "From Samaria the story moves northeast, across the Jordan. The road and crossing stay open.",
+    "people": {
+      "ramoth": "Ahab, Jehoshaphat"
+    }
+  },
+  {
+    "id": "ahab-is-brought-to-samaria",
+    "kingdom": "Israel · North",
+    "passage": "1 Kings 22:34–40",
+    "title": "Ahab dies and is brought back to Samaria",
+    "text": "An arrow shot at random wounds Ahab, and he dies that evening. A call goes out for the men to return home. Ahab’s body is brought to Samaria for burial. When the chariot is washed there, Kings connects what happens with Yahweh’s earlier word.",
+    "comparison": "1 Kings 21:17–19",
+    "places": [
+      "ramoth",
+      "samaria"
+    ],
+    "movement": "ahab-return",
+    "note": "Ahab dies at the battle east of the Jordan and is buried at Samaria. The return route stays open.",
+    "people": {
+      "ramoth": "Ahab"
+    }
+  },
+  {
+    "id": "jehoshaphat-returns-in-peace",
+    "kingdom": "Judah · South",
+    "passage": "2 Chronicles 19:1–3",
+    "title": "Jehoshaphat returns safely to Jerusalem",
+    "text": "Chronicles follows Jehoshaphat home. Jehu son of Hanani meets him and rebukes him for helping Ahab. Jehu also recognizes that Jehoshaphat removed the Asherah poles and set his heart to seek God.",
+    "comparison": "1 Kings 22:41–44",
+    "places": [
+      "ramoth",
+      "jerusalem"
+    ],
+    "movement": "judah-return",
+    "note": "Chronicles names Jerusalem as Jehoshaphat’s destination. The road he took stays open.",
+    "people": {
+      "jerusalem": "Jehoshaphat, Jehu son of Hanani"
+    }
+  },
+  {
+    "id": "ahaziah-succeeds-ahab",
+    "kingdom": "Israel · North",
+    "passage": "1 Kings 22:51–53",
+    "title": "Ahaziah succeeds Ahab in Israel",
+    "text": "Ahaziah son of Ahab begins to reign at Samaria while Jehoshaphat is still king of Judah. Kings counts two years for Ahaziah and says he continues his parents’ course, serving and worshiping Baal.",
+    "comparison": "1 Kings 22:40",
+    "places": [
+      "samaria",
+      "jerusalem"
+    ],
+    "note": "Samaria is Ahaziah’s capital. Jerusalem marks Jehoshaphat’s kingdom during the overlap.",
+    "people": {
+      "samaria": "Ahaziah",
+      "jerusalem": "Jehoshaphat"
+    }
+  }
+];
+
+const placeInfo = {
+  "samaria": [
+    "Samaria",
+    "Israel’s capital. The kings hear the prophets by the city gate, and Ahab is later buried in Samaria."
+  ],
+  "ramoth": [
+    "Ramoth Gilead area",
+    "A town east of the Jordan, held by Aram in this chapter. Tall er Rumeith is one proposed location."
+  ],
+  "jerusalem": [
+    "Jerusalem",
+    "Judah’s capital, where Chronicles says Jehoshaphat returned home safely."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Ahab: 'israel', Micaiah: 'israel', Ahaziah: 'israel',
+  Jehoshaphat: 'judah', 'Jehu son of Hanani': 'judah'
+};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-micaiah-and-ramoth-gilead-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-kingdom').textContent = scene.kingdom;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

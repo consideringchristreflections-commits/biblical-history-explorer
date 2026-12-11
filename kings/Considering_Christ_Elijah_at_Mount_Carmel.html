@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elijah at Mount Carmel | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.districts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.districts button{text-align:left;line-height:1.2}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.map-region-mark,.map-approx{fill:none;stroke:#6f604c;stroke-width:2}
+.map-approx{stroke-dasharray:2 3}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.map-route{fill:none;stroke:#a04f38;stroke-width:3;stroke-dasharray:5 4;marker-end:url(#route-arrow)}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+.map-event{margin:9px 0;padding:8px 10px;border-left:3px solid #796990;background:#f6f1f7}
+.map-event p{margin:.12em 0 .4em}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 7px}
+.reigns .panel{padding:8px 11px}
+.north-reign{border-left:4px solid var(--israel)}
+.south-reign{border-left:4px solid var(--judah)}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span,.person-note strong{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.person-note{border-left:3px solid var(--line);padding-left:9px;margin:6px 0 10px;font-size:.92rem}
+#scene-kingdom{font-size:.87rem;font-weight:750;margin:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Elijah at Mount Carmel</h1>
+<div class="reigns" aria-label="Approximate reigns">
+<div class="panel north-reign"><strong>Israel · North</strong><br>Ahab · c. 874/873–853 BC</div>
+<div class="panel south-reign"><strong>Judah · South</strong><br>Asa and then Jehoshaphat during Ahab’s reign</div>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · Kings places the return of rain in the third year. The exact BC year stays open.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p id="scene-kingdom" class="passage">Israel</p>
+<p class="passage" id="passage">1 Kings 18:1–6</p>
+<h2 id="scene-title">Yahweh sends Elijah back to Ahab</h2>
+<p id="scene-text">In the third year, Yahweh tells Elijah to show himself to Ahab and says he will send rain. The famine is severe in Samaria. Ahab and his steward Obadiah split up to look for grass to keep the king’s animals alive. Kings also tells how Obadiah hid and fed a hundred prophets when Jezebel was killing Yahweh’s prophets.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=1+Kings+18%3A1-6&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 450 330" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Mount Carmel, the Kishon, and Jezreel</title>
+<desc id="map-description">North is up. Mount Carmel is by the Mediterranean. The Kishon flows along the north side of Carmel toward the sea. Jezreel lies east of Carmel and Samaria farther south.</desc>
+<defs><marker id="route-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a04f38"/></marker></defs>
+<rect width="450" height="330" rx="9" fill="#f3ead5"/>
+<path d="M0 0H144Q157 62 145 92Q135 129 118 164Q97 211 81 256Q71 291 50 330H0Z" fill="#cfe4e9"/>
+<path d="M274 159Q249 140 208 130T146 98" class="map-river"/>
+<path d="M144 120Q180 128 207 176" fill="none" stroke="#bca67d" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+<text x="24" y="30" class="map-water">Sea</text>
+<text x="399" y="35" class="map-north">N ↑</text>
+<path data-route="carmel-kishon" d="M183 150Q196 151 197 141" class="map-route" hidden/>
+<path data-route="look-to-sea" d="M160 140Q133 110 95 88" class="map-route" hidden/>
+<path data-route="carmel-jezreel" d="M183 159Q242 186 285 177" class="map-route" hidden/>
+<g data-point="carmel"><ellipse cx="173" cy="148" rx="14" ry="8" class="map-approx"/><text x="161" y="170" text-anchor="end">Mount Carmel</text><text class="map-person" data-person-at="carmel" x="161" y="187" text-anchor="end" hidden></text></g>
+<g data-point="kishon"><ellipse cx="209" cy="136" rx="14" ry="8" class="map-approx"/><text x="223" y="128" text-anchor="start">Kishon</text><text class="map-person" data-person-at="kishon" x="223" y="145" text-anchor="start" hidden></text></g>
+<g data-point="jezreel"><circle cx="297" cy="174" r="5" class="map-pin"/><text x="309" y="179" text-anchor="start">Jezreel</text><text class="map-person" data-person-at="jezreel" x="309" y="196" text-anchor="start" hidden></text></g>
+<g data-point="samaria"><circle cx="239" cy="268" r="5" class="map-pin"/><text x="252" y="273" text-anchor="start">Samaria</text><text class="map-person" data-person-at="samaria" x="252" y="290" text-anchor="start" hidden></text></g>
+<g data-point="sea"><text x="14" y="73" text-anchor="start">Mediterranean</text><text class="map-person" data-person-at="sea" x="85" y="90" text-anchor="end" hidden></text></g>
+</svg>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Other kingdoms</span>
+</div>
+<p id="people-note" class="person-note" hidden><strong id="people-note-names"></strong> <span id="people-note-text"></span></p>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<p class="muted">Dashed ovals mark broad areas. The arrow shows general direction. Exact roads stay open.</p>
+<details><summary>Place sources</summary>
+<ul><li><a href="https://www.teresianum.net/wp-content/uploads/2016/11/ECarm_22_1971-1_95-104.pdf">Carmel, the Kishon, and the traditional site at El-Muhraqa</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=1+Kings+18%3A19-20%2C40-46&amp;version=WEB">Places named in 1 Kings 18</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="altar-title">
+<h2 id="altar-title">Twelve stones on Carmel</h2>
+<p>The kingdom has already divided. When Elijah repairs Yahweh’s altar, he uses twelve stones, one for each tribe. His prayer asks Yahweh to turn the people’s hearts back to him.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=1+Kings+18%3A21%2C30-39&amp;version=WEB">Read the question, the altar, and the prayer together</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Elijah_and_the_Widow_at_Zarephath.html">Previous chapter · Elijah and the Widow at Zarephath</a>
+<a rel="next" href="Considering_Christ_Elijah_Goes_to_Horeb.html">Next chapter · Elijah Goes to Horeb</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+19&amp;version=WEB">Next reading · Elijah flees and goes to Horeb (1 Kings 19)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "famine-in-samaria",
+    "passage": "1 Kings 18:1–6",
+    "title": "Yahweh sends Elijah back to Ahab",
+    "text": "In the third year, Yahweh tells Elijah to show himself to Ahab and says he will send rain. The famine is severe in Samaria. Ahab and his steward Obadiah split up to look for grass to keep the king’s animals alive. Kings also tells how Obadiah hid and fed a hundred prophets when Jezebel was killing Yahweh’s prophets.",
+    "comparison": "1 Kings 17:1–7",
+    "places": [
+      "samaria"
+    ],
+    "route": "",
+    "note": "Samaria gives the setting of the famine. The sites of the two caves and the search routes stay open.",
+    "people": {
+      "samaria": "Ahab"
+    },
+    "kingdom": "Israel"
+  },
+  {
+    "id": "obadiah-meets-elijah",
+    "passage": "1 Kings 18:7–16",
+    "title": "Obadiah meets Elijah",
+    "text": "Obadiah recognizes Elijah on the road. Elijah asks him to tell Ahab he is there. Obadiah fears the king will kill him if Elijah disappears. Elijah promises he will show himself to Ahab that day, and Obadiah goes to tell the king.",
+    "comparison": "",
+    "places": [
+      "samaria"
+    ],
+    "route": "",
+    "note": "Samaria orients the story. The place where Obadiah meets Elijah stays open.",
+    "people": {},
+    "kingdom": "Israel"
+  },
+  {
+    "id": "ahab-gathers-israel",
+    "passage": "1 Kings 18:17–20",
+    "title": "Elijah calls Israel to Mount Carmel",
+    "text": "Ahab calls Elijah the one troubling Israel. Elijah points to Ahab’s household and its worship of the Baals. He tells Ahab to gather Israel, the prophets of Baal, and the prophets of Asherah to Mount Carmel. Ahab sends out the summons.",
+    "comparison": "1 Kings 16:29–33",
+    "places": [
+      "samaria",
+      "carmel"
+    ],
+    "route": "",
+    "note": "Carmel is the place named for the gathering. The earlier meeting with Ahab stays unpinned.",
+    "people": {},
+    "kingdom": "Israel"
+  },
+  {
+    "id": "no-answer-from-baal",
+    "passage": "1 Kings 18:21–29",
+    "title": "The prophets of Baal receive no answer",
+    "text": "Elijah asks the people to choose whom they will follow. They say nothing at first. He proposes that the God who answers by fire be recognized as God. The prophets of Baal call out from morning until the time of the evening offering, and no answer comes.",
+    "comparison": "",
+    "places": [
+      "carmel"
+    ],
+    "route": "",
+    "note": "Mount Carmel · the gathering and the two offerings",
+    "people": {
+      "carmel": "Elijah"
+    },
+    "kingdom": "Israel"
+  },
+  {
+    "id": "elijah-repairs-the-altar",
+    "passage": "1 Kings 18:30–35",
+    "title": "Elijah repairs Yahweh’s altar",
+    "text": "Elijah calls the people near. He repairs Yahweh’s broken altar using twelve stones, one for each tribe descended from Jacob. He prepares the offering and has water poured over it until the trench fills.",
+    "comparison": "Genesis 35:9–12",
+    "places": [
+      "carmel"
+    ],
+    "route": "",
+    "note": "Kings names Mount Carmel. The altar’s exact spot stays open.",
+    "people": {
+      "carmel": "Elijah"
+    },
+    "kingdom": "Israel"
+  },
+  {
+    "id": "yahweh-answers-by-fire",
+    "passage": "1 Kings 18:36–39",
+    "title": "Yahweh answers Elijah by fire",
+    "text": "Elijah asks Yahweh to answer so the people will know who is God and see that Yahweh is turning their hearts back. Fire falls and consumes the offering and the water in the trench. The people fall down and confess that Yahweh is God.",
+    "comparison": "",
+    "places": [
+      "carmel"
+    ],
+    "route": "",
+    "note": "The people are gathered at Mount Carmel.",
+    "people": {
+      "carmel": "Elijah"
+    },
+    "kingdom": "Israel"
+  },
+  {
+    "id": "down-to-the-kishon",
+    "passage": "1 Kings 18:40",
+    "title": "Elijah takes Baal’s prophets down to the Kishon",
+    "text": "At Elijah’s command, the people seize the prophets of Baal. Elijah takes them down to the brook Kishon, where he kills them.",
+    "comparison": "",
+    "places": [
+      "carmel",
+      "kishon"
+    ],
+    "route": "carmel-kishon",
+    "note": "The account moves down from Carmel to the Kishon. The exact stretch of the brook stays open.",
+    "people": {},
+    "kingdom": "Israel"
+  },
+  {
+    "id": "a-cloud-over-the-sea",
+    "passage": "1 Kings 18:41–44",
+    "title": "A small cloud rises from the sea",
+    "text": "Elijah tells Ahab that rain is coming and goes to the top of Carmel. He bows down and sends his servant to look toward the sea. On the seventh look, the servant sees a little cloud, and Elijah sends word for Ahab to prepare to leave.",
+    "comparison": "",
+    "places": [
+      "carmel",
+      "sea"
+    ],
+    "route": "look-to-sea",
+    "note": "The arrow shows the direction the servant is told to look.",
+    "people": {
+      "carmel": "Elijah"
+    },
+    "kingdom": "Israel"
+  },
+  {
+    "id": "rain-and-jezreel",
+    "passage": "1 Kings 18:45–46",
+    "title": "Rain comes and Ahab rides to Jezreel",
+    "text": "The sky grows dark and heavy rain comes. Ahab rides toward Jezreel. Yahweh’s hand is on Elijah, and he runs ahead of Ahab to the entrance of Jezreel.",
+    "comparison": "1 Kings 19:1–3",
+    "places": [
+      "carmel",
+      "jezreel"
+    ],
+    "route": "carmel-jezreel",
+    "note": "Carmel to Jezreel · general direction. The road stays open.",
+    "people": {
+      "jezreel": "Elijah, Ahab"
+    },
+    "kingdom": "Israel"
+  }
+];
+const placeInfo = {"carmel": ["Mount Carmel", "Ahab gathers Israel on Mount Carmel. Elijah repairs Yahweh’s altar there. The map marks the ridge, with the altar site open."], "kishon": ["Kishon", "Elijah takes Baal’s prophets down to the Kishon. The map shows the river valley, with the exact site open."], "jezreel": ["Jezreel", "Ahab rides to Jezreel as the rain comes. Elijah runs ahead of him to its entrance."], "samaria": ["Samaria", "Samaria is Ahab’s capital. Kings says the famine was severe here."], "sea": ["Mediterranean", "Elijah tells his servant to look toward the sea. The servant reports a small cloud on the seventh look."]};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapRoutes = [...document.querySelectorAll('[data-route]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {Ahab: 'israel', Elijah: 'israel'};
+const peopleNotes = {
+  'obadiah-meets-elijah': ['Elijah and Obadiah', 'Their meeting place stays open. This Obadiah is Ahab’s steward.'],
+  'ahab-gathers-israel': ['Elijah and Ahab', 'The account names Mount Carmel as the place of the gathering. The site of their earlier exchange stays open.']
+};
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const line of mapRoutes) line.toggleAttribute('hidden', line.dataset.route !== scene.route);
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.textContent = (index ? ', ' : '') + name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  const note = peopleNotes[scene.id];
+  get('people-note').hidden = !note;
+  if (note) {
+    const [names, message] = note;
+    const label = get('people-note-names');
+    label.textContent = names + ' ·';
+    label.dataset.realm = 'israel';
+    get('people-note-text').textContent = message;
+  }
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-elijah-carmel-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-kingdom').textContent = scene.kingdom;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

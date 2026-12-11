@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uzziah and Israel’s Changing Kings | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.reigns p{background:var(--paper);border-left:4px solid var(--realm-color);margin:0;padding:7px 9px}
+.region-name{font-size:14px;letter-spacing:1px}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.scene-map .region-name{font-size:14px;letter-spacing:1px}
+.scene-map .selected-place .region-name{text-decoration:underline}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.king-table{width:100%;border-collapse:collapse;margin-bottom:9px;font-size:.93rem}
+.king-table th,.king-table td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.king-table tbody th{color:var(--israel)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Uzziah and Israel’s Changing Kings</h1>
+<p class="era">2 Kings 15 · Judah, Israel, and Assyria</p>
+<div class="reigns" aria-label="Approximate reigns in Judah and the sequence in Israel">
+<p data-realm="judah"><strong>Judah</strong><br>Uzziah · c. 791/790–740/739 BC<br>Jotham · c. 751/750–736 BC</p>
+<p data-realm="israel"><strong>Israel</strong><br>Zechariah → Shallum → Menahem → Pekahiah → Pekah → Hoshea</p>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · The ranges include overlaps. See the reign table below the map.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 15:1–7</p>
+<h2 id="scene-title">Uzziah reigns and Jotham governs in his place</h2>
+<p id="scene-text">Azariah, also called Uzziah, is Amaziah’s son. Kings counts fifty-two years for his reign. The high places remain. Uzziah develops a serious skin disease and lives in a separate house while his son Jotham governs. Chronicles links the illness to Uzziah entering the Temple to burn incense.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+15%3A1-7&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 460 351" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Judah, Israel, Aram, and the direction toward Assyria</title>
+<desc id="map-description">North is up. Jerusalem is south of Samaria. Tirzah is northeast of Samaria. Kedesh and Hazor lie in northern Israel. Gilead is east of the Jordan. Dashed arrows show the general directions in two scenes. Assyria is beyond the map to the northeast.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="460" height="351" rx="9" fill="#f3ead5"/>
+<path d="M0 0H129Q113 51 91 89T66 151Q46 195 24 244L0 302Z" fill="#cfe4e9"/>
+<path d="M259 16Q254 45 257 72L254 128Q250 161 255 187T254 264" class="water-line"/>
+<ellipse cx="255" cy="117" rx="10" ry="16" fill="#b9d8e1" stroke="#5c8490"/>
+<path d="M248 256Q264 248 268 279L269 304L261 326L246 307L244 279Z" class="sea-shape"/>
+<text x="7" y="48" class="water-label"><tspan x="7">Med.</tspan><tspan x="7" dy="18">Sea</tspan></text>
+<text x="226" y="123" class="water-label" text-anchor="end">Sea of Galilee</text>
+<text x="269" y="235" class="water-label">Jordan</text>
+<text x="275" y="310" class="water-label">Dead Sea</text>
+<text x="420" y="24">N ↑</text>
+<g aria-hidden="true">
+<path data-movement="tirzah" class="travel-arrow" d="M208 185L183 209" hidden/>
+<path data-movement="exile" class="travel-arrow" d="M264 72Q301 45 355 38" hidden/>
+</g>
+<g data-point="assyria"><text x="363" y="44" class="region-name">ASSYRIA →</text></g>
+<g data-point="damascus"><circle cx="345" cy="79" r="5" class="city-pin"/><text x="352" y="98">Damascus</text><text class="map-person" data-person-at="damascus" x="351" y="116" hidden></text></g>
+<g data-point="galilee"><text x="102" y="42" class="region-name">GALILEE</text></g>
+<g data-point="kedesh"><circle cx="226" cy="59" r="5" class="city-pin"/><text x="214" y="65" text-anchor="end">Kedesh</text></g>
+<g data-point="hazor"><circle cx="234" cy="90" r="5" class="city-pin"/><text x="221" y="94" text-anchor="end">Hazor</text></g>
+<g data-point="tirzah"><circle cx="215" cy="176" r="5" class="city-pin"/><text x="203" y="174" text-anchor="end">Tirzah</text></g>
+<g data-point="samaria"><circle cx="174" cy="219" r="5" class="city-pin"/><text x="163" y="217" text-anchor="end">Samaria</text><text class="map-person" data-person-at="samaria" x="163" y="237" text-anchor="end" hidden></text></g>
+<g data-point="gilead"><text x="332" y="190" class="region-name">GILEAD</text></g>
+<g data-point="jerusalem"><circle cx="184" cy="289" r="5" class="city-pin"/><text x="172" y="290" text-anchor="end">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="172" y="310" text-anchor="end" hidden></text></g>
+</svg>
+<p class="muted map-caption">Dashed arrows · general direction of travel or deportation</p>
+<div class="local-places" aria-label="Places with an uncertain location">
+<p data-point="tiphsah" hidden><strong>Tiphsah</strong> · Location open</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Aram and Assyria</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and place sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI15.htm">2 Kings 15 in the World English Bible</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=2+Kings+15&amp;version=NIV">Variant readings for Tiphsah and identification of Pul</a></li>
+<li><a href="https://www.openbible.info/geo/modern/m4bcf97/between-kedesh-naphtali-and-hazor">Kedesh and Hazor</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Kings of Israel in order</h2>
+<table class="king-table">
+<thead><tr><th scope="col">King</th><th scope="col">Approximate BC dates</th></tr></thead>
+<tbody>
+<tr><th scope="row">Zechariah</th><td>753–752 · six months</td></tr>
+<tr><th scope="row">Shallum</th><td>752 · one month</td></tr>
+<tr><th scope="row">Menahem</th><td>752–742/741</td></tr>
+<tr><th scope="row">Pekahiah</th><td>742/741–740/739</td></tr>
+<tr><th scope="row">Pekah</th><td>740/739–732/731 in Samaria</td></tr>
+<tr><th scope="row">Hoshea</th><td>732/731–723/722</td></tr>
+</tbody>
+</table>
+<p class="muted">Kings counts twenty years for Pekah. This working chronology places his earlier years in an overlap beginning around 752 BC.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=Isaiah+6%3A1-5%3B+2+Kings+15%3A6-7&amp;version=WEB">Isaiah’s vision in the year Uzziah died</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Amaziah_and_Jeroboam_II.html">Previous chapter · Amaziah and Jeroboam II</a>
+<a rel="next" href="Considering_Christ_Prophets_Before_Samaria_Fell.html">Next chapter · Prophets Before Samaria Fell</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+16&amp;version=WEB">Next reading · Ahaz and Assyria (2 Kings 16)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "uzziah-and-jotham",
+    "passage": "2 Kings 15:1–7",
+    "title": "Uzziah reigns and Jotham governs in his place",
+    "text": "Azariah, also called Uzziah, is Amaziah’s son. Kings counts fifty-two years for his reign. The high places remain. Uzziah develops a serious skin disease and lives in a separate house while his son Jotham governs. Chronicles links the illness to Uzziah entering the Temple to burn incense.",
+    "places": [
+      "jerusalem"
+    ],
+    "note": "Jerusalem is Judah’s capital. The location of Uzziah’s separate house stays open.",
+    "people": {
+      "jerusalem": "Uzziah, Jotham"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 26:16–21"
+  },
+  {
+    "id": "zechariah-ends-jehus-line",
+    "passage": "2 Kings 15:8–12",
+    "title": "Zechariah is the last king of Jehu’s line",
+    "text": "Zechariah son of Jeroboam II rules Israel for six months. Shallum kills him and takes the throne. Kings ties this to Yahweh’s word to Jehu. Zechariah is the fourth generation after Jehu, following Jehoahaz, Jehoash, and Jeroboam II.",
+    "places": [
+      "samaria"
+    ],
+    "note": "Zechariah rules from Samaria. This marker shows the royal seat.",
+    "people": {
+      "samaria": "Zechariah"
+    },
+    "movement": null,
+    "comparison": "2 Kings 10:30"
+  },
+  {
+    "id": "shallum-and-menahem",
+    "passage": "2 Kings 15:13–16",
+    "title": "Shallum rules for one month",
+    "text": "Menahem goes from Tirzah to Samaria, kills Shallum, and takes the throne. Kings also records his cruel attack on Tiphsah when the town does not open its gates to him.",
+    "places": [
+      "tirzah",
+      "samaria",
+      "tiphsah"
+    ],
+    "note": "The arrow shows the general movement from Tirzah to Samaria. Tiphsah’s location stays open.",
+    "people": {
+      "samaria": "Shallum, Menahem"
+    },
+    "movement": "tirzah",
+    "comparison": null
+  },
+  {
+    "id": "menahem-pays-assyria",
+    "passage": "2 Kings 15:17–22",
+    "title": "Menahem pays Assyria for support",
+    "text": "Menahem rules for ten years and continues Jeroboam’s practices. When Pul of Assyria comes against Israel, Menahem pays him silver to secure support for his throne. He raises the silver from wealthy Israelites. Pul is another name for Tiglath-Pileser III.",
+    "places": [
+      "samaria",
+      "assyria"
+    ],
+    "note": "Samaria marks Menahem’s royal seat. The chapter leaves the place of payment open.",
+    "people": {
+      "samaria": "Menahem"
+    },
+    "movement": null,
+    "comparison": "2 Kings 15:29"
+  },
+  {
+    "id": "pekahiah-and-pekah",
+    "passage": "2 Kings 15:23–26",
+    "title": "Pekahiah is killed by his own commander",
+    "text": "Pekahiah, Menahem’s son, rules for two years. His commander Pekah son of Remaliah conspires against him and kills him in the palace fortress at Samaria. Men from Gilead are with Pekah, who takes the throne.",
+    "places": [
+      "samaria",
+      "gilead"
+    ],
+    "note": "Samaria is where Pekah takes power. Gilead gives the home region of the men who join him.",
+    "people": {
+      "samaria": "Pekahiah, Pekah"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "assyria-takes-northern-israel",
+    "passage": "2 Kings 15:27–29",
+    "title": "Assyria takes towns and deports their people",
+    "text": "During Pekah’s reign, Tiglath-Pileser takes Ijon, Abel Beth Maacah, Janoah, Kedesh, and Hazor. Kings also names Gilead and Galilee, including the land of Naphtali. He carries people away to Assyria.",
+    "places": [
+      "galilee",
+      "gilead",
+      "hazor",
+      "kedesh",
+      "assyria"
+    ],
+    "note": "The map highlights the affected regions and shows the general direction toward Assyria. It leaves the roads and resettlement sites open.",
+    "people": {},
+    "movement": "exile",
+    "comparison": null
+  },
+  {
+    "id": "hoshea-succeeds-pekah",
+    "passage": "2 Kings 15:30–31",
+    "title": "Hoshea takes the throne from Pekah",
+    "text": "Hoshea son of Elah conspires against Pekah, kills him, and becomes king. The account of Hoshea’s reign and the fall of Samaria comes in chapter 17.",
+    "places": [
+      "samaria"
+    ],
+    "note": "Samaria marks the northern capital. Verse 30 leaves the site of the killing open.",
+    "people": {
+      "samaria": "Hoshea"
+    },
+    "movement": null,
+    "comparison": "2 Kings 17:1–6"
+  },
+  {
+    "id": "jotham-and-ahaz",
+    "passage": "2 Kings 15:32–38",
+    "title": "Jotham builds the upper gate and Ahaz succeeds him",
+    "text": "Jotham rules Judah from Jerusalem and builds the upper gate of Yahweh’s house. The high places remain. Kings says Yahweh begins to send Rezin of Aram and Pekah of Israel against Judah. Jotham dies, and his son Ahaz succeeds him.",
+    "places": [
+      "jerusalem",
+      "samaria",
+      "damascus"
+    ],
+    "note": "Jerusalem marks Judah’s Temple and throne. Samaria and Damascus mark the capitals of the two kingdoms pressing Judah.",
+    "people": {
+      "jerusalem": "Jotham",
+      "samaria": "Pekah",
+      "damascus": "Rezin"
+    },
+    "movement": null,
+    "comparison": "Isaiah 7:1–2"
+  }
+];
+
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "Uzziah and Jotham rule Judah here. Jotham builds the upper gate of Yahweh’s house."
+  ],
+  "samaria": [
+    "Samaria",
+    "Israel’s capital remains the royal seat through the succession from Zechariah to Hoshea."
+  ],
+  "tirzah": [
+    "Tirzah",
+    "The named starting point for Menahem’s move to Samaria."
+  ],
+  "tiphsah": [
+    "Tiphsah",
+    "The town Menahem attacks in verse 16. Some translations read Tappuah. The precise site stays open."
+  ],
+  "assyria": [
+    "Toward Assyria",
+    "Pul receives silver in Menahem’s time. During Pekah’s reign Assyria takes land and deports people. Assyria lies beyond the map."
+  ],
+  "gilead": [
+    "Gilead",
+    "East of the Jordan. Men from Gilead join Pekah, and the region later appears among Assyria’s conquests."
+  ],
+  "galilee": [
+    "Galilee and Naphtali",
+    "The northern area named in verse 29. Ijon, Abel Beth Maacah, and Janoah also appear in the list of captured towns."
+  ],
+  "kedesh": [
+    "Kedesh",
+    "A northern town of Naphtali named among Assyria’s conquests."
+  ],
+  "hazor": [
+    "Hazor",
+    "A northern town near the upper Jordan named among Assyria’s conquests."
+  ],
+  "damascus": [
+    "Damascus",
+    "The capital of Aram, where Rezin rules."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Uzziah: 'judah', Jotham: 'judah', Zechariah: 'israel', Shallum: 'israel',
+  Menahem: 'israel', Pekahiah: 'israel', Pekah: 'israel', Hoshea: 'israel', Rezin: 'other'
+};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-uzziah-and-israels-changing-kings-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

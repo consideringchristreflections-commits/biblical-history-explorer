@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Road to the Divided Kingdom | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.districts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.districts button{text-align:left;line-height:1.2}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.map-region-mark,.map-approx{fill:none;stroke:#6f604c;stroke-width:2}
+.map-approx{stroke-dasharray:2 3}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.map-route{fill:none;stroke:#a04f38;stroke-width:3;stroke-dasharray:5 4;marker-end:url(#route-arrow)}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+.map-event{margin:9px 0;padding:8px 10px;border-left:3px solid #796990;background:#f6f1f7}
+.map-event p{margin:.12em 0 .4em}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>The Road to the Divided Kingdom</h1>
+<p class="era">From Absalom’s revolt to Rehoboam and Jeroboam</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Samuel 15:1–14</p>
+<h2 id="scene-title">Absalom raises a rival claim</h2>
+<p id="scene-text">Absalom gathers support and has himself proclaimed king at Hebron. David leaves Jerusalem.</p>
+<p id="scene-place" class="muted"></p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Samuel+15%3A1-14&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference"><a id="cross-link" href="https://www.biblegateway.com/passage/?search=2+Samuel+3%3A3%3B+2+Samuel+13%3A37-38&amp;version=WEB">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 450 394" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Geography of the road to the divided kingdom</title>
+<desc id="map-description">North is up. Jerusalem and Hebron are in the south, Gilgal by the Jordan, Shechem north of Jerusalem, and Abel Beth Maacah farther north. Egypt is shown off the main map to the southwest.</desc>
+<defs>
+<marker id="route-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a04f38"/></marker>
+</defs>
+<rect width="450" height="394" rx="9" fill="#f3ead5"/>
+<path d="M0 0H195Q183 64 145 111Q123 130 129 164Q89 226 57 278L0 287Z" fill="#cfe4e9"/>
+<text x="21" y="39" class="map-water"><tspan x="21">Mediterranean</tspan><tspan x="21" dy="19">Sea</tspan></text>
+<path d="M300 71Q306 97 297 116T299 159Q293 179 299 199T293 233Q297 249 287 267T290 283" class="map-river"/>
+<ellipse cx="299" cy="124" rx="13" ry="21" fill="#b9d8e1" stroke="#5c8490" stroke-width="2"/>
+<ellipse cx="288" cy="309" rx="13" ry="27" fill="#b9d8e1" stroke="#5c8490" stroke-width="2"/>
+<text x="307" y="188" class="map-water">Jordan</text>
+<text x="314" y="321" class="map-water">Dead Sea</text>
+<text x="398" y="40" class="map-north">N ↑</text>
+<path d="M26 346H160V389H26Z" fill="#efe4ce" stroke="#aa9270" stroke-dasharray="4 3"/>
+<path data-route="jerusalem-hebron" d="M218 298Q214 319 204 328" class="map-route" hidden/>
+<path data-route="shechem-jerusalem" d="M239 221Q250 253 224 281" class="map-route" hidden/>
+<g data-point="jerusalem"><circle cx="215" cy="288" r="5" class="map-pin"/><text x="203" y="293" text-anchor="end">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="203" y="310" text-anchor="end" hidden></text></g>
+<g data-point="hebron"><circle cx="197" cy="336" r="5" class="map-pin"/><text x="185" y="341" text-anchor="end">Hebron</text><text class="map-person" data-person-at="hebron" x="185" y="358" text-anchor="end" hidden></text></g>
+<g data-point="gilgal"><circle cx="276" cy="261" r="5" class="map-pin"/><circle cx="276" cy="261" r="9" class="map-approx"/><text x="299" y="263" text-anchor="start">Gilgal</text><text class="map-person" data-person-at="gilgal" x="299" y="280" text-anchor="start" hidden></text></g>
+<g data-point="abel"><circle cx="285" cy="56" r="5" class="map-pin"/><text x="273" y="61" text-anchor="end">Abel Beth Maacah</text><text class="map-person" data-person-at="abel" x="273" y="78" text-anchor="end" hidden></text></g>
+<g data-point="geshur"><path d="M 337 128 L 345 120 M 338 120 L 346 128" class="map-region-mark"/><text x="354" y="129" text-anchor="start">Geshur</text><text class="map-person" data-person-at="geshur" x="354" y="146" text-anchor="start" hidden></text></g>
+<g data-point="lebanon"><path d="M 247 28 L 255 20 M 248 20 L 256 28" class="map-region-mark"/><text x="240" y="29" text-anchor="end">Lebanon</text><text class="map-person" data-person-at="lebanon" x="240" y="46" text-anchor="end" hidden></text></g>
+<g data-point="shechem"><circle cx="231" cy="211" r="5" class="map-pin"/><text x="219" y="216" text-anchor="end">Shechem</text><text class="map-person" data-person-at="shechem" x="219" y="233" text-anchor="end" hidden></text></g>
+<g data-point="egypt"><path d="M 52 375 L 60 367 M 53 367 L 61 375" class="map-region-mark"/><text x="70" y="366" text-anchor="start">Egypt</text><text class="map-person" data-person-at="egypt" x="70" y="383" text-anchor="start" hidden></text></g>
+</svg>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<div class="map-event" id="map-event" aria-live="polite" hidden>
+<p><strong id="map-event-title"></strong></p>
+<p id="map-event-text"></p>
+<p><a id="map-event-link">Read the passage</a></p>
+</div>
+<p class="muted">Approximate positions. Arrows show direction. Exact roads, crossings, and regional borders stay open.</p>
+<details><summary>Place sources</summary><ul>
+<li><a href="https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Shechem">Shechem and Tell Balata</a></li>
+<li><a href="https://www.capstonebible.com/place/gilgal">Proposed sites for Gilgal</a></li>
+<li><a href="https://archaeology.cornell.edu/tel-abel-beth-maacah">Abel Beth Maacah excavations</a></li>
+<li><a href="https://www.sbl-site.org/wp-content/uploads/2024/12/9780884143482_OA.pdf#page=98">Proposed Geshur region</a></li>
+</ul></details>
+</section>
+<aside class="panel context" aria-labelledby="connections-title">
+<h2 id="connections-title">Listen for the words that return</h2>
+<blockquote>“We have no portion in David”<footer>Sheba · 2 Samuel 20:1</footer></blockquote>
+<blockquote>“What portion have we in David?”<footer>Israel at Shechem · 1 Kings 12:16</footer></blockquote>
+<p>Both scenes send Israel to its tents. At Gilgal, men of Israel had claimed ten shares in the king. <a href="https://www.biblegateway.com/passage/?search=2+Samuel+19%3A40-43%3B+2+Samuel+20%3A1-2%3B+1+Kings+12%3A16-20&amp;version=WEB">Read the three passages together</a></p>
+<details id="family">
+<summary>Family ties · Geshur and Ammon</summary>
+<dl>
+<dt>Absalom and Geshur</dt>
+<dd>His mother Maacah was the daughter of Talmai, king of Geshur. Absalom fled to Talmai after Amnon’s death and stayed three years. He found refuge with his mother’s family. Any role Geshur may have played in his later revolt remains open. <a href="https://www.biblegateway.com/passage/?search=2+Samuel+3%3A3%3B+2+Samuel+13%3A37-38%3B+2+Samuel+15%3A1-12&amp;version=WEB">2 Samuel 3:3, 13:37–38, and 15:1–12</a></dd>
+<dt>Rehoboam and Ammon</dt>
+<dd>Rehoboam was Solomon’s son and David’s grandson. His mother was Naamah the Ammonite. Genesis traces Ammon to Ben-Ammi, the son of Lot and his younger daughter. Kings leaves the reason for Solomon’s marriage to Naamah open. <a href="https://www.biblegateway.com/passage/?search=Genesis+19%3A36-38%3B+1+Kings+14%3A21%2C31&amp;version=WEB">Genesis 19:36–38 and 1 Kings 14:21, 31</a></dd>
+</dl>
+<p><a href="https://www.biblegateway.com/passage/?search=Isaiah+11%3A14%3B+Jeremiah+49%3A1-6%3B+Ezekiel+25%3A1-7&amp;version=WEB">Ammon in Isaiah 11:14, Jeremiah 49:1–6, and Ezekiel 25:1–7</a></p>
+</details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Solomons_Milestones_and_Joash.html">Previous chapter · Solomon’s Reign and the Rescue of Joash</a>
+<a rel="next" href="Considering_Christ_Jeroboams_Worship_Centers_Bethel_and_Dan.html">Next chapter · Jeroboam’s Worship Centers at Bethel and Dan</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+12%3A25-33&amp;version=WEB">Next reading · Jeroboam at Bethel and Dan</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "absalom",
+    "title": "Absalom raises a rival claim",
+    "passage": "2 Samuel 15:1–14",
+    "text": "Absalom meets people who come to Jerusalem for judgment. He tells them no one has been appointed to hear them and says he would give them justice. He gathers support and has himself proclaimed king at Hebron. David leaves Jerusalem. After Absalom dies, David returns to his throne.",
+    "comparison": "2 Samuel 3:3; 2 Samuel 13:37–38; 2 Samuel 18:31–33",
+    "place": "Jerusalem → Hebron · Absalom’s claim"
+  },
+  {
+    "id": "gilgal",
+    "title": "Judah and Israel quarrel at Gilgal",
+    "passage": "2 Samuel 19:40–43",
+    "text": "Judah and half the people of Israel help bring David across the Jordan. Men of Israel complain that Judah took charge of escorting him. Judah points to kinship with David. Israel claims ten shares in the king and says they spoke first about bringing him back.",
+    "comparison": "2 Samuel 19:9–15",
+    "place": "Jordan crossing → Gilgal · David’s return"
+  },
+  {
+    "id": "sheba",
+    "title": "Sheba calls Israel away from David",
+    "passage": "2 Samuel 20:1–2, 14–22",
+    "text": "Sheba, a Benjamite, blows the trumpet and calls Israel away from David. Men of Judah stay with David from the Jordan to Jerusalem. Sheba’s revolt ends at Abel Beth Maacah. David’s restored kingdom holds together, and the words Sheba used will be heard again at Shechem.",
+    "comparison": "1 Kings 12:16",
+    "place": "Jordan → Jerusalem · David’s return; Abel Beth Maacah · end of the revolt"
+  },
+  {
+    "id": "solomons-labor",
+    "title": "Solomon’s buildings require labor",
+    "passage": "1 Kings 5:13–18; 1 Kings 9:15–22",
+    "text": "The temple, palace, and Jerusalem’s wall are among Solomon’s building projects. Kings describes a rotating levy from all Israel that sends men to Lebanon for a month at a time. It also records compulsory labor imposed on the remaining peoples of the land.",
+    "comparison": "1 Kings 11:26–28",
+    "place": "Lebanon · timber and labor; Jerusalem · building projects"
+  },
+  {
+    "id": "jeroboam-and-ahijah",
+    "title": "A labor overseer receives a promise",
+    "passage": "1 Kings 11:26–40",
+    "text": "Jeroboam is an Ephraimite whom Solomon put over the labor of the house of Joseph. Ahijah tears a new garment into twelve pieces and tells Jeroboam to take ten. Yahweh says he will tear away much of the kingdom after Solomon’s reign. Solomon seeks to kill Jeroboam, who flees to Shishak in Egypt.",
+    "comparison": "1 Kings 11:9–13",
+    "place": "Road after leaving Jerusalem · meeting site open; Egypt · refuge"
+  },
+  {
+    "id": "shechem",
+    "title": "The people ask Rehoboam to lighten the load",
+    "passage": "1 Kings 12:1–5",
+    "text": "After Solomon dies, Rehoboam goes to Shechem, where all Israel has gathered to make him king. The people send for Jeroboam. Together they ask Rehoboam to lighten Solomon’s heavy yoke and offer to serve him if he does.",
+    "comparison": "2 Chronicles 10:1–5",
+    "place": "Egypt → Shechem · Jeroboam returns; Shechem · Rehoboam goes to the assembly"
+  },
+  {
+    "id": "two-answers",
+    "title": "Rehoboam answers the people harshly",
+    "passage": "1 Kings 12:6–15",
+    "text": "The elders advise Rehoboam to serve the people and give them a kind answer. The men he grew up with tell him to make the burden heavier. Rehoboam follows their advice. Kings also ties his decision to Yahweh’s word through Ahijah.",
+    "comparison": "2 Chronicles 10:6–15",
+    "place": "Shechem · counsel and answer"
+  },
+  {
+    "id": "two-kingdoms",
+    "title": "Israel leaves David’s house",
+    "passage": "1 Kings 12:16–20",
+    "text": "Israel answers with words that echo Sheba’s call. Rehoboam sends Adoram, who oversees forced labor. The people stone him, and Rehoboam flees to Jerusalem. The assembly makes Jeroboam king of Israel, while Rehoboam continues to reign over Judah.",
+    "comparison": "2 Samuel 20:1–2",
+    "place": "Shechem → Jerusalem · Rehoboam flees"
+  },
+  {
+    "id": "shemaiah",
+    "title": "Shemaiah stops Rehoboam’s first march",
+    "passage": "1 Kings 12:21–24",
+    "text": "Rehoboam gathers Judah and Benjamin to fight and recover the kingdom. Yahweh sends Shemaiah to tell them to go home. They obey. Kings later records continuing war between the two kings.",
+    "comparison": "1 Kings 14:30; 2 Chronicles 11:1–4",
+    "place": "Jerusalem · the army gathers and is sent home"
+  }
+];
+const get = id => document.getElementById(id);
+const placeInfo = {"jerusalem": ["Jerusalem", "David rules from Jerusalem. Solomon builds here, and Rehoboam returns here after the assembly breaks up."], "hebron": ["Hebron", "Absalom goes to Hebron and raises his rival claim to the throne."], "gilgal": ["Gilgal", "Judah meets David near the Jordan. Gilgal is shown in a proposed area near Jericho, and the crossing site stays open."], "abel": ["Abel Beth Maacah", "Sheba’s revolt ends at this town in the far north, near Dan."], "geshur": ["Geshur", "Absalom finds refuge with his mother’s family. Geshur is shown as a region near the Sea of Galilee. Its exact boundaries stay open."], "lebanon": ["Lebanon", "Solomon sends rotating groups of workers to Lebanon to help with the timber for the building program."], "shechem": ["Shechem", "The assembly meets in the hill country north of Jerusalem. The people ask Rehoboam to lighten the load and later make Jeroboam king of Israel."], "egypt": ["Egypt", "Jeroboam flees to Shishak in Egypt. He returns for the assembly at Shechem. Egypt is southwest of the land shown here. His route stays open."]};
+const scenePlaces = {"absalom": [["jerusalem", "hebron", "geshur"], "jerusalem-hebron"], "gilgal": [["gilgal", "jerusalem"], ""], "sheba": [["gilgal", "jerusalem", "abel"], ""], "solomons-labor": [["lebanon", "jerusalem"], ""], "jeroboam-and-ahijah": [["jerusalem", "egypt"], ""], "shechem": [["shechem", "egypt", "jerusalem"], ""], "two-answers": [["shechem"], ""], "two-kingdoms": [["shechem", "jerusalem"], "shechem-jerusalem"], "shemaiah": [["jerusalem", "shechem"], ""]};
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapRoutes = [...document.querySelectorAll('[data-route]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const scenePeople = {"absalom": {"jerusalem": "David", "hebron": "Absalom", "geshur": "Absalom"}, "gilgal": {"gilgal": "David"}, "sheba": {"jerusalem": "David", "abel": "Sheba"}, "solomons-labor": {"jerusalem": "Solomon"}, "jeroboam-and-ahijah": {"jerusalem": "Solomon", "egypt": "Jeroboam"}, "shechem": {"shechem": "Rehoboam, Jeroboam"}, "two-answers": {"shechem": "Rehoboam"}, "two-kingdoms": {"shechem": "Jeroboam, Adoram*", "jerusalem": "Rehoboam"}, "shemaiah": {"jerusalem": "Rehoboam"}};
+const mapEvents = {"jeroboam-and-ahijah": ["Ahijah and Jeroboam · On the road", "Ahijah the Shilonite meets Jeroboam after Jeroboam leaves Jerusalem. Ahijah tears his new garment into twelve pieces and tells Jeroboam to take ten. Yahweh says those ten pieces stand for the tribes Jeroboam will receive. The exact road and meeting place stay open.", "1 Kings 11:29–36"], "two-kingdoms": ["* Adoram’s stoning · Shechem setting", "After Israel rejects Rehoboam at Shechem, he sends Adoram, the official over forced labor. Israel stones Adoram, and Rehoboam flees to Jerusalem. The account leaves the exact spot unnamed. Chronicles calls the official Hadoram.", "1 Kings 12:16–20; 2 Chronicles 10:18"], "shemaiah": ["Shemaiah’s message · To Rehoboam in Jerusalem", "Yahweh tells Shemaiah to warn Rehoboam and his army against fighting Israel. The army goes home. The place where Shemaiah received the word stays open.", "1 Kings 12:21–24"]};
+
+function renderGeography(sceneId) {
+  const [places, route] = scenePlaces[sceneId];
+  const people = scenePeople[sceneId];
+  for (const label of mapPeople) {
+    const names = people[label.dataset.personAt] || '';
+    label.textContent = names;
+    label.toggleAttribute('hidden', !names);
+  }
+
+  const event = mapEvents[sceneId];
+  get('map-event').hidden = !event;
+  if (event) {
+    const [title, text, passage] = event;
+    get('map-event-title').textContent = title;
+    get('map-event-text').textContent = text;
+    get('map-event-link').textContent = 'Read ' + passage;
+    get('map-event-link').href = bibleUrl(passage);
+  }
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  for (const point of mapPoints) {
+    point.classList.toggle('scene-place', places.includes(point.dataset.point));
+    point.classList.remove('selected-place');
+  }
+  for (const line of mapRoutes) line.toggleAttribute('hidden', line.dataset.route !== route);
+
+  for (const place of places) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = placeInfo[place][0];
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = placeInfo[place][1];
+    });
+    buttons.append(button);
+  }
+  get('map-note').textContent = 'Select a place to see what happened there.';
+}
+
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-road-to-division-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  get('scene-place').textContent = scene.place;
+  renderGeography(scene.id);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

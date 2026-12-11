@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solomon Is Anointed at Gihon | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.map{position:relative;min-height:220px;border:1px solid var(--line);border-radius:8px;background:#ede9d9}
+.map button,.north{position:absolute}
+.north{right:10px;top:5px;font-weight:700}
+.map [data-place="palace"]{left:6%;top:16%}
+.map [data-place="gihon"]{right:6%;top:43%}
+.map [data-place="en-rogel"]{right:6%;top:72%}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+.place-note{margin-top:.65em}
+details{margin-top:12px}
+summary{font-weight:700;cursor:pointer}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Solomon Is Anointed at Gihon</h1>
+<p class="era">1 Kings 1 · David’s succession · Exact year open</p>
+</header>
+<nav class="controls" aria-label="Chapter scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">1 Kings 1:1–4</p>
+<h2 id="scene-title">Abishag serves David</h2>
+<p id="scene-text">David is old and cannot keep warm. His servants bring Abishag from Shunem to care for him. She is with him when Bathsheba later comes to his room.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=1+Kings+1%3A1-4&amp;version=WEB">Read 1 Kings 1:1–4 (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<aside class="panel context" aria-labelledby="map-title">
+<h2 id="map-title">Jerusalem and the springs</h2>
+<div class="map" role="group" aria-label="Schematic of David’s court, Gihon, and the proposed En-rogel area">
+<span class="north" aria-hidden="true">N ↑</span>
+<button type="button" data-place="palace" aria-pressed="false">David’s court</button>
+<button type="button" data-place="gihon" aria-pressed="false">Gihon</button>
+<button type="button" data-place="en-rogel" aria-pressed="false">En-rogel</button>
+</div>
+<p class="place-note" id="place-note" aria-live="polite"></p>
+<p class="muted">Schematic placement. En-rogel is shown in a proposed area. The exact roads, David’s room, Zoheleth, and the altar stay open.</p>
+<p><a href="https://www.openbible.info/geo/preview/1kgs.1">Place references for 1 Kings 1</a></p>
+<details>
+<summary>People and family ties</summary>
+<dl>
+<dt>David’s sons</dt><dd>Adonijah’s mother is Haggith. Solomon’s mother is Bathsheba.</dd>
+<dt>At Adonijah’s feast</dt><dd>Joab commanded David’s army. Abiathar is a priest, and his son Jonathan brings news from the city.</dd>
+<dt>Sent by David to Gihon</dt><dd>Zadok is a priest, Nathan is a prophet, and Benaiah son of Jehoiada had commanded David’s guard.</dd>
+</dl>
+</details>
+</aside>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Davids_Census_and_Araunahs_Threshing_Floor.html">Previous chapter · David’s Census and Araunah’s Threshing Floor</a>
+<a rel="next" href="Considering_Christ_Davids_Charge_to_Solomon.html">Next chapter · David’s Charge to Solomon</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+2&amp;version=WEB">Next reading · David’s charge to Solomon (1 Kings 2)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "abishag-serves-david",
+    "verses": "1–4",
+    "title": "Abishag serves David",
+    "text": "David is old and cannot keep warm. His servants bring Abishag from Shunem to care for him. She is with him when Bathsheba later comes to his room.",
+    "comparison": "",
+    "place": "palace"
+  },
+  {
+    "id": "adonijah-claims-throne",
+    "verses": "5–8",
+    "title": "Adonijah claims the throne",
+    "text": "Adonijah, David’s son by Haggith, says he will be king. He gathers chariots, horsemen, and runners. Joab and Abiathar help him. Zadok, Benaiah, and Nathan stay apart from his effort.",
+    "comparison": "1 Chronicles 3:1–5",
+    "place": "claim"
+  },
+  {
+    "id": "feast-at-en-rogel",
+    "verses": "9–10",
+    "title": "Adonijah holds a feast at En-rogel",
+    "text": "Adonijah sacrifices animals by the stone of Zoheleth, beside En-rogel. He invites the king’s other sons and royal servants of Judah, leaving Solomon, Nathan, Benaiah, and David’s mighty men off the guest list.",
+    "comparison": "2 Samuel 17:17",
+    "place": "en-rogel"
+  },
+  {
+    "id": "nathan-and-bathsheba",
+    "verses": "11–21",
+    "title": "Nathan sends Bathsheba to David",
+    "text": "Nathan tells Bathsheba what Adonijah is doing and warns that her life and Solomon’s are at risk. Bathsheba goes to David’s room and reminds him of his oath that Solomon would sit on his throne.",
+    "comparison": "",
+    "place": "palace"
+  },
+  {
+    "id": "nathan-speaks",
+    "verses": "22–27",
+    "title": "Nathan asks who will sit on the throne",
+    "text": "Nathan enters while Bathsheba is speaking. He reports that the guests at Adonijah’s feast are hailing him as king. He asks whether David authorized it and who is to sit on the throne.",
+    "comparison": "",
+    "place": "palace"
+  },
+  {
+    "id": "david-renews-oath",
+    "verses": "28–31",
+    "title": "David renews his oath to Bathsheba",
+    "text": "David calls Bathsheba back and swears by Yahweh that he will put Solomon on his throne that very day.",
+    "comparison": "2 Samuel 7:12–16",
+    "place": "palace"
+  },
+  {
+    "id": "david-sends-solomon-to-gihon",
+    "verses": "32–37",
+    "title": "David sends Solomon down to Gihon",
+    "text": "David calls Zadok, Nathan, and Benaiah. Solomon is to ride David’s own mule down to Gihon, be anointed, and come up to sit on David’s throne.",
+    "comparison": "",
+    "place": "gihon"
+  },
+  {
+    "id": "solomon-anointed",
+    "verses": "38–40",
+    "title": "Zadok anoints Solomon at Gihon",
+    "text": "Solomon rides the king’s mule down to Gihon. Zadok anoints him with oil, the trumpet sounds, and the people hail Solomon as king. They go up after him rejoicing.",
+    "comparison": "",
+    "place": "gihon"
+  },
+  {
+    "id": "news-reaches-the-feast",
+    "verses": "41–48",
+    "title": "The trumpet is heard at the feast",
+    "text": "Joab hears the trumpet as the feast ends. Jonathan, Abiathar’s son, brings word that Solomon has been anointed and is sitting on the throne. David blesses Yahweh for letting him see his successor take the throne.",
+    "comparison": "",
+    "place": "en-rogel"
+  },
+  {
+    "id": "adonijah-at-the-altar",
+    "verses": "49–53",
+    "title": "Adonijah takes hold of the altar",
+    "text": "The guests scatter. Adonijah takes hold of the altar’s horns and asks Solomon to spare him. Solomon says Adonijah’s safety depends on his conduct. Adonijah comes before Solomon, who sends him home.",
+    "comparison": "1 Kings 2:13–25",
+    "place": "altar"
+  }
+];
+const placeNotes = {
+  claim: 'The chapter gives no location for Adonijah’s first claim. It names En-rogel when he holds the feast.',
+  palace: 'At David’s court, Bathsheba and Nathan speak to David. Solomon later sits on David’s throne.',
+  gihon: 'David’s party goes down to Gihon with Solomon on the royal mule. Zadok anoints him there, and the crowd goes back up rejoicing.',
+  'en-rogel': 'Adonijah holds his feast beside En-rogel. His guests hear the sound from the city, and Jonathan brings news of Solomon’s anointing.',
+  altar: 'Adonijah takes hold of the altar’s horns. The chapter leaves the altar’s precise location open.'
+};
+const placeButtons = document.querySelectorAll('[data-place]');
+
+function selectPlace(place) {
+  get('place-note').textContent = placeNotes[place];
+  for (const button of placeButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.place === place));
+  }
+}
+for (const button of placeButtons) {
+  button.addEventListener('click', () => selectPlace(button.dataset.place));
+}
+const get = id => document.getElementById(id);
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-1-kings-1-succession-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = '1 Kings 1:' + scene.verses;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  selectPlace(scene.place);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athaliah and Joash, the Hidden Heir | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.reigns p{background:var(--paper);border-left:4px solid var(--realm-color);margin:0;padding:7px 9px}
+.region-name{font-size:14px;letter-spacing:1px}
+.city-outline,.place-box{fill:#fff7e7;stroke:var(--line);stroke-width:2}
+.city-outline{fill:none}
+.scene-place .city-outline,.scene-place .place-box{stroke:var(--judah)}
+.selected-place .city-outline,.selected-place .place-box{stroke:#124e43;stroke-width:3}
+.scene-map .place-subtitle{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Athaliah and Joash, the Hidden Heir</h1>
+<p class="era">2 Kings 11 · Jerusalem</p>
+<div class="reigns" aria-label="Approximate reigns">
+<p data-realm="judah"><strong>Judah</strong><br>Athaliah · c. 841–835 BC<br>Joash · c. 835–796 BC</p>
+<p data-realm="israel"><strong>Israel</strong><br>Jehu · c. 841–814/813 BC</p>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · The change of rulers in Judah falls around 835 BC in this chronology.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 11:1</p>
+<h2 id="scene-title">Athaliah moves against the royal family</h2>
+<p id="scene-text">Athaliah learns that her son Ahaziah, king of Judah, is dead. She moves to destroy the royal heirs. Athaliah takes power in Judah, but her grandson Joash survives.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+11%3A1&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 400 218" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">The Temple and royal house in Jerusalem</title>
+<desc id="map-description">This is a diagram of places named in the story. The two boxes represent the Temple and the royal house. Where the chapter describes movement between them, an arrow runs from the Temple to the royal house. It shows event order without mapping a street.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="400" height="218" rx="9" fill="#f3ead5"/>
+<g data-point="city"><rect x="16" y="17" width="368" height="185" rx="13" class="city-outline"/><text x="200" y="48" text-anchor="middle">Jerusalem</text></g>
+<path data-movement="palace" class="travel-arrow" d="M171 119H228" aria-hidden="true" hidden/>
+<g data-point="temple"><rect x="30" y="74" width="131" height="104" rx="8" class="place-box"/><text x="95" y="102" text-anchor="middle">Temple</text><text x="95" y="124" text-anchor="middle" class="place-subtitle">Yahweh’s house</text><text class="map-person" data-person-at="temple" x="95" y="147" text-anchor="middle" hidden></text></g>
+<g data-point="palace"><rect x="239" y="74" width="131" height="104" rx="8" class="place-box"/><text x="304" y="102" text-anchor="middle">Royal house</text><text x="304" y="124" text-anchor="middle" class="place-subtitle">Judah’s throne</text><text class="map-person" data-person-at="palace" x="304" y="147" text-anchor="middle" hidden></text></g>
+</svg>
+<p class="muted map-caption">Jerusalem diagram · Arrow shows movement between places. Exact paths stay open.</p>
+<div class="local-places" aria-label="Place with an uncertain location">
+<p data-point="baal" hidden><strong>House of Baal</strong> · Exact site open</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">Judah · South</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI11.htm">2 Kings 11 in the World English Bible</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+22%3A10-12%3B+2+Chronicles+23&amp;version=WEB">The parallel account in 2 Chronicles 22–23</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">The surviving heir in David’s line</h2>
+<p><strong>Jehoram of Judah → Ahaziah → Joash</strong></p>
+<p>Jehosheba is Ahaziah’s sister and Joash’s aunt. Chronicles calls her Jehoshabeath and names her husband, Jehoiada the priest. She takes Joash to safety with his unnamed nurse. Years later Jehoiada brings the boy forward. The royal list in 1 Chronicles includes Joash in David’s line through Solomon.</p>
+<p><a href="https://ebible.org/engwebu/1CH03.htm#V10">Read the royal line in 1 Chronicles 3:10–12</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Jehu_and_Ahabs_House.html">Previous chapter · Jehu and Ahab’s House</a>
+<a rel="next" href="Considering_Christ_Joash_and_the_Temple_Repairs.html">Next chapter · Joash and the Temple Repairs</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+12&amp;version=WEB">Next reading · Joash and the Temple repairs (2 Kings 12)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "athaliah-seizes-power",
+    "passage": "2 Kings 11:1",
+    "title": "Athaliah moves against the royal family",
+    "text": "Athaliah learns that her son Ahaziah, king of Judah, is dead. She moves to destroy the royal heirs. Athaliah takes power in Judah, but her grandson Joash survives.",
+    "places": [
+      "city"
+    ],
+    "note": "Jerusalem is Judah’s capital. Kings leaves the location of the killings open.",
+    "people": {},
+    "movement": null,
+    "comparison": "2 Kings 9:27–28"
+  },
+  {
+    "id": "jehosheba-hides-joash",
+    "passage": "2 Kings 11:2–3",
+    "title": "Jehosheba hides Joash for six years",
+    "text": "Jehosheba, Ahaziah’s sister, takes his son Joash and the boy’s nurse away from the other royal children. Joash stays hidden in Yahweh’s house for six years while Athaliah rules. Chronicles adds that Jehosheba is the wife of Jehoiada the priest.",
+    "places": [
+      "temple"
+    ],
+    "note": "The Temple shelters Joash. The exact place of the room stays open.",
+    "people": {
+      "temple": "Joash, Jehosheba"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 22:10–12"
+  },
+  {
+    "id": "jehoiada-shows-them-the-heir",
+    "passage": "2 Kings 11:4–11",
+    "title": "Jehoiada reveals the king’s son",
+    "text": "In the seventh year, Jehoiada brings the captains to Yahweh’s house, makes a covenant with them, and shows them Joash. The guards gather around the boy. Kings says Jehoiada gives them spears and shields that belonged to King David.",
+    "places": [
+      "temple"
+    ],
+    "note": "The meeting and preparations take place in Yahweh’s house.",
+    "people": {
+      "temple": "Jehoiada, Joash"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "joash-is-crowned",
+    "passage": "2 Kings 11:12",
+    "title": "Joash is crowned at the Temple",
+    "text": "Jehoiada brings the king’s son out, puts the crown on him, and gives him the covenant. They anoint Joash as king. The people clap and cry, “Long live the king!”",
+    "places": [
+      "temple"
+    ],
+    "note": "The crown and anointing come before Joash is brought to sit on the throne in the palace.",
+    "people": {
+      "temple": "Joash, Jehoiada"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 23:11"
+  },
+  {
+    "id": "athaliah-hears-the-people",
+    "passage": "2 Kings 11:13–16",
+    "title": "Athaliah hears the celebration",
+    "text": "Athaliah comes to Yahweh’s house and sees the king standing by the pillar as the people rejoice. She tears her clothes and cries, “Treason!” Jehoiada has her taken out of the Temple. She is killed at the entrance for horses at the king’s house.",
+    "places": [
+      "temple",
+      "palace"
+    ],
+    "note": "Athaliah goes from the Temple to the royal compound. The connecting path stays open.",
+    "people": {
+      "palace": "Athaliah"
+    },
+    "movement": "palace",
+    "comparison": null
+  },
+  {
+    "id": "the-covenant-and-baals-house",
+    "passage": "2 Kings 11:17–18",
+    "title": "Jehoiada renews the covenant",
+    "text": "Jehoiada makes a covenant between Yahweh, the king, and the people that they will be Yahweh’s people. He also makes a covenant between the king and the people. The people tear down the house of Baal and kill Mattan, its priest.",
+    "places": [
+      "temple",
+      "baal"
+    ],
+    "note": "This house of Baal is in Judah’s story. Its exact site stays open.",
+    "people": {},
+    "movement": null,
+    "comparison": "2 Chronicles 23:16–17"
+  },
+  {
+    "id": "joash-sits-on-the-throne",
+    "passage": "2 Kings 11:19–21",
+    "title": "Joash takes his seat on the throne",
+    "text": "The people bring Joash from Yahweh’s house to the palace, where he sits on the throne. Jerusalem is quiet after Athaliah’s death. Joash, also called Jehoash, is seven years old when he begins to reign.",
+    "places": [
+      "temple",
+      "palace"
+    ],
+    "note": "The procession moves from the Temple to the royal house through the gate of the guard. The exact path stays open.",
+    "people": {
+      "palace": "Joash"
+    },
+    "movement": "palace",
+    "comparison": "1 Chronicles 3:10–12"
+  }
+];
+
+const placeInfo = {
+  "city": [
+    "Jerusalem",
+    "The events unfold in Judah’s capital. Kings leaves several precise sites within the city open."
+  ],
+  "temple": [
+    "Yahweh’s house",
+    "Jehosheba hides Joash in the Temple, and Jehoiada later brings him out here to be crowned."
+  ],
+  "palace": [
+    "Royal house",
+    "Athaliah dies at the entrance for horses. Joash later enters the royal house through the gate of the guard and sits on the throne."
+  ],
+  "baal": [
+    "House of Baal",
+    "The people tear down the house of Baal after the covenant is made. Kings leaves the precise site open."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {Joash: 'judah', Jehosheba: 'judah', Jehoiada: 'judah', Athaliah: 'judah'};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-athaliah-and-joash-the-hidden-heir-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

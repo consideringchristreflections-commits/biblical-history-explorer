@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Siege of Samaria Ends | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.scene-map .map-kingdom{fill:var(--israel)}
+.scene-map .scene-place .map-river{stroke:#357a91;stroke-width:4}
+.scene-map .selected-place .map-river{stroke:#124e43;stroke-width:5}
+.scene-map .map-kingdom{font-size:14px;letter-spacing:1px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>The Siege of Samaria Ends</h1>
+<p class="era">2 Kings 7 · Israel and Aram · The year of the siege stays open.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 7:1–2</p>
+<h2 id="scene-title">Elisha says food will be sold tomorrow</h2>
+<p id="scene-text">While Samaria is still starving, Elisha says Yahweh will change what people can buy by the next day. At the gate, one measure of fine flour or two measures of barley will cost one shekel. The king’s officer doubts it. Elisha says the officer will see it happen but will eat none of the food.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+7%3A1-2&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 460 330" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Samaria and the Jordan River</title>
+<desc id="map-description">North is up. The Jordan lies east of Samaria. A dashed arrow shows the general direction the scouts went from Samaria to the river. The gate and camp are described below the map because their exact locations are unknown.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="460" height="330" rx="9" fill="#f3ead5"/>
+<path d="M0 0H101Q92 50 71 98Q57 151 36 199Q21 244 5 330H0Z" fill="#cfe4e9"/>
+<g data-point="jordan">
+<path class="map-river" d="M249 60Q251 77 246 96L245 129Q239 145 245 163T240 201Q235 222 240 242L239 295"/>
+<text x="251" y="206" class="map-water">Jordan River</text>
+</g>
+<ellipse cx="245" cy="111" rx="10" ry="17" fill="#b9d8e1" stroke="#5c8490"/>
+<path d="M233 287Q244 282 249 297L252 330H225Q225 301 233 287Z" fill="#b9d8e1" stroke="#5c8490"/>
+<text x="8" y="42" class="map-water"><tspan x="8">Med.</tspan><tspan x="8" dy="18">Sea</tspan></text>
+<text x="230" y="115" text-anchor="end" class="map-water">Sea of Galilee</text>
+<text x="261" y="316" class="map-water">Dead Sea</text>
+<text x="412" y="28" class="map-north">N ↑</text>
+<text x="105" y="155" class="map-kingdom">ISRAEL</text>
+<path data-movement="jordan" class="travel-arrow" d="M154 223Q193 214 231 220" aria-hidden="true" hidden/>
+<g data-point="samaria"><circle cx="145" cy="232" r="5" class="map-pin"/><text x="158" y="237">Samaria</text><text class="map-person" data-person-at="samaria" x="158" y="256" hidden></text></g>
+</svg>
+<p class="muted map-caption">Dashed arrow · general direction toward the Jordan</p>
+<div class="local-places" aria-label="Samaria and its surroundings">
+<p data-point="gate" hidden><strong>City gate</strong> · Where the men report back and grain is sold</p>
+<p data-point="camp" hidden><strong>Aram’s camp</strong> · Outside Samaria, exact site open</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and terms</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI07.htm">2 Kings 7 in the World English Bible</a></li>
+<li>A seah is a measure for dry goods. A shekel here is a weight of silver.</li>
+<li>The WEB calls the four men “leprous,” a biblical term used for various skin conditions.</li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">From the camp to the king</h2>
+<p>The four men bring the news to the gatekeepers. The gatekeepers pass it to the royal household. The king still suspects a trap, so he sends scouts. Read what the four men saw and what the scouts found along the road.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Kings+7%3A8-15&amp;version=WEB">Read how the news reaches the city</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Elisha_at_Dothan_and_Samaria.html">Previous chapter · Elisha at Dothan and Samaria</a>
+<a rel="next" href="Considering_Christ_Shunem_Damascus_and_Judah.html">Next chapter · Shunem, Damascus, and Judah</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+8&amp;version=WEB">Next reading · Shunem, Damascus, and Judah (2 Kings 8)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "elisha-speaks-of-tomorrow",
+    "passage": "2 Kings 7:1–2",
+    "title": "Elisha says food will be sold tomorrow",
+    "text": "While Samaria is still starving, Elisha says Yahweh will change what people can buy by the next day. At the gate, one measure of fine flour or two measures of barley will cost one shekel. The king’s officer doubts it. Elisha says the officer will see it happen but will eat none of the food.",
+    "places": [
+      "samaria",
+      "gate"
+    ],
+    "note": "Elisha names the city gate as the place where food will be sold.",
+    "people": {
+      "samaria": "Elisha"
+    },
+    "movement": null,
+    "comparison": "2 Kings 6:24–33"
+  },
+  {
+    "id": "four-men-leave-the-gate",
+    "passage": "2 Kings 7:3–5",
+    "title": "Four men go from the gate to the camp",
+    "text": "Four men with a skin disease sit at the entrance to Samaria. They reason that staying there or entering the starving city will mean death, while surrendering to Aram might leave them alive. They go to the camp at twilight and find it deserted.",
+    "places": [
+      "gate",
+      "camp"
+    ],
+    "note": "The men leave the city gate and reach the edge of the camp. The exact sites and path stay open.",
+    "people": {},
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "why-the-army-fled",
+    "passage": "2 Kings 7:6–7",
+    "title": "Kings tells why the army fled",
+    "text": "The Lord makes the army of Aram hear what sounds like a great army with horses and chariots. They assume Israel’s king hired the Hittites and Egyptians to attack them. They flee at twilight, leaving the camp, horses, and donkeys behind.",
+    "places": [
+      "camp"
+    ],
+    "note": "The Hittites and Egyptians are part of what the army fears. The scene itself is at the camp outside Samaria.",
+    "people": {},
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "the-four-bring-good-news",
+    "passage": "2 Kings 7:8–11",
+    "title": "The men bring good news to Samaria",
+    "text": "The men eat and drink in the camp and hide some of what they find. Then they say it is wrong to keep the good news to themselves. They go back to the gate and tell the gatekeepers, who pass the news to the king’s household.",
+    "places": [
+      "camp",
+      "gate"
+    ],
+    "note": "The news moves from the camp to the gate and then to the king’s household inside the city.",
+    "people": {},
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "the-king-sends-scouts",
+    "passage": "2 Kings 7:12–15",
+    "title": "The king sends scouts toward the Jordan",
+    "text": "The king fears that the empty camp is a trap. At a servant’s suggestion, he sends men to look. They follow the trail of gear and clothing as far as the Jordan, then go back and report to the king.",
+    "places": [
+      "samaria",
+      "jordan"
+    ],
+    "note": "The arrow shows the general direction from Samaria toward the Jordan. It leaves the scouts’ road and stopping point open.",
+    "people": {
+      "samaria": "King of Israel"
+    },
+    "movement": "jordan",
+    "comparison": null
+  },
+  {
+    "id": "food-is-sold-at-the-promised-prices",
+    "passage": "2 Kings 7:16",
+    "title": "The people find food at the promised prices",
+    "text": "People go out and take supplies from the abandoned camp. Fine flour and barley sell at the prices Elisha gave the day before. Kings connects this change to Yahweh’s word.",
+    "places": [
+      "camp",
+      "gate"
+    ],
+    "note": "Food comes from the camp. The gate is the market named in Elisha’s announcement.",
+    "people": {},
+    "movement": null,
+    "comparison": "2 Kings 7:1–2"
+  },
+  {
+    "id": "the-officer-at-the-gate",
+    "passage": "2 Kings 7:17–20",
+    "title": "The king’s officer dies at the gate",
+    "text": "The king puts the officer who doubted Elisha in charge of the gate. The crowd tramples him there, and he dies. Kings repeats both parts of Elisha’s word: the officer sees food sold at the promised prices, and he does not eat it.",
+    "places": [
+      "gate"
+    ],
+    "note": "The chapter ends at the same gate named in Elisha’s first announcement.",
+    "people": {},
+    "movement": null,
+    "comparison": "2 Kings 7:1–2"
+  }
+];
+
+const placeInfo = {
+  "samaria": [
+    "Samaria",
+    "The capital of Israel has been under siege. The king receives news of the abandoned camp here."
+  ],
+  "gate": [
+    "Samaria’s gate",
+    "The four men set out from the gate and bring their news back to its keepers. Elisha also names the gate as the place where grain will be sold. The exact gate site stays open."
+  ],
+  "camp": [
+    "Aram’s camp",
+    "The army flees and leaves the camp standing. Kings places it outside Samaria. Its exact site stays open."
+  ],
+  "jordan": [
+    "Jordan River",
+    "The scouts go as far as the Jordan. The text names the river and leaves the precise point open."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {Elisha: 'israel', 'King of Israel': 'israel'};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-the-siege-of-samaria-ends-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

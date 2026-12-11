@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahaz, Isaiah, and Assyria | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.region-name{font-size:14px;letter-spacing:1px}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.scene-map .region-name{font-size:14px;letter-spacing:1px}
+.scene-map .selected-place .region-name{text-decoration:underline}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 15px}
+.reigns p{flex:1 1 130px;background:var(--paper);border-left:4px solid var(--realm-color);margin:0;padding:7px 9px}
+.approx-pin{fill:none;stroke:#777466;stroke-width:2;stroke-dasharray:3 3}
+.scene-place .approx-pin{stroke:#833c2a}
+.selected-place .approx-pin{stroke:#124e43;stroke-width:3}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Ahaz, Isaiah, and Assyria</h1>
+<p class="era">2 Kings 16 and Isaiah 7 · The crisis in the 730s BC</p>
+<div class="reigns" aria-label="Kings during the crisis">
+<p data-realm="judah"><strong>Judah</strong><br>Ahaz · c. 742–715 BC, including overlaps</p>
+<p data-realm="israel"><strong>Israel</strong><br>Pekah · c. 740/739–732/731 BC in Samaria</p>
+<p data-realm="other"><strong>Aram and Assyria</strong><br>Rezin · Tiglath-Pileser III</p>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a></p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 16:1–4</p>
+<h2 id="scene-title">Ahaz becomes king of Judah</h2>
+<p id="scene-text">Ahaz son of Jotham begins to reign while Pekah rules Israel. Kings says Ahaz follows the ways of Israel’s kings. He sacrifices at the high places and makes his son pass through the fire.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+16%3A1-4&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 480 369" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Judah, Israel, Damascus, and the direction toward Assyria</title>
+<desc id="map-description">North is up. Samaria is north of Jerusalem, Damascus is farther northeast, and Elath is south of the Dead Sea. The map arrows show messages from Jerusalem toward Assyria and from Damascus to Jerusalem. Kir’s location is left open.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="480" height="369" rx="9" fill="#f3ead5"/>
+<path d="M0 0H138Q113 62 92 116T64 181Q53 219 17 275L0 312Z" fill="#cfe4e9"/>
+<path d="M290 42Q291 71 286 104L286 128Q281 155 287 185L285 221" class="water-line"/>
+<ellipse cx="287" cy="107" rx="10" ry="15" fill="#b9d8e1"/>
+<path d="M278 218Q292 209 297 227L300 256L290 282L279 259Z" class="sea-shape"/>
+<path d="M214 369L215 344L225 333L231 349L234 369Z" class="sea-shape"/>
+<text x="9" y="92" class="water-label"><tspan x="9">Med.</tspan><tspan x="9" dy="18">Sea</tspan></text>
+<text x="299" y="246" class="water-label">Dead Sea</text>
+<text x="242" y="354" class="water-label">Gulf of Aqaba</text>
+<text x="431" y="26">N ↑</text>
+<path data-movement="appeal" class="travel-arrow" d="M216 214Q288 153 384 61" aria-hidden="true" hidden/>
+<path data-movement="design" class="travel-arrow" d="M341 84Q277 152 218 209" aria-hidden="true" hidden/>
+<g data-point="damascus"><circle cx="351" cy="73" r="5" class="city-pin"/><text x="363" y="76">Damascus</text><text class="map-person" data-person-at="damascus" x="363" y="95" hidden></text></g>
+<g data-point="assyria"><text x="348" y="49" class="region-name">ASSYRIA ↗</text></g>
+<g data-point="samaria"><circle cx="197" cy="146" r="5" class="city-pin"/><text x="185" y="149" text-anchor="end">Samaria</text><text class="map-person" data-person-at="samaria" x="183" y="168" text-anchor="end" hidden></text></g>
+<g data-point="jerusalem"><circle cx="206" cy="226" r="5" class="city-pin"/><text x="193" y="228" text-anchor="end">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="191" y="247" text-anchor="end" hidden></text></g>
+<g data-point="elath"><circle cx="225" cy="324" r="8" class="approx-pin"/><text x="240" y="328">Elath area</text></g>
+</svg>
+<p class="muted map-caption">Dashed arrows · general direction of messages<br>Dashed circle · approximate Elath area</p>
+<div class="local-places" aria-label="Places named in the passages">
+<p data-point="pool" hidden><strong>Upper Pool conduit</strong> · Near Jerusalem, exact site open</p>
+<p data-point="kir" hidden><strong>Kir</strong> · Destination of captives, location open</p>
+<p data-point="temple" hidden><strong>Yahweh’s house</strong> · Jerusalem</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Aram and Assyria</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI16.htm">2 Kings 16 in the World English Bible</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=Isaiah+7&amp;version=WEB">Isaiah 7 in the World English Bible</a></li>
+<li><a href="https://www.openbible.info/labs/asv-interlinear/2Kgs.16">Ancient readings for Elath in 2 Kings 16:6</a></li></ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">What did Assyria’s help cost?</h2>
+<p>Isaiah urges Ahaz to stand firm in faith. Ahaz asks Assyria to save him and sends silver and gold from the Temple and palace. Kings records that Assyria took Damascus. Chronicles describes the distress Assyria brought to Ahaz, even after he paid.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=Isaiah+7%3A3-9%3B+2+Kings+16%3A7-9%3B+2+Chronicles+28%3A20-21&amp;version=WEB">Read Isaiah, Kings, and Chronicles together</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Prophets_Before_Samaria_Fell.html">Previous chapter · Prophets Before Samaria Fell</a>
+<a rel="next" href="Considering_Christ_The_Fall_of_Samaria.html">Next chapter · The Fall of Samaria</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+17&amp;version=WEB">Next reading · The fall of Samaria (2 Kings 17)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "ahaz-rules-judah",
+    "passage": "2 Kings 16:1–4",
+    "title": "Ahaz becomes king of Judah",
+    "text": "Ahaz son of Jotham begins to reign while Pekah rules Israel. Kings says Ahaz follows the ways of Israel’s kings. He sacrifices at the high places and makes his son pass through the fire.",
+    "places": [
+      "jerusalem",
+      "samaria"
+    ],
+    "note": "Jerusalem and Samaria mark the seats of Ahaz and Pekah. The chapter leaves the sites of the high places open.",
+    "people": {
+      "jerusalem": "Ahaz",
+      "samaria": "Pekah"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 28:1–4"
+  },
+  {
+    "id": "rezin-and-pekah-threaten-judah",
+    "passage": "2 Kings 16:5–6",
+    "title": "Rezin and Pekah come against Jerusalem",
+    "text": "Rezin of Aram and Pekah of Israel besiege Ahaz in Jerusalem, but they cannot overcome him. Kings also records the loss of Elath in the south.",
+    "places": [
+      "damascus",
+      "samaria",
+      "jerusalem",
+      "elath"
+    ],
+    "note": "Damascus and Samaria are the allies’ capitals. Elath is a separate loss far to the south. The siege routes stay open.",
+    "people": {
+      "damascus": "Rezin",
+      "samaria": "Pekah",
+      "jerusalem": "Ahaz"
+    },
+    "movement": null,
+    "comparison": "Isaiah 7:1–2"
+  },
+  {
+    "id": "isaiah-meets-ahaz",
+    "passage": "Isaiah 7:1–9",
+    "title": "Isaiah meets Ahaz at the Upper Pool",
+    "text": "Ahaz and his people shake with fear when they hear Aram has joined Israel. Yahweh sends Isaiah and his son Shear-Jashub to meet Ahaz. Isaiah tells him to stay calm. He says the allies’ plan to put another king over Judah will fail and calls Ahaz to stand firm in faith.",
+    "places": [
+      "jerusalem",
+      "pool"
+    ],
+    "note": "Isaiah names the conduit of the Upper Pool on the road to the Fuller’s Field. The exact meeting spot stays open on this map.",
+    "people": {
+      "jerusalem": "Isaiah, Ahaz"
+    },
+    "movement": null,
+    "comparison": "2 Kings 16:5"
+  },
+  {
+    "id": "the-immanuel-sign",
+    "passage": "Isaiah 7:10–17",
+    "title": "Yahweh gives the sign of Immanuel",
+    "text": "Yahweh tells Ahaz to ask for a sign. Ahaz refuses, saying he will not test Yahweh. Isaiah says Yahweh will give the house of David a sign anyway. A child will be called Immanuel. Before the child is old enough to choose between good and evil, the land of the two kings Ahaz fears will be deserted. Isaiah also warns that Assyria will come against Judah.",
+    "places": [
+      "jerusalem"
+    ],
+    "note": "Jerusalem gives the setting for the word addressed to Ahaz and David’s house.",
+    "people": {
+      "jerusalem": "Isaiah, Ahaz"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "ahaz-asks-assyria-for-help",
+    "passage": "2 Kings 16:7–8",
+    "title": "Ahaz asks the king of Assyria for help",
+    "text": "Ahaz sends a message to Tiglath-Pileser of Assyria, calling himself his servant and son. He asks to be saved from Rezin and Pekah. He sends silver and gold from Yahweh’s house and the king’s treasury.",
+    "places": [
+      "jerusalem",
+      "assyria"
+    ],
+    "note": "The arrow shows where Ahaz sends his appeal and treasure. The route and place of delivery stay open.",
+    "people": {
+      "jerusalem": "Ahaz"
+    },
+    "movement": "appeal",
+    "comparison": "2 Chronicles 28:16–21"
+  },
+  {
+    "id": "assyria-captures-damascus",
+    "passage": "2 Kings 16:9",
+    "title": "Assyria takes Damascus",
+    "text": "Tiglath-Pileser responds to Ahaz’s appeal. He takes Damascus, kills Rezin, and deports people from Damascus to Kir.",
+    "places": [
+      "assyria",
+      "damascus",
+      "kir"
+    ],
+    "note": "Kings names Kir as the destination of the captives. Its location and the deportation route stay open.",
+    "people": {},
+    "movement": null,
+    "comparison": "Amos 1:3–5"
+  },
+  {
+    "id": "ahaz-copies-the-altar",
+    "passage": "2 Kings 16:10–16",
+    "title": "Ahaz brings the design of an altar to Jerusalem",
+    "text": "Ahaz goes to Damascus to meet Tiglath-Pileser and sees the altar there. He sends its design to Urijah. The priest builds it before Ahaz returns. Ahaz offers sacrifices on the new altar and moves the bronze altar aside.",
+    "places": [
+      "jerusalem",
+      "damascus",
+      "temple"
+    ],
+    "note": "Ahaz visits Damascus. The arrow shows the direction in which he sends the altar design to Jerusalem.",
+    "people": {
+      "damascus": "Ahaz",
+      "jerusalem": "Urijah"
+    },
+    "movement": "design",
+    "comparison": null
+  },
+  {
+    "id": "temple-furnishings-are-changed",
+    "passage": "2 Kings 16:17–18",
+    "title": "Ahaz changes the Temple furnishings",
+    "text": "Ahaz removes parts of the stands and moves the large bronze basin from the bronze oxen onto a stone base. Kings also records changes to the Sabbath walkway and the royal entrance because of the king of Assyria.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "note": "These changes take place at Yahweh’s house in Jerusalem.",
+    "people": {},
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "hezekiah-succeeds-ahaz",
+    "passage": "2 Kings 16:19–20",
+    "title": "Hezekiah succeeds Ahaz",
+    "text": "Ahaz dies and is buried in David’s city. Hezekiah takes the throne. Kings next goes back to Hoshea’s reign in Israel to tell how Samaria fell.",
+    "places": [
+      "jerusalem",
+      "samaria"
+    ],
+    "note": "Jerusalem remains Judah’s capital. The next chapter returns to Samaria before its fall.",
+    "people": {
+      "jerusalem": "Hezekiah"
+    },
+    "movement": null,
+    "comparison": "2 Kings 17:1–6"
+  }
+];
+
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "The capital of Judah. Rezin and Pekah besiege Ahaz here, and Isaiah speaks to the king during the crisis."
+  ],
+  "samaria": [
+    "Samaria",
+    "The capital of northern Israel, where Pekah rules."
+  ],
+  "damascus": [
+    "Damascus",
+    "Rezin’s capital. Assyria takes the city, and Ahaz later sees an altar here."
+  ],
+  "elath": [
+    "Elath area",
+    "A port at the head of the Gulf of Aqaba. Kings reports that Judah loses it. Ancient readings differ on who settled there."
+  ],
+  "pool": [
+    "Upper Pool conduit",
+    "Isaiah and Shear-Jashub meet Ahaz along the road to the Fuller’s Field. The map leaves the exact location open."
+  ],
+  "assyria": [
+    "Toward Assyria",
+    "Ahaz sends his appeal and tribute to Tiglath-Pileser. Assyria lies beyond the map."
+  ],
+  "kir": [
+    "Kir",
+    "The place named for the deportation from Damascus. The map leaves its location open."
+  ],
+  "temple": [
+    "Yahweh’s house",
+    "Ahaz has the Damascus altar copied here and changes the Temple furnishings."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Ahaz: 'judah', Isaiah: 'judah', Urijah: 'judah', Hezekiah: 'judah',
+  Pekah: 'israel', Rezin: 'other'
+};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-ahaz-isaiah-and-assyria-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

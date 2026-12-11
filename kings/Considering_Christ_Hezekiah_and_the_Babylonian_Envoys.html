@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hezekiah and the Babylonian Envoys | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Hezekiah and the Babylonian Envoys</h1>
+<p class="era">2 Kings 20 and Isaiah 38–39 · Judah and Babylon</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 20:1–3</p>
+<h2 id="scene-title">Hezekiah turns his face to the wall</h2>
+<p id="scene-text">Hezekiah becomes gravely ill. Isaiah tells him to set his house in order because he will die. Hezekiah turns toward the wall, asks Yahweh to remember how he has lived, and weeps.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+20%3A1-3&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 480 307" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Jerusalem and Babylon</title>
+<desc id="map-description">North is up. Jerusalem is east of the Mediterranean, and Babylon lies farther east on the Euphrates. Arrows show the general direction of the visit to Jerusalem and the separate future movement named in Isaiah’s warning.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="480" height="307" rx="9" fill="#f3ead5"/>
+<path d="M0 0H180Q158 38 141 78Q127 125 107 158Q91 201 55 252L0 258Z" fill="#cfe4e9"/>
+<path d="M226 13Q242 46 237 71Q237 105 270 121T326 173L383 247" class="water-line"/>
+<path d="M285 13Q298 52 318 83Q337 106 350 145T401 249" class="water-line"/>
+<text x="18" y="83" class="water-label"><tspan x="18">Med.</tspan><tspan x="18" dy="17">Sea</tspan></text>
+<text x="264" y="153" class="water-label" text-anchor="end">Euphrates</text>
+<text x="357" y="146" class="water-label">Tigris</text>
+<text x="431" y="28">N ↑</text>
+<path data-movement="envoys" class="travel-arrow" d="M340 204Q255 165 159 219" aria-hidden="true" hidden/>
+<path data-movement="warning" class="travel-arrow" d="M159 219Q255 165 340 204" aria-hidden="true" hidden/>
+<g data-point="jerusalem"><circle cx="144" cy="227" r="5" class="city-pin"/><text x="151" y="247">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="152" y="266" hidden></text></g>
+<g data-point="babylon"><circle cx="352" cy="208" r="5" class="city-pin"/><text x="365" y="213">Babylon</text><text class="map-person" data-person-at="babylon" x="375" y="237" text-anchor="middle" hidden></text></g>
+</svg>
+<p class="muted map-caption">Dashed arrows · general direction of the visit or of the future exile</p>
+<div class="local-places" aria-label="Settings in Jerusalem">
+<p data-point="palace" hidden><strong>The king’s house</strong> · Jerusalem</p>
+<p data-point="temple" hidden><strong>Yahweh’s house</strong> · Jerusalem</p>
+<p data-point="steps" hidden><strong>Steps of Ahaz</strong> · Exact site open</p>
+<p data-point="waterworks" hidden><strong>Pool and channel</strong> · Jerusalem’s water supply</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Babylon</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI20.htm">2 Kings 20 in the World English Bible</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=Isaiah+38-39&amp;version=WEB">The parallel in Isaiah 38–39</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+32%3A24-33&amp;version=WEB">The illness and envoys in 2 Chronicles 32</a></li></ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Where the chapter points</h2>
+<p>Yahweh promises to defend Jerusalem from Assyria when he answers Hezekiah’s prayer about his illness. Later Isaiah names Babylon as the place that will receive Judah’s treasures and some of its royal descendants.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Kings+20%3A4-6%3B+2+Kings+20%3A16-19&amp;version=WEB">Read the promise and the warning together</a></p>
+<details><summary>When did these events happen?</summary>
+<p>Kings and Isaiah tell the illness and the embassy after the account of Sennacherib’s withdrawal. The promise to defend Jerusalem from Assyria is one reason these events are often placed before or near the 701 BC campaign. The exact timing stays open.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=Isaiah+38&amp;version=NABRE">See the chronology note at Isaiah 38:1</a></p></details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Hezekiahs_Prayer_and_Isaiahs_Answer.html">Previous chapter · Hezekiah’s Prayer and Isaiah’s Answer</a>
+<a rel="next" href="Considering_Christ_Manasseh_and_Amon.html">Next chapter · Manasseh and Amon</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+21&amp;version=WEB">Next reading · Manasseh and Amon (2 Kings 21)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "hezekiah-turns-to-the-wall",
+    "passage": "2 Kings 20:1–3",
+    "title": "Hezekiah turns his face to the wall",
+    "text": "Hezekiah becomes gravely ill. Isaiah tells him to set his house in order because he will die. Hezekiah turns toward the wall, asks Yahweh to remember how he has lived, and weeps.",
+    "places": [
+      "jerusalem",
+      "palace"
+    ],
+    "note": "The account is set in Jerusalem. The room’s exact location stays open.",
+    "people": {
+      "jerusalem": "Hezekiah, Isaiah"
+    },
+    "movement": null,
+    "comparison": "Isaiah 38:1–3"
+  },
+  {
+    "id": "yahweh-hears-hezekiah",
+    "passage": "2 Kings 20:4–7",
+    "title": "Yahweh hears Hezekiah and gives him fifteen years",
+    "text": "Yahweh tells Isaiah to turn back. He says he has heard Hezekiah’s prayer and seen his tears. He promises healing, fifteen more years, and protection for Jerusalem. In three days Hezekiah will go up to Yahweh’s house. A fig cake is applied to the boil, and Hezekiah recovers.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "note": "The Temple is the place Yahweh says Hezekiah will be able to go after he recovers.",
+    "people": {
+      "jerusalem": "Hezekiah, Isaiah"
+    },
+    "movement": null,
+    "comparison": "Isaiah 38:4–6"
+  },
+  {
+    "id": "the-shadow-goes-back",
+    "passage": "2 Kings 20:8–11",
+    "title": "The shadow goes back ten steps",
+    "text": "Hezekiah asks for a sign that he will recover and go to Yahweh’s house. He asks that the shadow move back ten steps. Isaiah calls to Yahweh, and the shadow goes back on what Kings calls the steps or sundial of Ahaz.",
+    "places": [
+      "jerusalem",
+      "steps"
+    ],
+    "note": "The text names the steps of Ahaz. Their exact design and location stay open.",
+    "people": {
+      "jerusalem": "Hezekiah, Isaiah"
+    },
+    "movement": null,
+    "comparison": "Isaiah 38:7–8"
+  },
+  {
+    "id": "hezekiah-remembers-his-illness",
+    "passage": "Isaiah 38:9–20",
+    "title": "Hezekiah remembers his illness in a song",
+    "text": "Isaiah preserves a song Hezekiah writes after he recovers. In it he remembers how close he felt to death. Then he speaks of the living giving thanks and of a father telling his children about Yahweh’s faithfulness.",
+    "places": [
+      "jerusalem"
+    ],
+    "note": "The song looks toward worship at Yahweh’s house. Isaiah leaves the exact place where Hezekiah wrote it open.",
+    "people": {
+      "jerusalem": "Hezekiah"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "envoys-arrive-from-babylon",
+    "passage": "2 Kings 20:12–13",
+    "title": "Envoys come from Babylon",
+    "text": "Babylon’s king, called Berodach-Baladan in this passage and Merodach-Baladan in Isaiah, hears that Hezekiah has been ill. He sends letters and a gift. Hezekiah shows the visitors his silver, gold, spices, oil, weapons, and treasures.",
+    "places": [
+      "babylon",
+      "jerusalem",
+      "palace"
+    ],
+    "note": "The arrow shows the envoys’ general direction from Babylon to Jerusalem. Their route and the exact year stay open.",
+    "people": {
+      "jerusalem": "Hezekiah",
+      "babylon": "Merodach-Baladan"
+    },
+    "movement": "envoys",
+    "comparison": "Isaiah 39:1–2"
+  },
+  {
+    "id": "isaiah-asks-what-they-saw",
+    "passage": "2 Kings 20:14–15",
+    "title": "Isaiah asks what the visitors saw",
+    "text": "Isaiah asks where the men came from and what they saw. Hezekiah answers that they came from Babylon and saw everything in his house. Chronicles calls the visit a test that revealed what was in Hezekiah’s heart.",
+    "places": [
+      "jerusalem",
+      "palace"
+    ],
+    "note": "The questions concern what the men saw at the royal house in Jerusalem.",
+    "people": {
+      "jerusalem": "Isaiah, Hezekiah"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 32:24–31"
+  },
+  {
+    "id": "isaiah-warns-of-babylon",
+    "passage": "2 Kings 20:16–19",
+    "title": "Isaiah says the treasures will go to Babylon",
+    "text": "Isaiah says the things Hezekiah showed and the treasures his ancestors stored will one day be taken to Babylon. Some of Hezekiah’s descendants will serve in the Babylonian palace. Hezekiah calls Yahweh’s word good and speaks of peace and security in his own days.",
+    "places": [
+      "jerusalem",
+      "babylon"
+    ],
+    "note": "The arrow shows the direction named in Isaiah’s warning. It represents a future event.",
+    "people": {
+      "jerusalem": "Isaiah, Hezekiah"
+    },
+    "movement": "warning",
+    "comparison": "Isaiah 39:5–8"
+  },
+  {
+    "id": "hezekiahs-waterworks-and-successor",
+    "passage": "2 Kings 20:20–21",
+    "title": "Kings remembers the waterworks and names Manasseh",
+    "text": "Kings closes Hezekiah’s reign by remembering the pool and channel that brought water into Jerusalem. Chronicles names the Gihon Spring in its account of the work. Hezekiah dies, and his son Manasseh succeeds him.",
+    "places": [
+      "jerusalem",
+      "waterworks"
+    ],
+    "note": "The pool and channel are named for the city’s water supply. The map marks the city as a whole.",
+    "people": {
+      "jerusalem": "Manasseh"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 32:30–33"
+  }
+];
+
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "The setting for Hezekiah’s illness, recovery, and reception of the envoys."
+  ],
+  "palace": [
+    "The king’s house",
+    "Hezekiah shows the visitors his royal stores. The map leaves the palace’s precise footprint open."
+  ],
+  "temple": [
+    "Yahweh’s house",
+    "Yahweh says Hezekiah will go up to the Temple on the third day."
+  ],
+  "steps": [
+    "Steps of Ahaz",
+    "The place where the shadow moves backward. Translations use “steps” or “sundial” in the two accounts."
+  ],
+  "babylon": [
+    "Babylon",
+    "The envoys come from Babylon. Isaiah names it as the future destination for royal treasures and some of Hezekiah’s descendants."
+  ],
+  "waterworks": [
+    "Pool and channel",
+    "Kings remembers Hezekiah bringing water into Jerusalem. Chronicles connects the work with the Gihon Spring."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Hezekiah: 'judah', Isaiah: 'judah', Manasseh: 'judah', 'Merodach-Baladan': 'other'
+};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-hezekiah-and-the-babylonian-envoys-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

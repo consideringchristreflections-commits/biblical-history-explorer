@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naboth’s Vineyard | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 7px}
+.reigns .panel{padding:8px 11px}
+.north-reign{border-left:4px solid var(--israel)}
+.south-reign{border-left:4px solid var(--judah)}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span,.person-note strong{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.person-note{border-left:3px solid var(--line);padding-left:9px;margin:6px 0 10px;font-size:.92rem}
+#scene-kingdom{font-size:.87rem;font-weight:750;margin:0}
+.scene-map .map-kingdom{fill:var(--realm-color);font-size:13px;letter-spacing:1px}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-setting p{display:flex;flex-wrap:wrap;gap:2px 8px;padding:6px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-setting p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.local-people{color:var(--israel);font-weight:750}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Naboth’s Vineyard</h1>
+<div class="reigns" aria-label="Approximate reigns">
+<div class="panel north-reign"><strong>Israel · North</strong><br>Ahab · c. 874/873–853 BC</div>
+<div class="panel south-reign"><strong>Judah · South</strong><br>Jehoshaphat overlaps Ahab’s reign</div>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · These events occur in Ahab’s reign. The year stays open.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p id="scene-kingdom" class="passage">Israel · North</p>
+<p class="passage" id="passage">1 Kings 21:1–3</p>
+<h2 id="scene-title">Naboth keeps his family’s inheritance</h2>
+<p id="scene-text">Naboth owns a vineyard in Jezreel next to Ahab’s palace. Ahab wants it for a vegetable garden and offers a better vineyard or money. Naboth appeals to Yahweh as he refuses to give away the land he inherited from his family.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=1+Kings+21%3A1-3&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 420 282" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Jezreel and its setting in Israel</title>
+<desc id="map-description">North is up. Jezreel is northeast of Samaria and northwest of the Jordan River. Jerusalem is farther south in Judah. No local sites or roads are plotted.</desc>
+<rect width="420" height="282" rx="9" fill="#f3ead5"/>
+<path d="M0 0H155Q138 56 112 110Q85 167 57 208Q39 233 23 282H0Z" fill="#cfe4e9"/>
+<path d="M321 0Q324 20 324 43L323 60Q318 94 325 128T324 216Q321 238 324 260" class="map-river"/>
+<ellipse cx="324" cy="39" rx="11" ry="18" fill="#b9d8e1" stroke="#5c8490"/>
+<path d="M318 250Q330 248 335 260L337 282H308Q310 264 318 250Z" fill="#b9d8e1" stroke="#5c8490"/>
+<text x="10" y="61" class="map-water"><tspan x="10">Mediterranean</tspan><tspan x="10" dy="18">Sea</tspan></text>
+<text x="307" y="40" text-anchor="end" class="map-water">Sea of Galilee</text>
+<text x="336" y="191" class="map-water">Jordan</text>
+<text x="380" y="27" class="map-north">N ↑</text>
+<text x="98" y="139" data-realm="israel" class="map-kingdom">ISRAEL</text>
+<text x="88" y="263" data-realm="judah" class="map-kingdom">JUDAH</text>
+<g data-point="jezreel" class="scene-place"><circle cx="251" cy="86" r="6" class="map-pin"/><text x="237" y="92" text-anchor="end">Jezreel</text><text class="map-person" data-person-at="jezreel" x="237" y="111" text-anchor="end" hidden></text></g>
+<g data-point="samaria" class="scene-place"><circle cx="186" cy="159" r="5" class="map-pin"/><text x="199" y="166">Samaria</text></g>
+<g><circle cx="203" cy="240" r="5" class="map-pin"/><text x="216" y="246">Jerusalem</text></g>
+</svg>
+<p class="muted map-caption">Regional map · Directional, with no political boundaries drawn</p>
+<div class="local-setting" aria-label="Details around Jezreel">
+<p data-point="vineyard"><strong>Vineyard</strong><span>Beside Ahab’s palace</span><span class="local-people" data-local-people hidden></span></p>
+<p data-point="outside"><strong>Naboth’s death</strong><span>Outside the city</span></p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Other kingdoms</span>
+</div>
+<p id="people-note" class="person-note" hidden><strong id="people-note-names"></strong> <span id="people-note-text"></span></p>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Place sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/1KI21.htm">Jezreel, the palace, and the vineyard in 1 Kings 21</a></li>
+<li><a href="https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-sites/naboth-vineyard-tel-jezreel/">Excavations at Tel Jezreel</a>. An ancient winery was found there. The vineyard’s ownership and exact location remain open.</li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Why the inheritance matters</h2>
+<p>Ahab wants land close to his house. Naboth calls it his family’s inheritance. Israel’s law says the land belongs to Yahweh and provides a way for families to recover land they have sold. Read Naboth’s reply beside the way Ahab reports it to Jezebel.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=1+Kings+21%3A2-7%3BLeviticus+25%3A23-28&amp;version=WEB">Compare 1 Kings 21:2–7 and Leviticus 25:23–28</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Ahab_and_Ben_Hadad.html">Previous chapter · Ahab and Ben-Hadad</a>
+<a rel="next" href="Considering_Christ_Micaiah_and_Ramoth_Gilead.html">Next chapter · Micaiah and Ramoth Gilead</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+22&amp;version=WEB">Next reading · Micaiah and Ramoth Gilead (1 Kings 22)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "the-family-inheritance",
+    "passage": "1 Kings 21:1–3",
+    "title": "Naboth keeps his family’s inheritance",
+    "text": "Naboth owns a vineyard in Jezreel next to Ahab’s palace. Ahab wants it for a vegetable garden and offers a better vineyard or money. Naboth appeals to Yahweh as he refuses to give away the land he inherited from his family.",
+    "comparison": "Leviticus 25:23–28",
+    "places": [
+      "jezreel",
+      "samaria",
+      "vineyard"
+    ],
+    "note": "The vineyard and palace are in Jezreel. Samaria is Ahab’s capital.",
+    "people": {
+      "jezreel": "Naboth, Ahab"
+    },
+    "kingdom": "Israel · North"
+  },
+  {
+    "id": "ahab-tells-jezebel",
+    "passage": "1 Kings 21:4–7",
+    "title": "Ahab tells Jezebel about the refusal",
+    "text": "Ahab goes home upset and refuses to eat. When Jezebel asks why, he repeats his offer and Naboth’s refusal. He leaves out what Naboth said about Yahweh and his family’s inheritance. Jezebel tells Ahab she will get him the vineyard.",
+    "comparison": "1 Kings 21:2–3",
+    "places": [
+      "jezreel"
+    ],
+    "note": "Jezreel is where the vineyard is. The chapter leaves the location of this conversation open.",
+    "people": {},
+    "kingdom": "Israel · North"
+  },
+  {
+    "id": "letters-in-the-kings-name",
+    "passage": "1 Kings 21:8–10",
+    "title": "Jezebel writes in Ahab’s name",
+    "text": "Jezebel uses Ahab’s name and seal to write to the elders and nobles of Naboth’s city. Her letters direct them to hold a public fast and to arrange for Naboth to be falsely accused of cursing God and the king.",
+    "places": [
+      "jezreel"
+    ],
+    "note": "The letters go to the leaders in Jezreel. Their starting place stays open.",
+    "people": {},
+    "kingdom": "Israel · North"
+  },
+  {
+    "id": "outside-the-city",
+    "passage": "1 Kings 21:11–14",
+    "title": "Naboth is killed outside the city",
+    "text": "The elders and nobles carry out what Jezebel wrote. Two men accuse Naboth in front of the people. He is taken outside the city and stoned to death. The leaders send word to Jezebel.",
+    "places": [
+      "jezreel",
+      "outside"
+    ],
+    "note": "The chapter places the death outside Jezreel. The direction and exact site stay open.",
+    "people": {},
+    "kingdom": "Israel · North"
+  },
+  {
+    "id": "ahab-goes-to-the-vineyard",
+    "passage": "1 Kings 21:15–16",
+    "title": "Ahab goes to take the vineyard",
+    "text": "Jezebel tells Ahab that Naboth is dead and urges him to take possession. Ahab goes down to the vineyard.",
+    "places": [
+      "jezreel",
+      "vineyard"
+    ],
+    "note": "Kings names Ahab’s destination. His starting point and route stay open.",
+    "people": {"vineyard": "Ahab"},
+    "kingdom": "Israel · North"
+  },
+  {
+    "id": "elijah-meets-ahab",
+    "passage": "1 Kings 21:17–26",
+    "title": "Yahweh sends Elijah to Ahab",
+    "text": "Yahweh sends Elijah to meet Ahab at the vineyard. Yahweh’s question links Naboth’s death with Ahab taking his land. Through Elijah, Yahweh declares judgment on Ahab’s family, comparing it with the families of Jeroboam and Baasha. He also speaks judgment against Jezebel at Jezreel.",
+    "comparison": "1 Kings 15:27–30, 16:8–13",
+    "places": [
+      "jezreel",
+      "vineyard"
+    ],
+    "note": "Elijah is sent to meet Ahab in Naboth’s vineyard at Jezreel.",
+    "people": {"vineyard": "Elijah, Ahab"},
+    "kingdom": "Israel · North"
+  },
+  {
+    "id": "yahweh-sees-ahab-humble-himself",
+    "passage": "1 Kings 21:27–29",
+    "title": "Yahweh sees Ahab humble himself",
+    "text": "Ahab tears his clothes, wears sackcloth, and fasts. Yahweh tells Elijah that he has seen Ahab humble himself. Yahweh says he will bring the disaster on Ahab’s family in his son’s days.",
+    "places": [
+      "jezreel"
+    ],
+    "note": "Jezreel anchors the chapter. The closing verses leave the places of Ahab’s mourning and Yahweh’s word to Elijah open.",
+    "people": {},
+    "kingdom": "Israel · North"
+  }
+];
+
+const placeInfo = {
+  "jezreel": [
+    "Jezreel",
+    "A royal residence of Ahab stood at Jezreel. The chapter places Naboth’s vineyard beside it."
+  ],
+  "samaria": [
+    "Samaria",
+    "Ahab is called king of Samaria. Omri, his father, had built there (1 Kings 16:24)."
+  ],
+  "vineyard": [
+    "Vineyard",
+    "Kings tells us who owned the vineyard and what stood beside it. Its exact location stays open."
+  ],
+  "outside": [
+    "Outside the city",
+    "The people took Naboth outside Jezreel. Scripture leaves the exact spot open."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {Ahab: 'israel', Naboth: 'israel'};
+const peopleNotes = {
+  'ahab-tells-jezebel': ['Ahab and Jezebel', 'The location of their conversation stays open.'],
+  'letters-in-the-kings-name': ['Jezebel', 'The chapter names the recipients in Jezreel.'],
+  'outside-the-city': ['Naboth', 'The city leaders carry out Jezebel’s orders.']
+};
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-setting')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.textContent = (index ? ', ' : '') + name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  const localPeople = document.querySelector('[data-local-people]');
+  localPeople.textContent = scene.people.vineyard || '';
+  localPeople.hidden = !localPeople.textContent;
+  const note = peopleNotes[scene.id];
+  get('people-note').hidden = !note;
+  if (note) {
+    const [names, message] = note;
+    const label = get('people-note-names');
+    label.textContent = names + ' ·';
+    label.dataset.realm = 'israel';
+    get('people-note-text').textContent = message;
+  }
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-naboths-vineyard-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-kingdom').textContent = scene.kingdom;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gedaliah at Mizpah and the People Left in Judah | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+[data-realm="babylon"]{--realm-color:#7b3d53}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.reigns p{flex:1 1 160px;background:var(--paper);border-left:4px solid var(--judah);margin:0;padding:7px 9px}
+.region-wash{fill:#d4a657;fill-opacity:.24;stroke:#9b7b4b;stroke-dasharray:4 3}
+.scene-place .region-wash{fill-opacity:.44}
+.selected-place .region-wash{stroke:#124e43;stroke-width:2}
+.milestones dt{font-weight:750}
+.milestones dd{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Gedaliah at Mizpah and the People Left in Judah</h1>
+<p class="era">Jeremiah 40–42 · 2 Kings 25:22–26</p>
+<div class="reigns" aria-label="Time and setting">
+<p><strong>After Jerusalem falls in 587 or 586 BC</strong> · Babylon appoints Gedaliah governor in Judah.</p>
+<p><strong>Seventh month · year open</strong> · Ishmael kills Gedaliah at Mizpah.</p>
+</div>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="era" id="scene-date">After Jerusalem falls</p>
+<p class="passage" id="passage">Jeremiah 40:1–6</p>
+<h2 id="scene-title">Jeremiah stays with the people in Judah</h2>
+<p id="scene-text">At Ramah, Nebuzaradan releases Jeremiah and gives him the choice to go to Babylon or stay. Jeremiah goes to Mizpah and lives among the people left in the land, with Gedaliah son of Ahikam.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?version=WEB&amp;search=Jeremiah%2040%3A1-6">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" id="local-map" viewBox="0 0 420 305" role="img" aria-labelledby="local-title local-description">
+<title id="local-title">Mizpah, Ramah, Gibeon, Jerusalem, and Bethlehem</title>
+<desc id="local-description">Mizpah, Ramah, and Gibeon are north of Jerusalem. Bethlehem is south. City spacing is schematic.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M335 0Q315 44 322 82Q328 115 318 146" class="water-line"/>
+<path d="M310 143Q330 136 337 166L337 220L324 265L309 222Z" class="sea-shape"/>
+<text x="420" y="218" text-anchor="end" class="water-label" dx="-7">Dead Sea</text>
+<text x="375" y="26">N ↑</text>
+<g data-point="mizpah"><circle cx="188" cy="47" r="5" class="city-pin"/><text x="206" y="51">Mizpah</text><text class="map-person" data-person-at="mizpah" x="170" y="43" text-anchor="end" hidden></text></g>
+<g data-point="ramah"><circle cx="200" cy="94" r="5" class="city-pin"/><text x="215" y="98">Ramah</text></g>
+<g data-point="gibeon"><circle cx="139" cy="120" r="5" class="city-pin"/><text x="123" y="121" text-anchor="end">Gibeon</text><text class="map-person" data-person-at="gibeon" x="115" y="142" text-anchor="end" hidden></text></g>
+<g><circle cx="218" cy="177" r="5" class="city-pin"/><text x="199" y="182" text-anchor="end">Jerusalem</text></g>
+<g data-point="bethlehem"><circle cx="206" cy="232" r="5" class="city-pin"/><text x="189" y="236" text-anchor="end">Bethlehem</text></g>
+</svg>
+<svg class="scene-map" id="regional-map" viewBox="0 0 420 305" role="img" aria-labelledby="regional-title regional-description" hidden>
+<title id="regional-title">Judah, Ammon, Moab, Edom, and Egypt</title>
+<desc id="regional-description">Ammon lies east of the Jordan, Moab east of the Dead Sea, and Edom southeast of Judah. Egypt lies southwest.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M0 0H184Q174 55 146 92Q128 128 100 150Q80 166 0 181Z" fill="#cfe4e9"/>
+<path d="M258 0Q248 46 251 73L250 114" class="water-line"/>
+<path d="M244 111Q256 105 261 124L263 158L252 182L241 150Z" class="sea-shape"/>
+<path d="M33 305Q39 270 52 233L42 192M52 233L61 194" class="water-line"/>
+<text x="11" y="42" class="water-label"><tspan x="11">Mediterranean</tspan><tspan x="11" dy="17">Sea</tspan></text>
+<text x="265" y="143" class="water-label">Dead Sea</text>
+<text x="375" y="26">N ↑</text>
+<g data-point="mizpah"><circle cx="199" cy="95" r="5" class="city-pin"/><text x="182" y="96" text-anchor="end">Mizpah</text><text class="map-person" data-person-at="mizpah" x="182" y="115" text-anchor="end" hidden></text></g>
+<g data-point="bethlehem"><circle cx="201" cy="144" r="5" class="city-pin"/><text x="186" y="151" text-anchor="end">Bethlehem</text></g>
+<g data-point="ammon"><ellipse cx="315" cy="76" rx="30" ry="18" class="region-wash"/><text x="353" y="80">Ammon</text></g>
+<g data-point="moab"><ellipse cx="316" cy="170" rx="29" ry="17" class="region-wash"/><text x="353" y="173">Moab</text></g>
+<g data-point="edom"><ellipse cx="283" cy="228" rx="31" ry="19" class="region-wash"/><text x="323" y="232">Edom</text></g>
+<g data-point="egypt"><ellipse cx="83" cy="253" rx="43" ry="24" class="region-wash"/><text x="81" y="258">Egypt</text></g>
+</svg>
+<p class="muted map-caption">Approximate locations and directions. Shading marks general areas.</p>
+<div class="local-places" aria-label="Places near map markers">
+<p data-point="chimham" hidden><strong>Geruth Chimham</strong> · A stop near Bethlehem</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">Judah</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and map sources</summary>
+<ul>
+<li><a href="https://www.biblegateway.com/passage/?version=WEB&amp;search=Jeremiah%2040-42">Jeremiah 40–42 · Mizpah and the choice facing the survivors</a></li>
+<li><a href="https://www.biblegateway.com/passage/?version=WEB&amp;search=2%20Kings%2025%3A22-26">2 Kings 25:22–26 · Gedaliah and the flight toward Egypt</a></li>
+<li><a href="https://ecommons.cornell.edu/bitstream/handle/1813/103936/Jeremiah_at_Mizpah.pdf?sequence=2">Jeffrey R. Zorn on the site of Mizpah and its chronology</a></li>
+</ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">The people who stayed</h2>
+<p>Jeremiah names men, women, children, military officers, and refugees returning to the land. For a time they gather around Gedaliah and bring in a harvest. After his death they fear what Babylon may do.</p>
+<details><summary>Gedaliah, Ahikam, and Shaphan</summary>
+<p>Gedaliah is the son of Ahikam and grandson of Shaphan. Ahikam had protected Jeremiah when his life was threatened after the Temple warning. Shaphan had read the book of the law aloud to Josiah.</p>
+<p><a href="https://www.biblegateway.com/passage/?version=WEB&amp;search=Jeremiah%2040%3A9%3B%20Jeremiah%2026%3A24%3B%202%20Kings%2022%3A8-13">Follow the family across the three accounts</a></p>
+</details>
+<details><summary>When was Gedaliah killed?</summary>
+<p>Jeremiah 41:1 and 2 Kings 25:25 give the seventh month. The year is open. The map follows the story’s sequence.</p>
+</details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_The_Fall_of_Jerusalem.html">Previous chapter · The Fall of Jerusalem</a>
+<a rel="next" href="Considering_Christ_Jeremiah_and_the_Judeans_in_Egypt.html">Next chapter · Jeremiah and the Judeans in Egypt</a>
+<a href="https://www.biblegateway.com/passage/?version=WEB&amp;search=Jeremiah%2043-44">Next reading · Jeremiah and the survivors in Egypt</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "jeremiah-chooses-mizpah",
+    "date": "After Jerusalem falls",
+    "passage": "Jeremiah 40:1–6",
+    "title": "Jeremiah stays with the people in Judah",
+    "text": "At Ramah, Nebuzaradan releases Jeremiah and gives him the choice to go to Babylon or stay. Jeremiah goes to Mizpah and lives among the people left in the land, with Gedaliah son of Ahikam.",
+    "places": [
+      "ramah",
+      "mizpah"
+    ],
+    "people": {
+      "mizpah": "Jeremiah, Gedaliah"
+    },
+    "note": "Ramah and Mizpah are north of Jerusalem. The map uses the usual identification of Mizpah with Tell en-Naṣbeh.",
+    "comparison": "Jeremiah 39:11–14",
+    "regional": false
+  },
+  {
+    "id": "people-return-to-judah",
+    "date": "During Gedaliah’s governorship",
+    "passage": "Jeremiah 40:7–12",
+    "title": "Refugees return and gather a harvest",
+    "text": "Babylon appoints Gedaliah governor. He tells Judah’s officers and their men to serve Babylon, stay in their towns, and gather crops. People who fled to Moab, Ammon, Edom, and other lands return to Judah and gather much wine and summer fruit.",
+    "places": [
+      "mizpah",
+      "moab",
+      "ammon",
+      "edom"
+    ],
+    "people": {
+      "mizpah": "Gedaliah"
+    },
+    "note": "The surrounding lands are named as places where people had taken refuge. Their routes back to Judah are open.",
+    "comparison": "2 Kings 25:22–24",
+    "regional": true
+  },
+  {
+    "id": "johanan-warns-gedaliah",
+    "date": "Before the attack in the seventh month",
+    "passage": "Jeremiah 40:13–16",
+    "title": "Johanan brings a warning to Gedaliah",
+    "text": "Johanan and the other officers tell Gedaliah that Baalis, king of Ammon, has sent Ishmael son of Nethaniah to kill him. Johanan offers to stop Ishmael. Gedaliah does not believe the warning and forbids Johanan to act.",
+    "places": [
+      "mizpah",
+      "ammon"
+    ],
+    "people": {
+      "mizpah": "Johanan, Gedaliah"
+    },
+    "note": "The warning is given in Mizpah. It identifies Baalis as king of Ammon.",
+    "comparison": "",
+    "regional": true
+  },
+  {
+    "id": "gedaliah-is-killed",
+    "date": "Seventh month · year open",
+    "passage": "Jeremiah 41:1–3",
+    "title": "Ishmael kills Gedaliah at Mizpah",
+    "text": "Ishmael, a man of the royal family, comes with ten men and eats with Gedaliah. They kill Gedaliah during the visit. Ishmael also kills Judeans who are with the governor and Babylonian soldiers stationed there.",
+    "places": [
+      "mizpah"
+    ],
+    "people": {
+      "mizpah": "Ishmael, Gedaliah"
+    },
+    "note": "The attack takes place at Mizpah. Jeremiah gives the month and leaves the year open.",
+    "comparison": "2 Kings 25:25",
+    "regional": false
+  },
+  {
+    "id": "mourners-and-captives",
+    "date": "The day after Gedaliah is killed",
+    "passage": "Jeremiah 41:4–10",
+    "title": "Mourners are attacked and people are taken captive",
+    "text": "Eighty men from Shechem, Shiloh, and Samaria bring offerings for Yahweh’s house. Ishmael lures them into Mizpah, kills most of them, and leaves ten alive. He takes people from Mizpah captive, including the king’s daughters, and sets out for Ammon.",
+    "places": [
+      "mizpah",
+      "ammon"
+    ],
+    "people": {
+      "mizpah": "Ishmael"
+    },
+    "note": "The attack on the mourners occurs at Mizpah. The passage names their home towns and says they carry offerings for Yahweh’s house.",
+    "comparison": "",
+    "regional": true
+  },
+  {
+    "id": "captives-rejoin-johanan",
+    "date": "After the captives are taken from Mizpah",
+    "passage": "Jeremiah 41:11–15",
+    "title": "Johanan meets Ishmael at Gibeon",
+    "text": "Johanan and the other officers find Ishmael by the great waters of Gibeon. The people Ishmael had taken captive see Johanan and go over to him. Ishmael escapes with eight men and goes to Ammon.",
+    "places": [
+      "gibeon",
+      "mizpah"
+    ],
+    "people": {
+      "gibeon": "Johanan, Ishmael"
+    },
+    "note": "Gibeon lies southwest of the site usually identified as Mizpah. Ishmael’s destination is Ammon, east of the Jordan.",
+    "comparison": "",
+    "regional": false
+  },
+  {
+    "id": "people-stop-near-bethlehem",
+    "date": "After the encounter at Gibeon",
+    "passage": "Jeremiah 41:16–18",
+    "title": "The survivors stop near Bethlehem",
+    "text": "Johanan brings the rescued people to Geruth Chimham, near Bethlehem. They are preparing to go to Egypt. They fear the Babylonians will hold them responsible for the death of the governor Babylon appointed.",
+    "places": [
+      "gibeon",
+      "bethlehem",
+      "chimham"
+    ],
+    "people": {},
+    "note": "Bethlehem is south of Jerusalem. The account locates Geruth Chimham near Bethlehem and leaves its exact site open.",
+    "comparison": "2 Kings 25:26",
+    "regional": false
+  },
+  {
+    "id": "yahweh-says-to-stay",
+    "date": "Ten days after the people ask Jeremiah to pray",
+    "passage": "Jeremiah 42:1–22",
+    "title": "Yahweh tells the people to stay in Judah",
+    "text": "The people ask Jeremiah to pray and promise to obey whatever Yahweh says. Ten days later, Yahweh tells them to stay in the land. He promises to build them up and rescue them from the king of Babylon. If they go to Egypt to escape war and hunger, Yahweh warns that the dangers they fear will follow them.",
+    "places": [
+      "bethlehem",
+      "egypt"
+    ],
+    "people": {},
+    "note": "The previous chapter places the survivors near Bethlehem. Egypt lies to the southwest.",
+    "comparison": "",
+    "regional": true
+  }
+];
+const placeInfo = {
+  "ramah": [
+    "Ramah",
+    "Nebuzaradan releases Jeremiah from his chains here."
+  ],
+  "mizpah": [
+    "Mizpah",
+    "Gedaliah governs from Mizpah in Benjamin, generally identified with Tell en-Naṣbeh, north of Jerusalem."
+  ],
+  "gibeon": [
+    "Gibeon",
+    "Johanan meets Ishmael near the great waters here and the captives rejoin him."
+  ],
+  "bethlehem": [
+    "Bethlehem",
+    "The survivors stop near this town on their way toward Egypt."
+  ],
+  "chimham": [
+    "Geruth Chimham",
+    "The group stays at Geruth Chimham near Bethlehem. The precise location is open."
+  ],
+  "moab": [
+    "Moab",
+    "A land east of the Dead Sea where some Judeans had taken refuge."
+  ],
+  "ammon": [
+    "Ammon",
+    "A land east of the Jordan. Some Judeans return from here, and Ishmael flees here after Gibeon."
+  ],
+  "edom": [
+    "Edom",
+    "A land southeast of Judah where some Judeans had taken refuge."
+  ],
+  "egypt": [
+    "Egypt",
+    "The survivors plan to go to Egypt. Yahweh tells them to stay in Judah."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Gedaliah: 'judah', Jeremiah: 'judah', Johanan: 'judah', Ishmael: 'judah'
+};
+
+function renderGeography(scene) {
+  get('local-map').toggleAttribute('hidden', scene.regional);
+  get('regional-map').toggleAttribute('hidden', !scene.regional);
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place && !point.closest('svg[hidden]'));
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-gedaliah-at-mizpah-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-date').textContent = scene.date;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josiah’s Covenant, Passover, and Megiddo | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.reigns p{flex:1 1 160px;background:var(--paper);border-left:4px solid var(--judah);margin:0;padding:7px 9px}
+.region-wash{fill:#d4a657;fill-opacity:.24;stroke:#9b7b4b;stroke-dasharray:4 3}
+.scene-place .region-wash{fill-opacity:.44}
+.selected-place .region-wash{stroke:#124e43;stroke-width:2}
+.milestones dt{font-weight:750}
+.milestones dd{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Josiah’s Covenant, Passover, and Megiddo</h1>
+<p class="era">2 Kings 23 · With 2 Chronicles 34–36 and Jeremiah 1</p>
+<div class="reigns" aria-label="Josiah’s reign and the order of events">
+<p><strong>Josiah’s 13th year</strong> · Yahweh’s word comes to Jeremiah.</p>
+<p><strong>Josiah’s 18th year</strong> · The book is found. Josiah sends to Huldah and keeps the Passover.</p>
+<p><strong>About 609 BC</strong> · Josiah dies after meeting Necho at Megiddo.</p>
+</div>
+<p class="era">Jeremiah’s call comes five regnal years before the book is found. <a href="https://www.biblegateway.com/passage/?search=Jeremiah+1%3A1-3%3B+2+Kings+22%3A3-14%3B+2+Kings+23%3A21-23&amp;version=WEB">Compare the dates in Scripture</a></p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 23:1–3</p>
+<h2 id="scene-title">Josiah reads the book to the people</h2>
+<p id="scene-text">Josiah gathers Judah’s elders and the people of Jerusalem at the Temple. He reads the book of the covenant aloud and pledges to follow Yahweh and keep his commands. The people join in the covenant.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+23%3A1-3&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" id="local-map" viewBox="0 0 420 305" role="img" aria-labelledby="local-title local-description">
+<title id="local-title">Jerusalem, Bethel, Samaria, and Megiddo</title>
+<desc id="local-description">North is up. Bethel is just north of Jerusalem, and Megiddo is northwest. Shading marks the general area of the towns of Samaria.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M0 0H145Q128 54 93 115Q63 168 46 223L22 305H0Z" fill="#cfe4e9"/>
+<path d="M281 12Q272 42 278 74T274 132Q269 172 276 215L277 238" class="water-line"/>
+<ellipse cx="278" cy="45" rx="11" ry="17" class="sea-shape"/>
+<path d="M269 225Q284 221 286 243L288 270L279 293L270 278Z" class="sea-shape"/>
+<text x="14" y="80" class="water-label"><tspan x="14">Med.</tspan><tspan x="14" dy="17">Sea</tspan></text>
+<text x="294" y="51" class="water-label">Sea of Galilee</text>
+<text x="296" y="274" class="water-label">Dead Sea</text>
+<text x="375" y="25">N ↑</text>
+<g data-point="samaria"><path d="M192 120Q230 104 251 128L250 158Q231 181 197 159Z" class="region-wash"/><text x="185" y="140" text-anchor="end">Towns of</text><text x="185" y="159" text-anchor="end">Samaria</text></g>
+<g data-point="megiddo"><circle cx="188" cy="83" r="5" class="city-pin"/><text x="172" y="78" text-anchor="end">Megiddo</text><text class="map-person" data-person-at="megiddo" x="203" y="77" hidden></text></g>
+<g data-point="bethel"><circle cx="223" cy="196" r="5" class="city-pin"/><text x="238" y="197">Bethel</text><text class="map-person" data-person-at="bethel" x="238" y="215" hidden></text></g>
+<g data-point="jerusalem"><circle cx="212" cy="237" r="5" class="city-pin"/><text x="199" y="236" text-anchor="end">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="199" y="256" text-anchor="end" hidden></text></g>
+</svg>
+<svg class="scene-map" id="regional-map" viewBox="0 0 420 305" role="img" aria-labelledby="regional-title regional-description" hidden>
+<title id="regional-title">Judah, Riblah, and Egypt</title>
+<desc id="regional-description">North is up. Riblah is far north of Jerusalem. Egypt lies to the southwest. The map indicates direction and shows approximate positions.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M0 0H266Q244 57 224 98Q209 123 195 168Q184 188 128 205L95 217Q49 203 0 230Z" fill="#cfe4e9"/>
+<path d="M55 305Q49 272 67 232L56 216M67 232L86 216" class="water-line"/>
+<path d="M257 52Q282 58 283 40Q278 31 297 15" class="water-line"/>
+<text x="25" y="110" class="water-label">Mediterranean Sea</text>
+<text x="375" y="25">N ↑</text>
+<g data-point="riblah"><circle cx="268" cy="53" r="5" class="city-pin"/><text x="284" y="73">Riblah</text><text class="map-person" data-person-at="riblah" x="284" y="93" hidden></text></g>
+<g data-point="jerusalem"><circle cx="225" cy="181" r="5" class="city-pin"/><text x="239" y="182">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="239" y="204" hidden></text></g>
+<g data-point="egypt"><path d="M14 247Q89 230 130 258L138 298H14Z" class="region-wash"/><text x="77" y="270">Egypt</text><text class="map-person" data-person-at="egypt" x="77" y="289" hidden></text></g>
+</svg>
+<p class="muted map-caption">Approximate locations and directions. Shading marks a general area.</p>
+<div class="local-places" aria-label="Settings in and around Jerusalem">
+<p data-point="temple" hidden><strong>Yahweh’s house</strong> · Temple in Jerusalem</p>
+<p data-point="topheth" hidden><strong>Topheth</strong> · Valley of Hinnom</p>
+<p data-point="east" hidden><strong>East of Jerusalem</strong> · Worship sites from Solomon’s reign</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">Judah · South</span><span data-realm="other">Egypt</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and history sources</summary>
+<ul>
+<li><a href="https://www.biblegateway.com/passage/?search=2+Kings+23&amp;version=WEB">2 Kings 23</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+34-36&amp;version=WEB">2 Chronicles 34–36</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=Jeremiah+1%3A1-3&amp;version=WEB">Jeremiah 1:1–3</a></li>
+<li><a href="https://biblical-archaeology.org/en/locations/pharaoh-nechos-campaign/">Necho’s campaign and the Babylonian Chronicle</a></li>
+</ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Judah’s kings at the transition</h2>
+<dl class="milestones">
+<dt>Josiah · c. 640–609 BC</dt><dd>Reigns thirty-one years. Dies after meeting Necho at Megiddo.</dd>
+<dt>Jehoahaz · c. 609 BC</dt><dd>The people make him king. Necho removes him after three months.</dd>
+<dt>Jehoiakim · c. 609–598 BC</dt><dd>Necho appoints him and demands tribute. He reigns eleven years.</dd>
+</dl>
+<details><summary>Why was Necho heading north?</summary>
+<p>The Babylonian Chronicle places an Egyptian army alongside the remaining Assyrian forces in their attempt to retake Harran around 609 BC. Egypt’s defeat at Carchemish comes later, in 605 BC.</p>
+<p><a href="https://biblical-archaeology.org/en/locations/pharaoh-nechos-campaign/">Read the historical account</a></p>
+</details>
+<details><summary>When did Josiah begin removing idols?</summary>
+<p>Chronicles dates the start of the work to his twelfth year, before Jeremiah’s call in the thirteenth and the discovery of the book in the eighteenth. The scenes here follow the order of 2 Kings 23.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+34%3A3-8&amp;version=WEB">Read 2 Chronicles 34:3–8</a></p>
+</details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Josiah_Huldah_and_the_Book_of_the_Law.html">Previous chapter · Josiah, Huldah, and the Book of the Law</a>
+<a rel="next" href="Considering_Christ_Jehoiakim_Jeremiah_and_the_Burned_Scroll.html">Next chapter · Jehoiakim, Jeremiah, and the Burned Scroll</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+24%3A1-7%3B+Jeremiah+26%3A1-15%3B+Jeremiah+36&amp;version=WEB">Next reading · Jehoiakim and Jeremiah</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "covenant-in-jerusalem",
+    "passage": "2 Kings 23:1–3",
+    "title": "Josiah reads the book to the people",
+    "text": "Josiah gathers Judah’s elders and the people of Jerusalem at the Temple. He reads the book of the covenant aloud and pledges to follow Yahweh and keep his commands. The people join in the covenant.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "note": "Jerusalem · The king and people gather at Yahweh’s house.",
+    "people": {
+      "jerusalem": "Josiah"
+    },
+    "comparison": "2 Chronicles 34:29–33",
+    "regional": false
+  },
+  {
+    "id": "jerusalem-reforms",
+    "passage": "2 Kings 23:4–14",
+    "title": "Josiah removes places of forbidden worship",
+    "text": "Josiah orders the removal of objects made for Baal, Asherah, and the host of heaven from Yahweh’s Temple. He stops the use of Topheth in the Valley of Hinnom for child sacrifice and removes the worship sites east of Jerusalem that Kings traces back to Solomon.",
+    "places": [
+      "jerusalem",
+      "temple",
+      "topheth",
+      "east"
+    ],
+    "note": "Several sites are named in and around Jerusalem. The local notes give their general settings.",
+    "people": {
+      "jerusalem": "Josiah"
+    },
+    "comparison": "2 Kings 21:3–7",
+    "regional": false
+  },
+  {
+    "id": "bethel-and-samaria",
+    "passage": "2 Kings 23:15–20",
+    "title": "Jeroboam’s altar comes down at Bethel",
+    "text": "Josiah destroys the altar and high place Jeroboam had set up at Bethel. Kings connects this act to the word of the unnamed man of God from Judah in 1 Kings 13. Josiah leaves that man’s bones undisturbed, along with those of the prophet from Samaria. He removes shrines in the towns of Samaria and returns to Jerusalem.",
+    "places": [
+      "bethel",
+      "samaria",
+      "jerusalem"
+    ],
+    "note": "Bethel lies north of Jerusalem. The shaded area identifies the wider district of Samaria.",
+    "people": {
+      "bethel": "Josiah"
+    },
+    "comparison": "1 Kings 13:1–32",
+    "regional": false
+  },
+  {
+    "id": "passover-in-jerusalem",
+    "passage": "2 Kings 23:21–23",
+    "title": "Judah keeps the Passover",
+    "text": "In Josiah’s eighteenth year, he tells the people to keep the Passover to Yahweh as written in the book of the covenant. Kings says no Passover like it had been kept since the days of the judges. Chronicles describes the priests, Levites, and people taking part.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "note": "The Passover is held in Jerusalem in the same regnal year as the discovery of the book.",
+    "people": {
+      "jerusalem": "Josiah"
+    },
+    "comparison": "2 Chronicles 35:1–19",
+    "regional": false
+  },
+  {
+    "id": "judgment-still-ahead",
+    "passage": "2 Kings 23:24–27",
+    "title": "Kings praises Josiah and records Yahweh’s warning",
+    "text": "Kings says Josiah turned to Yahweh with his whole heart, soul, and strength. The next verses say Yahweh’s anger against Judah over Manasseh’s deeds remains, and record his warning about Jerusalem and the Temple. This recalls what Huldah told the delegation.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "note": "Jerusalem and Yahweh’s house are both named in the warning.",
+    "people": {
+      "jerusalem": "Josiah"
+    },
+    "comparison": "2 Kings 22:15–20",
+    "regional": false
+  },
+  {
+    "id": "necho-at-megiddo",
+    "passage": "2 Kings 23:28–30",
+    "title": "Josiah meets Pharaoh Necho at Megiddo",
+    "text": "Around 609 BC, Pharaoh Necho leads an Egyptian army north toward the Euphrates. Josiah goes out to meet him at Megiddo. Kings says Necho kills him there. Chronicles gives more detail about Necho’s warning, the fighting, and Josiah’s wound. The accounts leave Josiah’s reason for going out open.",
+    "places": [
+      "megiddo",
+      "jerusalem"
+    ],
+    "note": "Megiddo is northwest of Jerusalem, near the western entrance to the Jezreel Valley.",
+    "people": {
+      "megiddo": "Josiah, Necho"
+    },
+    "comparison": "2 Chronicles 35:20–24",
+    "regional": false
+  },
+  {
+    "id": "jeremiah-mourns",
+    "passage": "2 Chronicles 35:24–25",
+    "title": "Jeremiah laments for Josiah",
+    "text": "Both accounts record Josiah’s burial in Jerusalem. Kings describes his servants bringing his body from Megiddo. Chronicles describes them bringing him wounded to Jerusalem, then tells of his death and burial. Chronicles also records that Jeremiah laments for Josiah.",
+    "places": [
+      "megiddo",
+      "jerusalem"
+    ],
+    "note": "The texts connect Megiddo and Jerusalem. The place where Jeremiah gives his lament is left open.",
+    "people": {},
+    "comparison": "2 Kings 23:29–30",
+    "regional": false
+  },
+  {
+    "id": "jehoahaz-three-months",
+    "passage": "2 Kings 23:30–33",
+    "title": "The people make Jehoahaz king",
+    "text": "The people of the land anoint Josiah’s son Jehoahaz. He is twenty-three years old and reigns in Jerusalem for three months. Pharaoh Necho ends his reign and confines him at Riblah, in the land of Hamath.",
+    "places": [
+      "jerusalem",
+      "riblah"
+    ],
+    "note": "The regional view shows how far north Riblah lies from Jerusalem.",
+    "people": {
+      "jerusalem": "Jehoahaz",
+      "riblah": "Jehoahaz"
+    },
+    "comparison": "2 Chronicles 36:1–3",
+    "regional": true
+  },
+  {
+    "id": "necho-installs-jehoiakim",
+    "passage": "2 Kings 23:33–37",
+    "title": "Necho installs Jehoiakim and demands tribute",
+    "text": "Necho appoints another of Josiah’s sons, Eliakim, and renames him Jehoiakim. Jehoiakim taxes the people to pay Pharaoh’s demand for one hundred talents of silver and one talent of gold. Necho takes Jehoahaz to Egypt, where he dies. Jeremiah’s ministry continues during Jehoiakim’s eleven-year reign.",
+    "places": [
+      "jerusalem",
+      "egypt"
+    ],
+    "note": "The regional view shows Judah in relation to Egypt. The passages give neither the travel route nor the place of confinement in Egypt.",
+    "people": {
+      "jerusalem": "Jehoiakim",
+      "egypt": "Jehoahaz"
+    },
+    "comparison": "Jeremiah 1:1–3",
+    "regional": true
+  }
+];
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "Judah’s capital and the site of the Temple, Passover, and Josiah’s burial."
+  ],
+  "temple": [
+    "Yahweh’s house",
+    "Josiah reads the covenant to the people here and orders the removal of objects used in forbidden worship."
+  ],
+  "topheth": [
+    "Topheth",
+    "Kings places Topheth in the Valley of Hinnom and says Josiah made it unusable for child sacrifice."
+  ],
+  "east": [
+    "East of Jerusalem",
+    "Kings names worship sites Solomon had built on the hill east of the city for Ashtoreth, Chemosh, and Milcom."
+  ],
+  "bethel": [
+    "Bethel",
+    "Jeroboam had set up an altar here as part of the northern kingdom’s worship system. The man of God from Judah had spoken against it."
+  ],
+  "samaria": [
+    "Towns of Samaria",
+    "The account speaks of a group of towns in the former northern kingdom, so the map shades an area."
+  ],
+  "megiddo": [
+    "Megiddo",
+    "The encounter between Josiah and Necho takes place by the Jezreel Valley."
+  ],
+  "riblah": [
+    "Riblah",
+    "A town in the land of Hamath, far north of Jerusalem. Necho confines Jehoahaz here."
+  ],
+  "egypt": [
+    "Egypt",
+    "Necho takes Jehoahaz to Egypt, where he dies. The label marks the country."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Josiah: 'judah', Jehoahaz: 'judah', Jehoiakim: 'judah', Necho: 'other'
+};
+
+function renderGeography(scene) {
+  get('local-map').toggleAttribute('hidden', scene.regional);
+  get('regional-map').toggleAttribute('hidden', !scene.regional);
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place && !point.closest('svg[hidden]'));
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-josiah-covenant-passover-and-megiddo-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

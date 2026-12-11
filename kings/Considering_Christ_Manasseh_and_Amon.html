@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manasseh and Amon | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.reigns p{flex:1 1 160px;background:var(--paper);border-left:4px solid var(--judah);margin:0;padding:7px 9px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Manasseh and Amon</h1>
+<p class="era">2 Kings 21 and 2 Chronicles 33 · Judah and Assyria</p>
+<div class="reigns" aria-label="Approximate reign dates in Judah">
+<p><strong>Manasseh</strong> · c. 697–642/641 BC</p>
+<p><strong>Amon</strong> · c. 642/641–640/639 BC</p>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a></p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 21:1–6</p>
+<h2 id="scene-title">Manasseh rebuilds the high places</h2>
+<p id="scene-text">Manasseh, Hezekiah’s son, becomes king at twelve and reigns for fifty-five years. He rebuilds the high places his father removed, sets up altars for Baal, and makes an Asherah as Ahab had done in Israel. He builds altars in the Temple courts for the host of heaven, the stars and other heavenly bodies. Kings also says he makes his son pass through the fire.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+21%3A1-6&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 480 307" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Jerusalem, Samaria, and Babylon</title>
+<desc id="map-description">North is up. Samaria is north of Jerusalem. Babylon lies to the east. Dashed arrows show the general directions of Manasseh’s captivity and return.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="480" height="307" rx="9" fill="#f3ead5"/>
+<path d="M0 0H180Q158 38 141 78Q127 125 107 158Q91 201 55 252L0 258Z" fill="#cfe4e9"/>
+<path d="M226 13Q242 46 237 71Q237 105 270 121T326 173L383 247" class="water-line"/>
+<path d="M285 13Q298 52 318 83Q337 106 350 145T401 249" class="water-line"/>
+<text x="18" y="83" class="water-label"><tspan x="18">Med.</tspan><tspan x="18" dy="17">Sea</tspan></text>
+<text x="264" y="153" class="water-label" text-anchor="end">Euphrates</text>
+<text x="357" y="146" class="water-label">Tigris</text>
+<text x="431" y="28">N ↑</text>
+<path data-movement="home" class="travel-arrow" d="M340 204Q255 165 159 219" aria-hidden="true" hidden/>
+<path data-movement="out" class="travel-arrow" d="M159 219Q255 165 340 204" aria-hidden="true" hidden/>
+<g data-point="jerusalem"><circle cx="144" cy="227" r="5" class="city-pin"/><text x="151" y="247">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="152" y="266" hidden></text></g>
+<g data-point="samaria"><circle cx="144" cy="182" r="5" class="city-pin"/><text x="156" y="179">Samaria</text></g>
+<g data-point="babylon"><circle cx="352" cy="208" r="5" class="city-pin"/><text x="365" y="213">Babylon</text><text class="map-person" data-person-at="babylon" x="375" y="237" text-anchor="middle" hidden></text></g>
+</svg>
+<p class="muted map-caption">Dashed arrows · general directions of captivity and return</p>
+<div class="local-places" aria-label="Settings in Jerusalem">
+<p data-point="temple" hidden><strong>Yahweh’s house</strong> · Jerusalem</p>
+<p data-point="hinnom" hidden><strong>Valley of Hinnom</strong> · By Jerusalem</p>
+<p data-point="wall" hidden><strong>Outer wall of David’s city</strong> · Exact stretch open</p>
+<p data-point="garden" hidden><strong>Garden of Uzza</strong> · Exact site open</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Babylon</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI21.htm">2 Kings 21 in the World English Bible</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+33&amp;version=WEB">The parallel account in 2 Chronicles 33</a></li></ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Manasseh’s prayer and Judah’s future</h2>
+<p>Chronicles records that Yahweh hears Manasseh’s prayer and that Manasseh changes how he worships and leads after returning to Jerusalem. Kings traces the consequences for Judah. Later, even after Josiah’s reforms, Kings recalls the harm Manasseh did and the innocent blood he shed.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+33%3A10-17%3B+2+Kings+23%3A25-27%3B+2+Kings+24%3A3-4&amp;version=WEB">Compare Manasseh’s return with the later account in Kings</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Hezekiah_and_the_Babylonian_Envoys.html">Previous chapter · Hezekiah and the Babylonian Envoys</a>
+<a rel="next" href="Considering_Christ_Josiah_Huldah_and_the_Book_of_the_Law.html">Next chapter · Josiah, Huldah, and the Book of the Law</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+22&amp;version=WEB">Next reading · Josiah and the book of the law (2 Kings 22)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "manasseh-rebuilds-the-high-places",
+    "passage": "2 Kings 21:1–6",
+    "title": "Manasseh rebuilds the high places",
+    "text": "Manasseh, Hezekiah’s son, becomes king at twelve and reigns for fifty-five years. He rebuilds the high places his father removed, sets up altars for Baal, and makes an Asherah as Ahab had done in Israel. He builds altars in the Temple courts for the host of heaven, the stars and other heavenly bodies. Kings also says he makes his son pass through the fire.",
+    "places": [
+      "jerusalem",
+      "temple",
+      "hinnom"
+    ],
+    "note": "Chronicles names the Valley of Hinnom for the practices involving his children. Kings names the Temple courts for the altars.",
+    "people": {
+      "jerusalem": "Manasseh"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 33:1–6"
+  },
+  {
+    "id": "an-image-in-yahwehs-house",
+    "passage": "2 Kings 21:7–9",
+    "title": "Manasseh sets an Asherah image in Yahweh’s house",
+    "text": "Manasseh puts a carved Asherah image inside the Temple. Kings recalls Yahweh’s words to David and Solomon about putting his name in Jerusalem and calls attention to the people’s refusal to listen. The king leads Judah further into these practices.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "note": "The Asherah image is inside Yahweh’s house in Jerusalem.",
+    "people": {
+      "jerusalem": "Manasseh"
+    },
+    "movement": null,
+    "comparison": "1 Kings 16:31–33"
+  },
+  {
+    "id": "the-prophets-warn-judah",
+    "passage": "2 Kings 21:10–16",
+    "title": "Yahweh’s prophets warn Jerusalem",
+    "text": "Yahweh speaks through his prophets. The warning compares what will happen to Jerusalem with what happened to Samaria and Ahab’s house. Jerusalem will be wiped like a dish turned upside down. Kings also says Manasseh sheds so much innocent blood that it fills Jerusalem from end to end.",
+    "places": [
+      "jerusalem",
+      "samaria"
+    ],
+    "note": "Samaria appears as a warning to Jerusalem. Kings leaves the prophets unnamed.",
+    "people": {},
+    "movement": null,
+    "comparison": "2 Kings 17:19–23"
+  },
+  {
+    "id": "manasseh-is-taken-to-babylon",
+    "passage": "2 Chronicles 33:10–11",
+    "title": "Assyrian commanders take Manasseh to Babylon",
+    "text": "Chronicles says Yahweh speaks to Manasseh and his people, and they refuse to listen. Commanders serving the king of Assyria seize Manasseh, bind him, and carry him to Babylon.",
+    "places": [
+      "jerusalem",
+      "babylon"
+    ],
+    "note": "Assyria’s officers take Manasseh to Babylon. The route and date of his captivity stay open.",
+    "people": {
+      "babylon": "Manasseh"
+    },
+    "movement": "out",
+    "comparison": null
+  },
+  {
+    "id": "manasseh-humbles-himself",
+    "passage": "2 Chronicles 33:12–13",
+    "title": "Manasseh prays and returns to Jerusalem",
+    "text": "In distress, Manasseh humbles himself and pleads with Yahweh. Chronicles says Yahweh hears him and brings him back to his kingdom in Jerusalem. Then Manasseh knows that Yahweh is God.",
+    "places": [
+      "babylon",
+      "jerusalem"
+    ],
+    "note": "The arrow shows the general direction of his return. Chronicles leaves the route open.",
+    "people": {
+      "jerusalem": "Manasseh"
+    },
+    "movement": "home",
+    "comparison": null
+  },
+  {
+    "id": "manasseh-restores-the-altar",
+    "passage": "2 Chronicles 33:14–17",
+    "title": "Manasseh removes idols and restores Yahweh’s altar",
+    "text": "Back in Jerusalem, Manasseh builds up the city’s defenses. He removes the foreign gods, the image, and the altars he had set up. He restores Yahweh’s altar and tells Judah to serve Yahweh. Chronicles says the people still sacrifice at the high places, now to Yahweh alone.",
+    "places": [
+      "jerusalem",
+      "temple",
+      "wall"
+    ],
+    "note": "Chronicles names the Gihon area, the Fish Gate, and Ophel when it describes the outer wall.",
+    "people": {
+      "jerusalem": "Manasseh"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "amon-follows-manassehs-earlier-ways",
+    "passage": "2 Kings 21:17–22",
+    "title": "Amon succeeds Manasseh",
+    "text": "Manasseh is buried in the garden of Uzza. His son Amon becomes king and rules two years. Kings says Amon serves the idols his father had served. Chronicles says Amon fails to humble himself as Manasseh had done.",
+    "places": [
+      "jerusalem",
+      "garden"
+    ],
+    "note": "Both reigns are centered in Jerusalem. The map leaves the exact site of the royal garden open.",
+    "people": {
+      "jerusalem": "Amon"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 33:20–24"
+  },
+  {
+    "id": "josiah-succeeds-amon",
+    "passage": "2 Kings 21:23–26",
+    "title": "Amon is killed and the people make Josiah king",
+    "text": "Amon’s own servants conspire against him and kill him in his house. The people of the land put the conspirators to death and make Amon’s son Josiah king. Amon is buried in the garden of Uzza.",
+    "places": [
+      "jerusalem",
+      "garden"
+    ],
+    "note": "Jerusalem marks the change of rulers. The exact palace and garden sites stay open.",
+    "people": {
+      "jerusalem": "Josiah"
+    },
+    "movement": null,
+    "comparison": "2 Kings 22:1–2"
+  }
+];
+
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "The capital where Manasseh, Amon, and Josiah reign in succession."
+  ],
+  "temple": [
+    "Yahweh’s house",
+    "Manasseh sets up altars and a carved Asherah image here. Chronicles recounts his later removal of these objects and restoration of Yahweh’s altar."
+  ],
+  "hinnom": [
+    "Valley of Hinnom",
+    "Chronicles names the valley in its account of Manasseh making his children pass through the fire."
+  ],
+  "samaria": [
+    "Samaria",
+    "The fallen northern capital becomes a warning for Jerusalem in 2 Kings 21:13."
+  ],
+  "babylon": [
+    "Babylon",
+    "Chronicles names Babylon as the place to which Assyrian officers take Manasseh."
+  ],
+  "wall": [
+    "Outer wall of David’s city",
+    "Chronicles relates Manasseh’s work on the outer wall to the area by Gihon, the Fish Gate, and Ophel."
+  ],
+  "garden": [
+    "Garden of Uzza",
+    "Kings names the garden in connection with the burials of Manasseh and Amon. Its exact site stays open."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {Manasseh: 'judah', Amon: 'judah', Josiah: 'judah'};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-manasseh-and-amon-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

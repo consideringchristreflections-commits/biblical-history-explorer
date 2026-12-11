@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elisha, the Widow, and the Woman of Shunem | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.approx-pin{fill:none;stroke:#777466;stroke-width:2;stroke-dasharray:3 3}
+.scene-place .approx-pin{stroke:#833c2a}
+.selected-place .approx-pin{stroke:#124e43;stroke-width:3}
+.unplaced{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.unplaced.selected-place{border-color:#1b5b50;background:#e0ece7}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Elisha, the Widow, and the Woman of Shunem</h1>
+<p class="era">2 Kings 4 · Elisha’s ministry in the northern kingdom · The dates of these events stay open.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 4:1–7</p>
+<h2 id="scene-title">A widow sells oil to pay her debt</h2>
+<p id="scene-text">A widow tells Elisha that a creditor is coming to take her two sons as slaves. She has only a little oil. Her sons bring borrowed jars, and she fills them until there are no more jars. Elisha tells her to sell the oil, pay the debt, and live with her sons on what remains.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+4%3A1-7&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 460 327" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Mount Carmel, Shunem, and the proposed areas for Gilgal and Baal Shalishah</title>
+<desc id="map-description">North is up. Shunem lies east of Mount Carmel in the Jezreel Valley. Gilgal and Baal Shalishah are shown farther south at proposed sites. Scene arrows show general travel direction between Shunem and Carmel.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="460" height="327" rx="9" fill="#f3ead5"/>
+<path d="M0 0H91Q95 36 82 59Q65 71 72 89Q66 118 51 164Q41 219 12 327H0Z" fill="#cfe4e9"/>
+<path d="M362 0Q356 31 360 65T357 112Q346 147 350 184T348 243Q343 284 347 327" class="map-river"/>
+<ellipse cx="361" cy="47" rx="11" ry="18" fill="#b9d8e1" stroke="#5c8490"/>
+<text x="7" y="32" class="map-water"><tspan x="7">Med.</tspan><tspan x="7" dy="18">Sea</tspan></text>
+<text x="344" y="39" text-anchor="end" class="map-water">Sea of Galilee</text>
+<text x="365" y="170" class="map-water">Jordan</text>
+<text x="412" y="30" class="map-north">N ↑</text>
+<g aria-hidden="true">
+<path data-movement="west" class="travel-arrow" d="M276 108Q225 113 163 103" hidden/>
+<path data-movement="east" class="travel-arrow" d="M156 103Q217 113 277 108" hidden/>
+</g>
+<g data-point="carmel"><ellipse cx="136" cy="98" rx="14" ry="8" transform="rotate(25 136 98)" class="approx-pin"/><text x="114" y="79">Mount Carmel</text><text class="map-person" data-person-at="carmel" x="144" y="126" text-anchor="end" hidden></text></g>
+<g data-point="shunem"><circle cx="289" cy="107" r="5" class="map-pin"/><text x="300" y="93">Shunem</text><text class="map-person" data-person-at="shunem" x="302" y="127" hidden></text></g>
+<g data-point="baal"><circle cx="156" cy="238" r="10" class="approx-pin"/><text x="143" y="220" text-anchor="middle">Baal Shalishah?</text></g>
+<g data-point="gilgal"><circle cx="234" cy="273" r="10" class="approx-pin"/><text x="251" y="272">Gilgal?</text><text class="map-person" data-person-at="gilgal" x="251" y="291" hidden></text></g>
+</svg>
+<p class="muted map-caption">Dashed circles · approximate areas<br>Dashed arrows · general travel directions</p>
+<p data-point="widow" class="unplaced" hidden><strong>The widow’s home</strong> · Town unnamed</p>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Place sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI04.htm">The places named in 2 Kings 4</a></li>
+<li><a href="https://www.openbible.info/geo/ancient/ac86af5/shunem">Shunem and its identification with Sulam</a></li>
+<li><a href="https://www.kontextbibel.com/en/place/baal-shalishah/">Proposed location for Baal Shalishah</a></li>
+<li><a href="https://classic.biblegateway.com/resources/encyclopedia-of-the-bible/Gilgal">Places called Gilgal</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Two mothers receive their sons back</h2>
+<p>At Zarephath, Elijah prayed for the widow’s son and brought him back to his mother. At Shunem, Elisha also prays and later calls the mother in to pick up her son. Read what each prophet does and what each mother says or does afterward.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=1+Kings+17%3A17-24%3B+2+Kings+4%3A32-37&amp;version=WEB">Compare 1 Kings 17:17–24 and 2 Kings 4:32–37</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Three_Kings_Against_Moab.html">Previous chapter · Three Kings Against Moab</a>
+<a rel="next" href="Considering_Christ_Naaman_and_Elisha.html">Next chapter · Naaman and Elisha</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+5&amp;version=WEB">Next reading · Naaman and Elisha (2 Kings 5)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "the-widows-oil",
+    "passage": "2 Kings 4:1–7",
+    "title": "A widow sells oil to pay her debt",
+    "text": "A widow tells Elisha that a creditor is coming to take her two sons as slaves. She has only a little oil. Her sons bring borrowed jars, and she fills them until there are no more jars. Elisha tells her to sell the oil, pay the debt, and live with her sons on what remains.",
+    "places": [
+      "widow"
+    ],
+    "note": "The chapter leaves the widow’s town unnamed.",
+    "people": {}
+  },
+  {
+    "id": "a-room-at-shunem",
+    "passage": "2 Kings 4:8–17",
+    "title": "A woman at Shunem makes room for Elisha",
+    "text": "A woman at Shunem welcomes Elisha for meals. She and her husband prepare a small room where he can stay. She asks for no favor from the king. When Gehazi points out that she has no son, Elisha tells her she will have one by this time next year. She does.",
+    "places": [
+      "shunem"
+    ],
+    "note": "The family receives Elisha at their home in Shunem.",
+    "people": {
+      "shunem": "Elisha, Gehazi"
+    }
+  },
+  {
+    "id": "the-son-dies",
+    "passage": "2 Kings 4:18–24",
+    "title": "Her son dies and she sets out for Elisha",
+    "text": "The boy suddenly cries out in pain while he is with his father in the fields. He dies on his mother’s lap. She lays him on Elisha’s bed, shuts the door, and sets out to seek the man of God.",
+    "places": [
+      "shunem"
+    ],
+    "note": "The boy is brought home to Shunem. The field’s location stays open.",
+    "people": {}
+  },
+  {
+    "id": "the-woman-reaches-carmel",
+    "passage": "2 Kings 4:25–30",
+    "title": "The woman reaches Elisha at Mount Carmel",
+    "text": "At Mount Carmel the woman takes hold of Elisha’s feet. He tells Gehazi to let her be and says Yahweh has hidden her trouble from him. Elisha sends Gehazi ahead with his staff. The mother insists on staying with Elisha, so he follows her.",
+    "comparison": "2 Kings 2:2–6",
+    "places": [
+      "shunem",
+      "carmel"
+    ],
+    "movement": "west",
+    "note": "She goes west from Shunem toward Mount Carmel. The road and her exact meeting place stay open.",
+    "people": {
+      "carmel": "Elisha, Gehazi"
+    }
+  },
+  {
+    "id": "the-son-opens-his-eyes",
+    "passage": "2 Kings 4:31–37",
+    "title": "Elisha prays and the boy opens his eyes",
+    "text": "Gehazi lays the staff on the child, but the boy does not wake. Elisha arrives, shuts the door, and prays to Yahweh. The boy grows warm, sneezes seven times, and opens his eyes. Elisha calls the mother and tells her to pick up her son.",
+    "comparison": "1 Kings 17:17–24",
+    "places": [
+      "carmel",
+      "shunem"
+    ],
+    "movement": "east",
+    "note": "Elisha follows the woman back to her home in Shunem. The road stays open.",
+    "people": {
+      "shunem": "Elisha, Gehazi"
+    }
+  },
+  {
+    "id": "the-stew-at-gilgal",
+    "passage": "2 Kings 4:38–41",
+    "title": "The prophets’ stew at Gilgal",
+    "text": "During a famine, Elisha returns to Gilgal. Someone gathers wild gourds and slices them into the stew. When the prophets cry out that something is wrong, Elisha adds meal. Kings says there is nothing harmful in the pot afterward.",
+    "places": [
+      "gilgal"
+    ],
+    "note": "Kings names Gilgal. The map shows one proposed location for this Gilgal.",
+    "people": {
+      "gilgal": "Elisha"
+    }
+  },
+  {
+    "id": "bread-for-a-hundred",
+    "passage": "2 Kings 4:42–44",
+    "title": "Twenty loaves feed a hundred",
+    "text": "A man from Baal Shalishah brings Elisha twenty barley loaves and fresh grain. Elisha tells his servant to serve the food, saying Yahweh has promised that the people will eat and have some left. A hundred eat, and food is left over.",
+    "places": [
+      "baal",
+      "gilgal"
+    ],
+    "note": "Baal Shalishah is the man’s home. The account moves on from Gilgal without naming a new setting. Both sites shown here are proposals.",
+    "people": {
+      "gilgal": "Elisha"
+    }
+  }
+];
+
+const placeInfo = {
+  "widow": [
+    "The widow’s home",
+    "The account gives a household setting and leaves its town unnamed."
+  ],
+  "shunem": [
+    "Shunem",
+    "Commonly identified with Sulam in the Jezreel Valley. This is where the woman welcomed Elisha and where her son was restored to her."
+  ],
+  "carmel": [
+    "Mount Carmel",
+    "The woman finds Elisha in the Mount Carmel area. The chapter leaves the exact meeting place open."
+  ],
+  "gilgal": [
+    "Gilgal (proposed area)",
+    "One proposal is near modern Jiljiliah, north of Bethel. Several biblical places bear the name Gilgal."
+  ],
+  "baal": [
+    "Baal Shalishah (proposed area)",
+    "The town of the man who brings bread. Khirbet Sirisye is one of the proposed locations."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {Elisha: 'israel', Gehazi: 'israel'};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.dataset.point === 'widow') point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-elisha-shunem-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

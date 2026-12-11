@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elijah Goes to Horeb | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.districts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.districts button{text-align:left;line-height:1.2}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.map-region-mark,.map-approx{fill:none;stroke:#6f604c;stroke-width:2}
+.map-approx{stroke-dasharray:2 3}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.map-route{fill:none;stroke:#a04f38;stroke-width:3;stroke-dasharray:5 4;marker-end:url(#route-arrow)}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+.map-event{margin:9px 0;padding:8px 10px;border-left:3px solid #796990;background:#f6f1f7}
+.map-event p{margin:.12em 0 .4em}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 7px}
+.reigns .panel{padding:8px 11px}
+.north-reign{border-left:4px solid var(--israel)}
+.south-reign{border-left:4px solid var(--judah)}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span,.person-note strong{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.person-note{border-left:3px solid var(--line);padding-left:9px;margin:6px 0 10px;font-size:.92rem}
+#scene-kingdom{font-size:.87rem;font-weight:750;margin:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Elijah Goes to Horeb</h1>
+<div class="reigns" aria-label="Approximate reigns">
+<div class="panel north-reign"><strong>Israel · North</strong><br>Ahab · c. 874/873–853 BC</div>
+<div class="panel south-reign"><strong>Judah · South</strong><br>Asa and then Jehoshaphat during Ahab’s reign</div>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · Ahab’s reign gives the setting. The exact year of Elijah’s journey stays open.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p id="scene-kingdom" class="passage">Israel</p>
+<p class="passage" id="passage">1 Kings 19:1–2</p>
+<h2 id="scene-title">Jezebel sends Elijah a threat</h2>
+<p id="scene-text">Ahab tells Jezebel what Elijah did at Carmel. Jezebel sends a messenger and threatens Elijah’s life. The previous chapter ends with Elijah and Ahab reaching Jezreel.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=1+Kings+19%3A1-2&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 475 360" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Elijah’s flight and the places named at Horeb</title>
+<desc id="map-description">North is up. Beersheba lies south of Jezreel. Damascus is to the northeast. Abel Meholah is shown as a broad area near the Jordan. Horeb appears in a separate inset.</desc>
+<defs><marker id="route-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a04f38"/></marker></defs>
+<rect width="475" height="360" rx="9" fill="#f3ead5"/>
+<path d="M0 0H176Q166 67 134 121Q99 182 57 248L0 277Z" fill="#cfe4e9"/>
+<path d="M308 83Q306 110 303 144T297 203Q300 223 294 232" class="map-river"/>
+<ellipse cx="309" cy="92" rx="12" ry="17" fill="#b9d8e1" stroke="#5c8490" stroke-width="2"/>
+<ellipse cx="294" cy="252" rx="13" ry="21" fill="#b9d8e1" stroke="#5c8490" stroke-width="2"/>
+<text x="20" y="40" class="map-water"><tspan x="20">Mediterranean</tspan><tspan x="20" dy="19">Sea</tspan></text>
+<text x="315" y="209" class="map-water">Jordan</text>
+<text x="425" y="32" class="map-north">N ↑</text>
+<path data-route="jezreel-beersheba" d="M246 132Q201 179 197 249" class="map-route" hidden/>
+<g data-point="damascus"><circle cx="359" cy="47" r="5" class="map-pin"/><text x="346" y="51" text-anchor="end">Damascus</text><text class="map-person" data-person-at="damascus" x="346" y="68" text-anchor="end" hidden></text></g>
+<g data-point="jezreel"><circle cx="252" cy="121" r="5" class="map-pin"/><text x="240" y="126" text-anchor="end">Jezreel</text><text class="map-person" data-person-at="jezreel" x="240" y="143" text-anchor="end" hidden></text></g>
+<g data-point="abel-meholah"><ellipse cx="299" cy="164" rx="12" ry="16" class="map-approx"/><text x="314" y="169" text-anchor="start">Abel Meholah area</text><text class="map-person" data-person-at="abel-meholah" x="314" y="186" text-anchor="start" hidden></text></g>
+<g data-point="beersheba"><circle cx="195" cy="262" r="5" class="map-pin"/><text x="182" y="267" text-anchor="end">Beersheba</text><text class="map-person" data-person-at="beersheba" x="182" y="284" text-anchor="end" hidden></text></g>
+<g data-point="horeb"><rect x="107" y="290" width="170" height="52" rx="6" fill="#efe4ce" stroke="#aa9270" stroke-dasharray="4 3"/><text x="192" y="317" text-anchor="middle">Horeb · site open</text><text class="map-person" data-person-at="horeb" x="192" y="334" text-anchor="middle" hidden></text></g>
+</svg>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Other kingdoms</span>
+</div>
+<p id="people-note" class="person-note" hidden><strong id="people-note-names"></strong> <span id="people-note-text"></span></p>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<p class="muted">The arrow shows general direction. Dashed outlines show approximate areas or an unlocated place.</p>
+<details><summary>Place sources</summary>
+<ul><li><a href="https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Abel-Meholah">Proposed areas for Abel Meholah</a></li>
+<li><a href="https://www.sbl-site.org/wp-content/uploads/2024/12/9781628375121.pdf#page=103">Discussion of the location of Sinai and Horeb</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="commission-title">
+<h2 id="commission-title">What Yahweh tells Elijah at Horeb</h2>
+<dl>
+<dt>Hazael · Aram</dt><dd>Later, Elisha tells Hazael that he will be king. <a href="https://www.biblegateway.com/passage/?search=2+Kings+8%3A7-15&amp;version=WEB">2 Kings 8:7–15</a></dd>
+<dt>Jehu · Israel</dt><dd>Later, Elisha sends a young prophet to anoint Jehu. <a href="https://www.biblegateway.com/passage/?search=2+Kings+9%3A1-10&amp;version=WEB">2 Kings 9:1–10</a></dd>
+<dt>Elisha · Prophet</dt><dd>This chapter follows Elijah as he finds Elisha and puts his mantle on him. <a href="https://www.biblegateway.com/passage/?search=1+Kings+19%3A15-21&amp;version=WEB">1 Kings 19:15–21</a></dd>
+</dl>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Elijah_at_Mount_Carmel.html">Previous chapter · Elijah at Mount Carmel</a>
+<a rel="next" href="Considering_Christ_Ahab_and_Ben_Hadad.html">Next chapter · Ahab and Ben-Hadad</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+20&amp;version=WEB">Next reading · Ahab and Ben-Hadad (1 Kings 20)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "jezebel-sends-threat",
+    "passage": "1 Kings 19:1–2",
+    "title": "Jezebel sends Elijah a threat",
+    "text": "Ahab tells Jezebel what Elijah did at Carmel. Jezebel sends a messenger and threatens Elijah’s life. The previous chapter ends with Elijah and Ahab reaching Jezreel.",
+    "comparison": "1 Kings 18:40–46",
+    "places": [
+      "jezreel"
+    ],
+    "route": "",
+    "note": "Jezreel is the setting from the close of chapter 18. The messenger’s road and meeting place stay open.",
+    "people": {},
+    "kingdom": "Israel"
+  },
+  {
+    "id": "flight-to-beersheba",
+    "passage": "1 Kings 19:3–4",
+    "title": "Elijah flees to Beersheba",
+    "text": "Elijah flees for his life to Beersheba in Judah. He leaves his servant there and goes a day’s journey into the wilderness. Under a tree, he asks Yahweh to take his life.",
+    "comparison": "",
+    "places": [
+      "jezreel",
+      "beersheba"
+    ],
+    "route": "jezreel-beersheba",
+    "note": "Jezreel to Beersheba · general direction. The place where Elijah rests in the wilderness stays open.",
+    "people": {
+      "beersheba": "Elijah"
+    },
+    "kingdom": "From Israel to Judah"
+  },
+  {
+    "id": "food-in-the-wilderness",
+    "passage": "1 Kings 19:5–8",
+    "title": "Elijah is given food for the journey",
+    "text": "Elijah sleeps. An angel wakes him and tells him to eat. He finds bread and water, eats, and lies down again. The angel returns, and Elijah eats again. Kings says he goes forty days and forty nights to Horeb in the strength of that food.",
+    "comparison": "Exodus 34:27–28",
+    "places": [
+      "beersheba",
+      "horeb"
+    ],
+    "route": "",
+    "note": "Beersheba is the last named town before the wilderness. Horeb is shown in an inset, with the mountain’s exact site open.",
+    "people": {},
+    "kingdom": "Wilderness"
+  },
+  {
+    "id": "at-the-cave",
+    "passage": "1 Kings 19:9–10",
+    "title": "Yahweh asks Elijah why he is there",
+    "text": "Elijah stays in a cave at Horeb. Yahweh asks what he is doing there. Elijah says Israel has forsaken the covenant, torn down Yahweh’s altars, and killed his prophets. He says he is the only one left and that people are seeking his life.",
+    "comparison": "",
+    "places": [
+      "horeb"
+    ],
+    "route": "",
+    "note": "The cave is at Horeb. The inset marks the setting without choosing a mountain or a cave site.",
+    "people": {
+      "horeb": "Elijah"
+    },
+    "kingdom": "Horeb"
+  },
+  {
+    "id": "at-the-entrance",
+    "passage": "1 Kings 19:11–14",
+    "title": "Elijah hears a quiet voice",
+    "text": "Yahweh tells Elijah to stand on the mountain. A strong wind comes, then an earthquake and a fire. The account says Yahweh is absent from each. Elijah hears a still small voice, covers his face, and stands at the cave entrance. Yahweh asks him the same question again.",
+    "comparison": "Exodus 33:18–23",
+    "places": [
+      "horeb"
+    ],
+    "route": "",
+    "note": "The scene stays at the cave on Horeb.",
+    "people": {
+      "horeb": "Elijah"
+    },
+    "kingdom": "Horeb"
+  },
+  {
+    "id": "hazael-jehu-and-elisha",
+    "passage": "1 Kings 19:15–18",
+    "title": "Yahweh gives Elijah his next work",
+    "text": "Yahweh tells Elijah to return toward the wilderness of Damascus. He names Hazael for Aram, Jehu for Israel, and Elisha as the prophet to follow Elijah. Yahweh also tells him that seven thousand in Israel have remained faithful and have never bowed to Baal.",
+    "comparison": "2 Kings 8:7–15; 2 Kings 9:1–10",
+    "places": [
+      "horeb",
+      "damascus",
+      "abel-meholah"
+    ],
+    "route": "",
+    "note": "Damascus is named in the instructions. Abel Meholah identifies Elisha’s home. The instructions are spoken at Horeb.",
+    "people": {
+      "horeb": "Elijah"
+    },
+    "kingdom": "Horeb · Places named in the message"
+  },
+  {
+    "id": "elisha-follows",
+    "passage": "1 Kings 19:19–21",
+    "title": "Elijah finds Elisha plowing",
+    "text": "Elijah finds Elisha working with oxen and lays his mantle on him. Elisha asks to say goodbye to his parents. He gives the people a meal, then follows Elijah and serves him.",
+    "comparison": "1 Kings 19:16",
+    "places": [
+      "abel-meholah"
+    ],
+    "route": "",
+    "note": "Elisha is from Abel Meholah near the Jordan. The town has proposed locations, and the field where the men meet stays open.",
+    "people": {},
+    "kingdom": "Elisha’s call"
+  }
+];
+const placeInfo = {"damascus": ["Damascus", "Yahweh names the wilderness of Damascus in his instructions to Elijah. This chapter then follows Elijah to the meeting with Elisha."], "jezreel": ["Jezreel", "At the end of 1 Kings 18, Ahab rides to Jezreel and Elijah runs ahead. The next chapter opens with Jezebel’s threat."], "abel-meholah": ["Abel Meholah area", "The home area of Elisha son of Shaphat. Proposed sites lie near the Jordan. Kings leaves the location of the field open."], "beersheba": ["Beersheba", "Elijah’s named stop in Judah. He leaves his servant here before going a day into the wilderness."], "horeb": ["Horeb · site open", "God’s mountain and the site of the cave in this story. The inset keeps the mountain’s exact location open."]};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapRoutes = [...document.querySelectorAll('[data-route]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {Elijah: 'israel'};
+const peopleNotes = {
+  'jezebel-sends-threat': ['Ahab, Jezebel, and Elijah', 'Kings names the people involved and leaves the messenger’s encounter open.'],
+  'elisha-follows': ['Elisha and Elijah', 'Abel Meholah identifies Elisha’s home. The encounter in the field stays unpinned.']
+};
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const line of mapRoutes) line.toggleAttribute('hidden', line.dataset.route !== scene.route);
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.textContent = (index ? ', ' : '') + name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  const note = peopleNotes[scene.id];
+  get('people-note').hidden = !note;
+  if (note) {
+    const [names, message] = note;
+    const label = get('people-note-names');
+    label.textContent = names + ' ·';
+    label.dataset.realm = 'israel';
+    get('people-note-text').textContent = message;
+  }
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-elijah-horeb-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-kingdom').textContent = scene.kingdom;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

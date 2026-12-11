@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amaziah and Jeroboam II | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.reigns p{background:var(--paper);border-left:4px solid var(--realm-color);margin:0;padding:7px 9px}
+.region-name{font-size:14px;letter-spacing:1px}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.approx-pin{fill:none;stroke:#777466;stroke-width:2;stroke-dasharray:3 3}
+.scene-place .approx-pin{stroke:#833c2a}
+.selected-place .approx-pin{stroke:#124e43;stroke-width:3}
+.scene-map .region-name{font-size:14px;letter-spacing:1px}
+.scene-map .selected-place .region-name{text-decoration:underline}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Amaziah and Jeroboam II</h1>
+<p class="era">2 Kings 14 · Judah and Israel</p>
+<div class="reigns" aria-label="Approximate reigns">
+<p data-realm="judah"><strong>Judah</strong><br>Amaziah · c. 796–767 BC</p>
+<p data-realm="israel"><strong>Israel</strong><br>Jehoash · c. 798–782/781 BC<br>Jeroboam II · c. 793/792–753 BC</p>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · Jeroboam II’s range includes an early overlap with Jehoash.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 14:1–6</p>
+<h2 id="scene-title">Amaziah succeeds Joash in Judah</h2>
+<p id="scene-text">Amaziah son of Joash rules in Jerusalem. Kings counts twenty-nine years for his reign. The high places remain in use. Amaziah puts his father’s killers to death and spares their children, following the law of Moses that each person answers for their own sin.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+14%3A1-6&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 470 410" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Israel, Judah, and neighboring regions in 2 Kings 14</title>
+<desc id="map-description">North is up. The approach to Hamath and Damascus are north of Israel. Samaria is north of Jerusalem, Beth Shemesh lies west of Jerusalem, and Lachish farther southwest. Edom and Elath lie to the south. The map shows general travel directions and leaves exact roads and borders open.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="470" height="410" rx="9" fill="#f3ead5"/>
+<path d="M0 0H186Q157 36 141 84T113 157Q99 189 82 219T55 277L0 367Z" fill="#cfe4e9"/>
+<path d="M286 80Q292 108 284 142L282 158Q276 190 281 220L278 241" class="water-line"/>
+<ellipse cx="284" cy="146" rx="10" ry="16" fill="#b9d8e1" stroke="#5c8490"/>
+<path d="M216 410L218 389L227 377L233 390L235 410Z" fill="#b9d8e1" stroke="#5c8490"/>
+<text x="13" y="75" class="water-label"><tspan x="13">Mediterranean</tspan><tspan x="13" dy="18">Sea</tspan></text>
+<text x="302" y="150" class="water-label">Sea of Galilee</text>
+<text x="290" y="214" class="water-label">Jordan</text>
+<text x="240" y="402" class="water-label">Gulf of Aqaba</text>
+<text x="423" y="26">N ↑</text>
+<g aria-hidden="true">
+<path data-movement="battle" class="travel-arrow" d="M134 256L193 250" hidden/>
+<path data-movement="battle" class="travel-arrow" d="M210 240L207 196" hidden/>
+<path data-movement="flight" class="travel-arrow" d="M199 259Q178 286 131 294" hidden/>
+<path data-movement="flight" class="travel-arrow" d="M129 301Q175 306 205 264" hidden/>
+</g>
+<g data-point="hamath"><circle cx="320" cy="34" r="9" class="approx-pin"/><text x="304" y="33" text-anchor="end">Entrance of Hamath</text></g>
+<g data-point="damascus"><circle cx="350" cy="91" r="5" class="city-pin"/><text x="338" y="91" text-anchor="end">Damascus</text></g>
+<g data-point="gath"><circle cx="242" cy="151" r="5" class="city-pin"/><text x="229" y="143" text-anchor="end">Gath Hepher</text><text class="map-person" data-person-at="gath" x="230" y="165" text-anchor="end" hidden></text></g>
+<g data-point="samaria"><circle cx="206" cy="184" r="5" class="city-pin"/><text x="194" y="186" text-anchor="end">Samaria</text><text class="map-person" data-person-at="samaria" x="194" y="205" text-anchor="end" hidden></text></g>
+<g data-point="beth"><circle cx="123" cy="257" r="5" class="city-pin"/><text x="17" y="243">Beth Shemesh</text><text class="map-person" data-person-at="beth" x="16" y="269" hidden></text></g>
+<g data-point="jerusalem"><circle cx="208" cy="250" r="5" class="city-pin"/><text x="218" y="241">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="216" y="270" text-anchor="middle" hidden></text></g>
+<g data-point="lachish"><circle cx="116" cy="297" r="5" class="city-pin"/><text x="104" y="301" text-anchor="end">Lachish</text><text class="map-person" data-person-at="lachish" x="105" y="320" text-anchor="end" hidden></text></g>
+<g data-point="deadsea"><path d="M271 241Q284 234 291 255L292 281L283 295L270 284L267 257Z" class="sea-shape"/><text x="305" y="272" class="water-label">Dead Sea</text></g>
+<g data-point="edom"><text x="306" y="335" class="region-name">EDOM</text></g>
+<g data-point="elath"><circle cx="225" cy="368" r="8" class="approx-pin"/><text x="240" y="370">Elath area</text></g>
+</svg>
+<p class="muted map-caption">Dashed arrows · general travel directions<br>Dashed circles · approximate areas</p>
+<div class="local-places" aria-label="Places with uncertain locations">
+<p data-point="sela" hidden><strong>Valley of Salt and Sela</strong> · Sites left open</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and place sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI14.htm">2 Kings 14 in the World English Bible</a></li>
+<li><a href="https://www.openbible.info/geo/ancient/a3b5b53">Beth Shemesh and Tel Bet Shemesh</a></li>
+<li><a href="https://www.openbible.info/geo/modern/m31bdd9/tell-ed-duweir">Lachish and Tel Lachish</a></li>
+<li><a href="https://www.openbible.info/geo/ancient/a5eb047/lebo-hamath">Proposed locations for Lebo-Hamath</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Two kings named Jeroboam</h2>
+<p><strong>Jeroboam son of Nebat</strong> became king when the kingdom divided. He set up the golden calves at Bethel and Dan. <strong>Jeroboam II son of Jehoash</strong> rules much later. Kings says he continues those practices and records that Yahweh helps Israel through him in fulfillment of Jonah’s word.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=1+Kings+12%3A26-33%3B+2+Kings+10%3A29%3B+2+Kings+14%3A23-27&amp;version=WEB">Compare the worship centers and Jeroboam II’s reign</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Israels_Kings_and_Elishas_Last_Days.html">Previous chapter · Israel’s Kings and Elisha’s Last Days</a>
+<a rel="next" href="Considering_Christ_Uzziah_and_Israels_Changing_Kings.html">Next chapter · Uzziah and Israel’s Changing Kings</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+15&amp;version=WEB">Next reading · Uzziah and Israel’s rapid changes of kings (2 Kings 15)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "amaziah-rules-judah",
+    "passage": "2 Kings 14:1–6",
+    "title": "Amaziah succeeds Joash in Judah",
+    "text": "Amaziah son of Joash rules in Jerusalem. Kings counts twenty-nine years for his reign. The high places remain in use. Amaziah puts his father’s killers to death and spares their children, following the law of Moses that each person answers for their own sin.",
+    "places": [
+      "jerusalem",
+      "samaria"
+    ],
+    "note": "Amaziah rules in Jerusalem while Jehoash of Israel rules in Samaria.",
+    "people": {
+      "jerusalem": "Amaziah",
+      "samaria": "Jehoash of Israel"
+    },
+    "movement": null,
+    "comparison": "Deuteronomy 24:16"
+  },
+  {
+    "id": "amaziah-defeats-edom",
+    "passage": "2 Kings 14:7",
+    "title": "Amaziah defeats Edom",
+    "text": "Amaziah defeats the Edomites in the Valley of Salt. He captures Sela and gives it the name Joktheel.",
+    "places": [
+      "edom",
+      "sela"
+    ],
+    "note": "Edom is south of the Dead Sea. The map leaves the exact locations of the Valley of Salt and Sela open.",
+    "people": {},
+    "movement": null,
+    "comparison": "2 Chronicles 25:11–12"
+  },
+  {
+    "id": "the-thistle-and-the-cedar",
+    "passage": "2 Kings 14:8–10",
+    "title": "Amaziah challenges Jehoash",
+    "text": "After defeating Edom, Amaziah challenges Jehoash of Israel. Jehoash replies with a story about a thistle that speaks to a cedar, only to be trampled by a wild animal. He warns Amaziah to stay home before he brings trouble on Judah.",
+    "places": [
+      "jerusalem",
+      "samaria"
+    ],
+    "note": "The capitals give the setting for the exchange. Lebanon belongs to Jehoash’s story of the thistle and the cedar.",
+    "people": {
+      "jerusalem": "Amaziah",
+      "samaria": "Jehoash of Israel"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "the-battle-at-beth-shemesh",
+    "passage": "2 Kings 14:11–14",
+    "title": "Judah is defeated at Beth Shemesh",
+    "text": "Amaziah ignores the warning. The two kings meet at Beth Shemesh, where Israel defeats Judah and captures Amaziah. Jehoash breaks a section of Jerusalem’s wall and takes treasure and hostages back to Samaria.",
+    "places": [
+      "beth",
+      "jerusalem",
+      "samaria"
+    ],
+    "note": "The arrows trace the sequence from Beth Shemesh to Jerusalem, then north to Samaria. The roads stay open.",
+    "people": {
+      "beth": "Amaziah, Jehoash of Israel"
+    },
+    "movement": "battle",
+    "comparison": "2 Chronicles 25:21–24"
+  },
+  {
+    "id": "jehoash-dies-jeroboam-succeeds",
+    "passage": "2 Kings 14:15–17",
+    "title": "Jeroboam II succeeds Jehoash in Israel",
+    "text": "Jehoash of Israel dies and is buried in Samaria. His son Jeroboam succeeds him. Amaziah of Judah lives another fifteen years after Jehoash’s death.",
+    "places": [
+      "samaria",
+      "jerusalem"
+    ],
+    "note": "The two capitals show which kingdom each royal line governs.",
+    "people": {
+      "samaria": "Jeroboam II",
+      "jerusalem": "Amaziah"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "amaziah-flees-to-lachish",
+    "passage": "2 Kings 14:18–20",
+    "title": "Amaziah flees to Lachish",
+    "text": "A conspiracy begins against Amaziah in Jerusalem. He flees to Lachish, where he is killed. His body is brought back to Jerusalem and buried in David’s city.",
+    "places": [
+      "jerusalem",
+      "lachish"
+    ],
+    "note": "The arrows show the flight southwest to Lachish and the return to Jerusalem for burial. The roads stay open.",
+    "people": {
+      "lachish": "Amaziah"
+    },
+    "movement": "flight",
+    "comparison": null
+  },
+  {
+    "id": "azariah-takes-the-throne",
+    "passage": "2 Kings 14:21–22",
+    "title": "Azariah succeeds his father in Judah",
+    "text": "The people of Judah make Amaziah’s son Azariah king at age sixteen. Kings also records that he rebuilds Elath and restores it to Judah. Chronicles calls this king Uzziah.",
+    "places": [
+      "jerusalem",
+      "elath"
+    ],
+    "note": "Elath is at the head of the Gulf of Aqaba. The map marks its general area.",
+    "people": {
+      "jerusalem": "Azariah (Uzziah)"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 26:1–2"
+  },
+  {
+    "id": "jonahs-word-about-israel",
+    "passage": "2 Kings 14:23–27",
+    "title": "Jonah’s word and Israel’s restored border",
+    "text": "Kings says Jeroboam II keeps the sins of Jeroboam son of Nebat. It also says Yahweh sees how bitter Israel’s suffering is and saves Israel through Jeroboam II. The king restores Israel’s border from the entrance of Hamath to the Sea of the Arabah, as Yahweh spoke through Jonah son of Amittai.",
+    "places": [
+      "hamath",
+      "deadsea",
+      "gath",
+      "samaria"
+    ],
+    "note": "The map shows the northern and southern landmarks named in verse 25. Gath Hepher is Jonah’s hometown. The exact border stays open.",
+    "people": {
+      "samaria": "Jeroboam II",
+      "gath": "Jonah"
+    },
+    "movement": null,
+    "comparison": "Jonah 1:1"
+  },
+  {
+    "id": "zechariah-succeeds-jeroboam",
+    "passage": "2 Kings 14:28–29",
+    "title": "Jeroboam II dies and Zechariah succeeds him",
+    "text": "Kings closes Jeroboam’s reign by naming Damascus and Hamath among his achievements. Jeroboam dies, and his son Zechariah succeeds him.",
+    "places": [
+      "samaria",
+      "damascus"
+    ],
+    "note": "Damascus gives the setting for one of the achievements named. The chapter leaves the exact extent of Israel’s control open.",
+    "people": {
+      "samaria": "Jeroboam II"
+    },
+    "movement": null,
+    "comparison": null
+  }
+];
+
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "Judah’s capital and the burial place of Amaziah in David’s city."
+  ],
+  "samaria": [
+    "Samaria",
+    "Israel’s capital. Jehoash and Jeroboam II reign here."
+  ],
+  "edom": [
+    "Edom",
+    "The kingdom Amaziah defeats in the Valley of Salt. The chapter leaves the route open."
+  ],
+  "sela": [
+    "Valley of Salt and Sela",
+    "The chapter names both places in the Edom campaign. Amaziah renames Sela Joktheel."
+  ],
+  "beth": [
+    "Beth Shemesh",
+    "A town of Judah west of Jerusalem, usually identified with Tel Bet Shemesh."
+  ],
+  "lachish": [
+    "Lachish",
+    "A town southwest of Jerusalem, identified with Tel Lachish. Amaziah flees there."
+  ],
+  "elath": [
+    "Elath area",
+    "A port at the head of the Gulf of Aqaba. Azariah restores it to Judah."
+  ],
+  "hamath": [
+    "Entrance of Hamath",
+    "Also called Lebo-Hamath, the northern landmark in the bounds named in verse 25. Its precise identification is debated."
+  ],
+  "deadsea": [
+    "Sea of the Arabah",
+    "Another name for the Dead Sea, the southern landmark named in verse 25."
+  ],
+  "gath": [
+    "Gath Hepher",
+    "Jonah son of Amittai comes from this town in Galilee."
+  ],
+  "damascus": [
+    "Damascus",
+    "Verse 28 names Damascus and Hamath as part of Jeroboam II’s achievements."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Amaziah: 'judah', 'Azariah (Uzziah)': 'judah', 'Jehoash of Israel': 'israel',
+  'Jeroboam II': 'israel', Jonah: 'israel'
+};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-amaziah-and-jeroboam-ii-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

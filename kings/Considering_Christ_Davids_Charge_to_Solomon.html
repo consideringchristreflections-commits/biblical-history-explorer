@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David’s Charge to Solomon | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+blockquote{margin:14px 0;background:#f4f5ed;border-left:3px solid #648372;padding:9px 12px;font-family:Georgia,serif}
+blockquote p{margin:0}
+blockquote footer{font:.9rem/1.4 system-ui,sans-serif;margin-top:4px;color:var(--muted)}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>David’s Charge to Solomon</h1>
+<p class="era">1 Kings 2:1–12 · The end of David’s reign · Exact year open</p>
+</header>
+<nav class="controls" aria-label="Chapter scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">1 Kings 2:1–4</p>
+<h2 id="scene-title">David tells Solomon to walk in Yahweh’s ways</h2>
+<p id="scene-text">David knows he is near death. He tells Solomon to be strong and to keep what is written in the law of Moses. He recalls Yahweh’s word about his sons walking faithfully before him with all their heart and soul.</p>
+<blockquote><p id="quote">“with all their heart”</p><footer id="quote-reference">1 Kings 2:4 · WEB</footer></blockquote>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=1+Kings+2%3A1-4&amp;version=WEB">Read 1 Kings 2:1–4 (WEB)</a></p>
+<p id="cross-reference"><a id="cross-link" href="https://www.biblegateway.com/passage/?search=2%20Samuel%207%3A12-16&amp;version=WEB">Read Yahweh’s promise to David · 2 Samuel 7:12–16</a></p>
+</article>
+<aside class="panel context" aria-labelledby="context-title">
+<h2 id="context-title">Earlier scenes behind David’s charge</h2>
+<dl>
+<dt>Joab</dt>
+<dd>Sheba’s Revolt and the Woman of Abel includes the killing of Amasa at Gibeon.</dd>
+<dt>Barzillai and Shimei</dt>
+<dd>David Returns Across the Jordan shows David’s two meetings on the way back.</dd>
+</dl>
+</aside>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Solomon_Is_Anointed_at_Gihon.html">Previous chapter · Solomon Is Anointed at Gihon</a>
+<a rel="next" href="Considering_Christ_Solomons_Kingdom_Is_Established.html">Next chapter · Solomon’s Kingdom Is Established</a>
+<a href="Considering_Christ_Solomon_Is_Anointed_at_Gihon.html">Previous Explorer chapter · Solomon Is Anointed at Gihon</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+2%3A13-46&amp;version=WEB">Next reading · Solomon’s kingdom is established (1 Kings 2:13–46)</a>
+</nav>
+<noscript><p><a href="https://www.biblegateway.com/passage/?search=1+Kings+2%3A1-12&amp;version=WEB">Read David’s charge (WEB)</a></p></noscript>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "walk-in-yahwehs-ways",
+    "verses": "1–4",
+    "title": "David tells Solomon to walk in Yahweh’s ways",
+    "text": "David knows he is near death. He tells Solomon to be strong and to keep what is written in the law of Moses. He recalls Yahweh’s word about his sons walking faithfully before him with all their heart and soul.",
+    "quote": "with all their heart",
+    "verse": 4,
+    "comparison": [
+      "Read Yahweh’s promise to David · 2 Samuel 7:12–16",
+      "2 Samuel 7:12–16"
+    ]
+  },
+  {
+    "id": "remember-joab",
+    "verses": "5–6",
+    "title": "David remembers what Joab did",
+    "text": "David names Abner and Amasa, two commanders Joab killed. David says Joab shed the blood of war in a time of peace. He tells Solomon to act with wisdom in dealing with Joab.",
+    "quote": "blood of war in peace",
+    "verse": 5,
+    "comparison": [
+      "Read about Abner and Amasa · 2 Samuel 3:26–30 and 20:8–10",
+      "2 Samuel 3:26–30; 2 Samuel 20:8–10"
+    ]
+  },
+  {
+    "id": "table-for-barzillais-sons",
+    "verses": "7",
+    "title": "David asks for kindness to Barzillai’s sons",
+    "text": "David asks Solomon to give Barzillai’s sons a place at his table. He remembers the help he received when he fled from Absalom and was at Mahanaim.",
+    "quote": "the sons of Barzillai",
+    "verse": 7,
+    "comparison": [
+      "Read about the supplies at Mahanaim and David’s return · 2 Samuel 17:27–29 and 19:31–39",
+      "2 Samuel 17:27–29; 2 Samuel 19:31–39"
+    ]
+  },
+  {
+    "id": "remember-shimei",
+    "verses": "8–9",
+    "title": "David recalls the oath he made to Shimei",
+    "text": "Shimei cursed David when David fled toward Mahanaim. When David returned, Shimei met him at the Jordan, and David swore that he would spare him. Here David tells Solomon to hold Shimei to account and to use wisdom in deciding what to do.",
+    "quote": "don’t hold him guiltless",
+    "verse": 9,
+    "comparison": [
+      "Read the curse at Bahurim and the oath at the Jordan · 2 Samuel 16:5–13 and 19:18–23",
+      "2 Samuel 16:5–13; 2 Samuel 19:18–23"
+    ]
+  },
+  {
+    "id": "solomon-sits-on-the-throne",
+    "verses": "10–12",
+    "title": "David dies and Solomon sits on his throne",
+    "text": "David is buried in the City of David. Kings records forty years of rule: seven in Hebron and thirty-three in Jerusalem. Solomon sits on David’s throne, and his kingdom is firmly established.",
+    "quote": "his kingdom was firmly established",
+    "verse": 12,
+    "comparison": [
+      "Compare the close of David’s reign · 1 Chronicles 29:26–30",
+      "1 Chronicles 29:26–30"
+    ]
+  }
+];
+
+const get = id => document.getElementById(id);
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-1-kings-2-charge-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = '1 Kings 2:' + scene.verses;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('quote').textContent = '“' + scene.quote + '”';
+  get('quote-reference').textContent = '1 Kings 2:' + scene.verse + ' · WEB';
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  const [label, reference] = scene.comparison;
+  get('cross-link').textContent = label;
+  get('cross-link').href = bibleUrl(reference);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

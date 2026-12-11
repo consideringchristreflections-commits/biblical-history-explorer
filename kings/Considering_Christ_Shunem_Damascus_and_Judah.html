@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shunem, Damascus, and Judah | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.scene-map .map-kingdom{fill:var(--israel)}
+.scene-map .scene-place .map-river{stroke:#357a91;stroke-width:4}
+.scene-map .selected-place .map-river{stroke:#124e43;stroke-width:5}
+.scene-map .map-kingdom{font-size:14px;letter-spacing:1px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.reigns p{background:var(--paper);border-left:4px solid var(--realm-color);margin:0;padding:7px 9px}
+.region-name{font-size:14px;letter-spacing:1px}
+.scene-map .selected-place .region-name{text-decoration:underline}
+.approx-pin{fill:none;stroke:#777466;stroke-width:2;stroke-dasharray:3 3}
+.scene-place .approx-pin{stroke:#833c2a}
+.selected-place .approx-pin{stroke:#124e43;stroke-width:3}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Shunem, Damascus, and Judah</h1>
+<p class="era">2 Kings 8 · Israel, Judah, and Aram</p>
+<div class="reigns" aria-label="Approximate reigns">
+<p data-realm="israel"><strong>Israel</strong><br>Joram · c. 852–841 BC</p>
+<p data-realm="judah"><strong>Judah</strong><br>Jehoram · c. 853–841 BC, including overlap<br>Ahaziah · c. 841 BC</p>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · The dates of the individual scenes stay open.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 8:1–2</p>
+<h2 id="scene-title">The woman of Shunem leaves during the famine</h2>
+<p id="scene-text">Elisha warns the woman whose son he restored to life that Yahweh has called for a seven-year famine. She takes her household to live in the land of the Philistines for those seven years.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+8%3A1-2&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 460 350" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Shunem, Philistia, Damascus, Jerusalem, Edom, Ramoth Gilead, and Jezreel</title>
+<desc id="map-description">North is up. Damascus lies to the northeast, Philistia toward the southwestern coast, and Edom south of the Dead Sea. Ramoth Gilead is shown in a proposed area east of the Jordan. Dashed arrows show general directions.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="460" height="350" rx="9" fill="#f3ead5"/>
+<path d="M0 0H122Q106 55 83 94Q68 129 58 165Q41 213 22 249L0 288Z" fill="#cfe4e9"/>
+<path d="M284 32Q285 52 280 76L278 107Q272 133 277 162T276 217" class="map-river"/>
+<ellipse cx="280" cy="82" rx="9" ry="14" fill="#b9d8e1" stroke="#5c8490"/>
+<path d="M269 217Q279 208 286 222L289 251L282 268L271 256L266 230Z" fill="#b9d8e1" stroke="#5c8490"/>
+<text x="8" y="35" class="map-water"><tspan x="8">Med.</tspan><tspan x="8" dy="18">Sea</tspan></text>
+<text x="289" y="185" class="map-water">Jordan</text>
+<text x="299" y="254" class="map-water">Dead Sea</text>
+<text x="412" y="25" class="map-north">N ↑</text>
+<g aria-hidden="true">
+<path data-movement="out" class="travel-arrow" d="M197 109Q157 147 112 197" hidden/>
+<path data-movement="home" class="travel-arrow" d="M112 198Q154 148 197 109" hidden/>
+<path data-movement="jezreel" class="travel-arrow" d="M333 116L208 120" hidden/>
+</g>
+<g data-point="damascus"><circle cx="371" cy="45" r="5" class="map-pin"/><text x="356" y="48" text-anchor="end">Damascus</text><text class="map-person" data-person-at="damascus" x="356" y="67" text-anchor="end" hidden></text></g>
+<g data-point="shunem"><circle cx="207" cy="98" r="5" class="map-pin"/><text x="195" y="97" text-anchor="end">Shunem</text></g>
+<g data-point="jezreel"><circle cx="196" cy="123" r="5" class="map-pin"/><text x="182" y="127" text-anchor="end">Jezreel</text><text class="map-person" data-person-at="jezreel" x="186" y="146" text-anchor="end" hidden></text></g>
+<g data-point="ramoth"><circle cx="347" cy="116" r="9" class="approx-pin"/><text x="358" y="121">Ramoth</text><text x="358" y="139">Gilead</text></g>
+<g data-point="philistia"><text class="region-name" x="57" y="220">PHILISTIA</text></g>
+<g data-point="jerusalem"><circle cx="197" cy="227" r="5" class="map-pin"/><text x="208" y="222">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="211" y="247" text-anchor="end" hidden></text></g>
+<g data-point="edom"><text class="region-name" x="294" y="310">EDOM</text></g>
+</svg>
+<p class="muted map-caption">Dashed arrows · general travel directions<br>Dashed circle · proposed Ramoth Gilead area</p>
+<div class="local-places" aria-label="Places with uncertain locations">
+<p data-point="zair" hidden><strong>Zair</strong> · Location open</p>
+<p data-point="libnah" hidden><strong>Libnah</strong> · Site debated</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Aram · Other kingdoms</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and place sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI08.htm">2 Kings 8 in the World English Bible</a></li>
+<li><a href="https://www.openbible.info/geo/ancient/ac86af5/shunem">Shunem and the identification with Sulam</a></li>
+<li><a href="https://www.openbible.info/geo/ancient/a2fe63c/ramoth-gilead">Proposed sites for Ramoth Gilead</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">David’s lamp and the two kings named Joram</h2>
+<p><strong>Jehoram of Judah</strong> is Jehoshaphat’s son. The chapter also calls him Joram. <strong>Joram of Israel</strong> is Ahab’s son. They rule at the same time.</p>
+<p>In Judah’s story, the lamp is Yahweh’s promise to David and his descendants. Chronicles calls it a covenant with David.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Kings+8%3A16-19%3B+2+Chronicles+21%3A5-7&amp;version=WEB">Read the promise in Kings and Chronicles</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_The_Siege_of_Samaria_Ends.html">Previous chapter · The Siege of Samaria Ends</a>
+<a rel="next" href="Considering_Christ_Jehu_at_Ramoth_Gilead_and_Jezreel.html">Next chapter · Jehu at Ramoth Gilead and Jezreel</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+9&amp;version=WEB">Next reading · Jehu at Ramoth Gilead and Jezreel (2 Kings 9)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "seven-years-in-philistia",
+    "passage": "2 Kings 8:1–2",
+    "title": "The woman of Shunem leaves during the famine",
+    "text": "Elisha warns the woman whose son he restored to life that Yahweh has called for a seven-year famine. She takes her household to live in the land of the Philistines for those seven years.",
+    "places": [
+      "shunem",
+      "philistia"
+    ],
+    "note": "The arrow shows the general direction from the Shunem area toward Philistia. The road and her town in Philistia stay open.",
+    "people": {},
+    "movement": "out",
+    "comparison": "2 Kings 4:32–37"
+  },
+  {
+    "id": "her-land-is-restored",
+    "passage": "2 Kings 8:3–6",
+    "title": "She returns and asks for her land",
+    "text": "The woman returns from Philistia and appeals to Israel’s king for her house and land. Gehazi happens to be telling the king how Elisha restored her son to life. When he recognizes her and her son, the king hears her story and orders her property and the field’s produce restored.",
+    "places": [
+      "philistia",
+      "shunem"
+    ],
+    "note": "The map shows the return from Philistia toward her home region. The chapter leaves the city of her appeal open.",
+    "people": {},
+    "movement": "home",
+    "comparison": null
+  },
+  {
+    "id": "ben-hadad-sends-hazael",
+    "passage": "2 Kings 8:7–10",
+    "title": "Ben-Hadad sends Hazael to Elisha",
+    "text": "Elisha arrives in Damascus while Ben-Hadad of Aram is ill. The king sends Hazael with gifts to ask Yahweh whether he will recover. Elisha tells Hazael to say that the king will recover, and then tells him that Yahweh has shown him the king will die.",
+    "places": [
+      "damascus"
+    ],
+    "note": "Damascus is the named setting. The exact meeting place stays open.",
+    "people": {
+      "damascus": "Elisha, Hazael"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "hazael-becomes-king",
+    "passage": "2 Kings 8:11–15",
+    "title": "Elisha weeps, and Hazael becomes king",
+    "text": "Elisha weeps over the harm he says Hazael will bring on Israel. He tells Hazael that Yahweh has shown him that Hazael will become king of Aram. Hazael tells Ben-Hadad that he will recover. The next day Hazael kills him and takes the throne.",
+    "places": [
+      "damascus"
+    ],
+    "note": "Damascus is the setting for the change of kings in Aram.",
+    "people": {
+      "damascus": "Hazael"
+    },
+    "movement": null,
+    "comparison": "1 Kings 19:15–17"
+  },
+  {
+    "id": "david-is-promised-a-lamp",
+    "passage": "2 Kings 8:16–19",
+    "title": "Jehoram rules Judah, and David’s lamp remains",
+    "text": "Jehoram son of Jehoshaphat reigns in Jerusalem. He marries a daughter of Ahab and follows the ways of Ahab’s house. Kings says Yahweh spares Judah for David’s sake, because of the promise to give David and his descendants a lamp.",
+    "places": [
+      "jerusalem"
+    ],
+    "note": "Jerusalem is Judah’s royal seat. Joram son of Ahab is ruling Israel during the overlap.",
+    "people": {
+      "jerusalem": "Jehoram of Judah"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 21:5–7"
+  },
+  {
+    "id": "edom-and-libnah-revolt",
+    "passage": "2 Kings 8:20–24",
+    "title": "Edom and Libnah revolt against Judah",
+    "text": "Edom breaks away from Judah and sets up its own king. Jehoram goes to Zair with his chariots. The Edomites surround him there, but he strikes back at night. Edom stays independent of Judah, and Libnah also revolts. Jehoram is later buried in David’s city, and his son succeeds him.",
+    "places": [
+      "jerusalem",
+      "edom",
+      "libnah",
+      "zair"
+    ],
+    "note": "The map shows Edom as a region. Zair’s location and the precise identification of Libnah stay open.",
+    "people": {},
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "ahaziah-succeeds-in-judah",
+    "passage": "2 Kings 8:25–27",
+    "title": "Ahaziah succeeds his father in Judah",
+    "text": "Ahaziah son of Jehoram reigns a year in Jerusalem. His mother is Athaliah of Omri’s family. Kings says Ahaziah follows the ways of Ahab’s house. Earlier, another king named Ahaziah ruled Israel. That Ahaziah was Ahab’s son.",
+    "places": [
+      "jerusalem"
+    ],
+    "note": "This Ahaziah rules the southern kingdom from Jerusalem.",
+    "people": {
+      "jerusalem": "Ahaziah of Judah"
+    },
+    "movement": null,
+    "comparison": "1 Kings 22:51–53"
+  },
+  {
+    "id": "ramoth-to-jezreel",
+    "passage": "2 Kings 8:28–29",
+    "title": "Joram is wounded and returns to Jezreel",
+    "text": "Ahaziah of Judah joins Joram of Israel against Hazael at Ramoth Gilead. Joram is wounded and goes back to Jezreel. Ahaziah goes there to see him. The next chapter returns to the two kings at Jezreel.",
+    "places": [
+      "ramoth",
+      "jezreel"
+    ],
+    "note": "The arrow shows Joram’s general direction west from Ramoth Gilead to Jezreel. The road and crossing stay open.",
+    "people": {
+      "jezreel": "Joram of Israel, Ahaziah of Judah"
+    },
+    "movement": "jezreel",
+    "comparison": "2 Kings 9:14–16"
+  }
+];
+
+const placeInfo = {
+  "shunem": [
+    "Shunem",
+    "The woman’s home setting from 2 Kings 4. Shunem is commonly identified with modern Sulam."
+  ],
+  "philistia": [
+    "Philistia",
+    "The family lives in the land of the Philistines for seven years. The chapter leaves the town unnamed."
+  ],
+  "damascus": [
+    "Damascus",
+    "Elisha meets Hazael in Damascus. Hazael succeeds Ben-Hadad as king of Aram."
+  ],
+  "jerusalem": [
+    "Jerusalem",
+    "Jehoram and then his son Ahaziah rule Judah from here. Kings places Jehoram’s burial in David’s city."
+  ],
+  "edom": [
+    "Edom",
+    "Edom breaks away from Judah and sets up its own king."
+  ],
+  "libnah": [
+    "Libnah",
+    "This town also rebels. Its precise identification is debated."
+  ],
+  "zair": [
+    "Zair",
+    "Kings names this place in the account of Jehoram and Edom. Its location stays open."
+  ],
+  "ramoth": [
+    "Ramoth Gilead area",
+    "East of the Jordan. Tall er Rumeith is a proposed site. Joram is wounded in the fighting there."
+  ],
+  "jezreel": [
+    "Jezreel",
+    "Joram comes here to recover, and Ahaziah visits him. This is also the royal setting of Naboth’s vineyard."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Elisha: 'israel', Hazael: 'other', 'Jehoram of Judah': 'judah',
+  'Ahaziah of Judah': 'judah', 'Joram of Israel': 'israel'
+};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-shunem-damascus-and-judah-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

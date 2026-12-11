@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naaman and Elisha | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.unplaced{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.unplaced.selected-place{border-color:#1b5b50;background:#e0ece7}
+.scene-map .map-kingdom,.scene-map .region-name{font-size:14px;letter-spacing:1px}
+.scene-map .map-kingdom{fill:var(--israel)}
+.scene-map .region-name{fill:var(--other)}
+.scene-map .scene-place .region-name{fill:#833c2a}
+.scene-map .selected-place .region-name{text-decoration:underline}
+.scene-map .scene-place .map-river{stroke:#357a91;stroke-width:4}
+.scene-map .selected-place .map-river{stroke:#124e43;stroke-width:5}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Naaman and Elisha</h1>
+<p class="era">2 Kings 5 · Israel and Aram · The chapter leaves the kings’ names and the year open.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 5:1–4</p>
+<h2 id="scene-title">An Israelite girl points Naaman toward Elisha</h2>
+<p id="scene-text">Naaman commands the army of Aram. Kings says Yahweh had given Aram victory through him. An Israelite girl taken captive in a raid serves Naaman’s wife. She tells her that the prophet in Samaria could heal Naaman’s skin disease.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+5%3A1-4&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 460 330" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Aram, Damascus, Samaria, and the Jordan River</title>
+<desc id="map-description">North is up. Damascus lies northeast of Samaria. The Jordan flows into the Sea of Galilee and then south toward the Dead Sea. The arrow from Aram shows general direction toward Samaria. The highlighted river gives no exact site for Naaman’s washing.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="460" height="330" rx="9" fill="#f3ead5"/>
+<path d="M0 0H101Q92 50 71 98Q57 151 36 199Q21 244 5 330H0Z" fill="#cfe4e9"/>
+<g data-point="jordan">
+<path class="map-river" d="M249 60Q251 77 246 96L245 129Q239 145 245 163T240 201Q235 222 240 242L239 295"/>
+<text x="251" y="206" class="map-water">Jordan River</text>
+</g>
+<ellipse cx="245" cy="111" rx="10" ry="17" fill="#b9d8e1" stroke="#5c8490"/>
+<path d="M233 287Q244 282 249 297L252 330H225Q225 301 233 287Z" fill="#b9d8e1" stroke="#5c8490"/>
+<text x="8" y="42" class="map-water"><tspan x="8">Med.</tspan><tspan x="8" dy="18">Sea</tspan></text>
+<text x="230" y="115" text-anchor="end" class="map-water">Sea of Galilee</text>
+<text x="261" y="316" class="map-water">Dead Sea</text>
+<text x="412" y="28" class="map-north">N ↑</text>
+<text x="104" y="175" class="map-kingdom">ISRAEL</text>
+<path data-movement="to-israel" class="travel-arrow" d="M335 85Q291 133 259 145Q195 157 153 217" aria-hidden="true" hidden/>
+<g data-point="aram"><text class="region-name" x="341" y="111">ARAM</text></g>
+<g data-point="damascus"><circle cx="364" cy="62" r="5" class="map-pin"/><text x="352" y="67" text-anchor="end">Damascus</text></g>
+<g data-point="samaria"><circle cx="145" cy="232" r="5" class="map-pin"/><text x="158" y="237">Samaria</text><text class="map-person" data-person-at="samaria" x="158" y="256" hidden></text></g>
+</svg>
+<p class="muted map-caption">Dashed arrow · general direction from Aram to Israel<br>The exact place Naaman washed in the Jordan stays open.</p>
+<p data-point="road" class="unplaced" hidden><strong>Gehazi and Naaman meet on the road</strong> · Location open</p>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="other">Aram (Syria)</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Sources and translation notes</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI05.htm">The people and places named in 2 Kings 5</a></li>
+<li><a href="https://search.biblegateway.com/resources/encyclopedia-of-the-bible/Pharpar">Abanah and Pharpar, the rivers Naaman names</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=2+Kings+5&amp;version=NET">Translation note on “leprosy” in 2 Kings 5:1</a>. The Hebrew term can refer to different skin conditions.</li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Who does Naaman listen to?</h2>
+<p>The Israelite girl tells Naaman’s wife about Elisha. Later, Naaman’s servants speak up when he is angry. Look at what each says and what Naaman does afterward.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=Luke+4%3A24-27&amp;version=WEB">Jesus recalls Naaman in Luke 4:24–27</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Elisha_The_Widow_and_the_Woman_of_Shunem.html">Previous chapter · Elisha, the Widow, and the Woman of Shunem</a>
+<a rel="next" href="Considering_Christ_Elisha_at_Dothan_and_Samaria.html">Next chapter · Elisha at Dothan and Samaria</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+6&amp;version=WEB">Next reading · Elisha and the army of Aram (2 Kings 6)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "the-girl-speaks",
+    "passage": "2 Kings 5:1–4",
+    "title": "An Israelite girl points Naaman toward Elisha",
+    "text": "Naaman commands the army of Aram. Kings says Yahweh had given Aram victory through him. An Israelite girl taken captive in a raid serves Naaman’s wife. She tells her that the prophet in Samaria could heal Naaman’s skin disease.",
+    "places": [
+      "aram",
+      "samaria"
+    ],
+    "note": "The girl names Samaria. Kings leaves her hometown and the location of Naaman’s household open.",
+    "people": {},
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "the-letter-to-israel",
+    "passage": "2 Kings 5:5–8",
+    "title": "A letter reaches the king of Israel",
+    "text": "Aram’s king gives Naaman a letter for Israel’s king. Naaman takes silver, gold, and clothing. Israel’s king fears the letter is meant to start a quarrel. Elisha asks the king to send Naaman to him so Naaman will know there is a prophet in Israel.",
+    "places": [
+      "aram",
+      "samaria"
+    ],
+    "note": "The arrow shows the general direction from Aram to Samaria. The roads and starting city stay open.",
+    "people": {
+      "samaria": "Naaman"
+    },
+    "movement": "to-israel",
+    "comparison": null
+  },
+  {
+    "id": "at-elishas-door",
+    "passage": "2 Kings 5:9–12",
+    "title": "Naaman hears that he must wash in the Jordan",
+    "text": "Naaman arrives with horses and chariots. Elisha sends a messenger with word to wash seven times in the Jordan. Naaman expects Elisha to come out and call on Yahweh. Angry, he names the rivers of Damascus, Abanah and Pharpar, and turns away.",
+    "places": [
+      "samaria",
+      "jordan",
+      "damascus"
+    ],
+    "note": "The girl had named Samaria. The precise house site stays open. Damascus appears in Naaman’s comparison.",
+    "people": {
+      "samaria": "Elisha, Naaman"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "naaman-goes-to-the-jordan",
+    "passage": "2 Kings 5:13–14",
+    "title": "Naaman listens to his servants",
+    "text": "Naaman’s servants ask him to consider whether he would have done something difficult if the prophet had asked it. Naaman goes down to the Jordan and dips seven times, as Elisha told him. His skin is restored.",
+    "places": [
+      "jordan"
+    ],
+    "note": "Kings names the Jordan River and leaves the place along the river open.",
+    "people": {},
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "naaman-returns-to-elisha",
+    "passage": "2 Kings 5:15–16",
+    "title": "Naaman returns and Elisha refuses the gift",
+    "text": "Naaman returns to Elisha with everyone who came with him. He tells Elisha he now knows there is no God in all the earth except in Israel. He urges Elisha to take a gift, but Elisha refuses.",
+    "places": [
+      "samaria"
+    ],
+    "note": "Naaman returns to the prophet. The road from the Jordan stays open.",
+    "people": {
+      "samaria": "Naaman, Elisha"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "naaman-asks-and-leaves",
+    "passage": "2 Kings 5:17–19",
+    "title": "Naaman asks for earth and leaves in peace",
+    "text": "Naaman asks to take two mule loads of earth. He says he will offer sacrifices only to Yahweh. He asks Yahweh to pardon him when his duty to the king takes him into Rimmon’s temple and he bows there while the king leans on him. Elisha tells him to go in peace.",
+    "places": [
+      "samaria",
+      "aram"
+    ],
+    "note": "Naaman sets out from Elisha. The chapter leaves the temple’s precise site open.",
+    "people": {
+      "samaria": "Naaman, Elisha"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "gehazi-runs-after-naaman",
+    "passage": "2 Kings 5:20–24",
+    "title": "Gehazi runs after Naaman",
+    "text": "Gehazi falsely says that Elisha sent him to ask for silver and clothes for two men from a group of prophets. Naaman gives him two bags of silver and two sets of clothes. Gehazi puts them away in the house.",
+    "places": [
+      "road"
+    ],
+    "note": "The conversation happens after Naaman leaves Elisha. The road and meeting place stay open.",
+    "people": {},
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "gehazi-answers-elisha",
+    "passage": "2 Kings 5:25–27",
+    "title": "Gehazi stands before Elisha",
+    "text": "When Elisha asks where he has been, Gehazi says he went nowhere. Elisha says he knows what happened. He tells Gehazi that Naaman’s disease will cling to him and his family. Gehazi leaves with his skin white as snow.",
+    "places": [
+      "samaria"
+    ],
+    "note": "The account returns to Elisha’s household. Its precise site stays open.",
+    "people": {
+      "samaria": "Elisha, Gehazi"
+    },
+    "movement": null,
+    "comparison": null
+  }
+];
+
+const placeInfo = {
+  "aram": [
+    "Aram (region)",
+    "Called Syria in the WEB. The chapter names its king by title and identifies Naaman as his army commander."
+  ],
+  "damascus": [
+    "Damascus",
+    "Naaman names Abanah and Pharpar as rivers of Damascus. The Barada and Awaj are commonly proposed identifications."
+  ],
+  "samaria": [
+    "Samaria",
+    "The capital of Israel and the place where the captive girl says Naaman will find the prophet. Kings does not give the exact site of Elisha’s house."
+  ],
+  "jordan": [
+    "Jordan River",
+    "Naaman washes seven times here. The highlighted river shows the setting. The exact place along it stays open."
+  ],
+  "road": [
+    "Road from Elisha’s house",
+    "Gehazi catches up with Naaman after he has gone a little way. Kings leaves the road and the meeting place unnamed."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {Naaman: 'other', Elisha: 'israel', Gehazi: 'israel'};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.dataset.point === 'road') point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-naaman-and-elisha-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

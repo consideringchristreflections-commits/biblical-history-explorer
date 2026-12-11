@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Kings Against Moab | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.approx-pin{fill:none;stroke:#777466;stroke-width:2;stroke-dasharray:3 3}
+.scene-place .approx-pin{stroke:#833c2a}
+.selected-place .approx-pin{stroke:#124e43;stroke-width:3}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 7px}
+.reigns .panel{padding:8px 11px}
+.north-reign{border-left:4px solid var(--israel)}
+.south-reign{border-left:4px solid var(--judah)}
+.scene-map .map-kingdom,.scene-map .region-name{fill:var(--realm-color);font-size:15px;letter-spacing:1px}
+.scene-map .region-name{fill:var(--other)}
+.scene-map .scene-place .region-name{fill:#833c2a}
+.scene-map .selected-place .region-name{fill:#124e43;text-decoration:underline}
+.unplaced{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.unplaced p{margin:.12em 0}
+.unplaced p span{color:var(--realm-color);font-weight:700}
+.unplaced.selected-place{border-color:#1b5b50;background:#e0ece7}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Three Kings Against Moab</h1>
+<div class="reigns" aria-label="Approximate reigns">
+<div class="panel north-reign"><strong>Israel · North</strong><br>Jehoram (Joram) · c. 852–841 BC</div>
+<div class="panel south-reign"><strong>Judah · South</strong><br>Jehoshaphat · c. 873/872–848 BC</div>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · Jehoshaphat’s range includes his early overlap with Asa. The year of the campaign stays open.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 3:1–3</p>
+<h2 id="scene-title">Jehoram rules in Samaria</h2>
+<p id="scene-text">Jehoram, also called Joram, is Ahab’s son and the king of Israel. Kings counts twelve years for his reign. He removes the pillar of Baal that his father made, yet continues in the sins of Jeroboam.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+3%3A1-3&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 460 350" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Israel, Judah, Edom, and Moab</title>
+<desc id="map-description">North is up. Samaria is north of Jerusalem. Moab and Kir Hareseth lie east of the Dead Sea, with Edom farther south. Arrows in the travel scene indicate a general southern approach.</desc>
+<defs>
+<marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker>
+</defs>
+<rect width="460" height="350" rx="9" fill="#f3ead5"/>
+<path d="M0 0H111Q96 65 69 112Q46 165 30 222L10 285H0Z" fill="#cfe4e9"/>
+<path d="M265 0Q257 32 265 70T263 133" class="map-river"/>
+<path d="M254 130Q272 124 278 147L280 173Q275 183 281 200L280 213L266 226L257 216L256 186Q243 154 254 130Z" fill="#b9d8e1" stroke="#5c8490"/>
+<text x="8" y="33" class="map-water"><tspan x="8">Med.</tspan><tspan x="8" dy="18">Sea</tspan></text>
+<text x="275" y="99" class="map-water">Jordan</text>
+<text x="265" y="244" text-anchor="middle" class="map-water">Dead Sea</text>
+<text x="411" y="31" class="map-north">N ↑</text>
+<text x="117" y="51" data-realm="israel" class="map-kingdom">ISRAEL</text>
+<text x="107" y="195" data-realm="judah" class="map-kingdom">JUDAH</text>
+<g aria-hidden="true">
+<path data-movement="south" class="travel-arrow" d="M167 175Q170 233 225 275" hidden/>
+<path data-movement="south" class="travel-arrow" d="M262 276Q301 275 318 249" hidden/>
+</g>
+<g data-point="samaria"><circle cx="186" cy="77" r="5" class="map-pin"/><text x="173" y="81" text-anchor="end">Samaria</text><text class="map-person" data-person-at="samaria" x="173" y="100" text-anchor="end" hidden></text></g>
+<g data-point="jerusalem"><circle cx="191" cy="130" r="5" class="map-pin"/><text x="178" y="135" text-anchor="end">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="178" y="154" text-anchor="end" hidden></text></g>
+<g data-point="moab"><text class="region-name" x="366" y="135" text-anchor="middle">MOAB</text><text class="map-person" data-person-at="moab" x="366" y="153" text-anchor="middle" hidden></text></g>
+<g data-point="kir"><circle cx="313" cy="207" r="5" class="map-pin"/><text x="325" y="211">Kir Hareseth</text><text class="map-person" data-person-at="kir" x="325" y="230" hidden></text></g>
+<g data-point="edom"><text class="region-name" x="280" y="307" text-anchor="middle">EDOM</text><text class="map-person" data-person-at="edom" x="280" y="326" text-anchor="middle" hidden></text></g>
+</svg>
+<p class="muted map-caption">Dashed arrows · general approach through Edom. Exact route open.</p>
+<div data-point="camp" class="unplaced" hidden>
+<strong>Camp and valley · Location open</strong>
+<p data-camp-people hidden><span data-realm="israel">Jehoram, Elisha</span> · <span data-realm="judah">Jehoshaphat</span> · <span data-realm="other">King of Edom</span></p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Moab and Edom</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Place sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI03.htm">The places and movements named in 2 Kings 3</a></li>
+<li><a href="https://www.openbible.info/geo/modern/mcbaccd/kerak">Kir Hareseth and its identification with Kerak</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Mesha’s own account</h2>
+<p>A stone inscription found at Dhiban records Mesha’s claim that he took back territory from Israel. In his account, Mesha credits the Moabite god Chemosh. The inscription gives us Mesha’s perspective on the wider conflict. The details of the campaign above come from Kings.</p>
+<p><a href="https://collections.louvre.fr/en/ark:/53355/cl010120339">See the Mesha Stele at the Louvre</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Elijah_and_Elisha_Cross_the_Jordan.html">Previous chapter · Elijah and Elisha Cross the Jordan</a>
+<a rel="next" href="Considering_Christ_Elisha_The_Widow_and_the_Woman_of_Shunem.html">Next chapter · Elisha, the Widow, and the Woman of Shunem</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+4&amp;version=WEB">Next reading · Elisha and the widow’s oil (2 Kings 4)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "jehoram-rules-in-samaria",
+    "passage": "2 Kings 3:1–3",
+    "title": "Jehoram rules in Samaria",
+    "text": "Jehoram, also called Joram, is Ahab’s son and the king of Israel. Kings counts twelve years for his reign. He removes the pillar of Baal that his father made, yet continues in the sins of Jeroboam.",
+    "comparison": "1 Kings 12:26–33",
+    "places": [
+      "samaria"
+    ],
+    "note": "Samaria is the northern capital. Jehoshaphat is still king in Judah.",
+    "people": {
+      "samaria": "Jehoram"
+    }
+  },
+  {
+    "id": "mesha-rebels",
+    "passage": "2 Kings 3:4–5",
+    "title": "Mesha of Moab rebels",
+    "text": "Mesha raises sheep and pays tribute to Israel in lambs and wool. After Ahab dies, Mesha rebels against Israel. This is the revolt mentioned at the start of 2 Kings.",
+    "comparison": "2 Kings 1:1",
+    "places": [
+      "samaria",
+      "moab"
+    ],
+    "note": "Moab lies east of the Dead Sea. The chapter begins with the relationship between Moab and Israel.",
+    "people": {
+      "moab": "Mesha"
+    }
+  },
+  {
+    "id": "three-kings-go-through-edom",
+    "passage": "2 Kings 3:6–10",
+    "title": "Three kings take the way through Edom",
+    "text": "Jehoram gathers Israel and asks Jehoshaphat of Judah for help. They are joined by the king of Edom. They take a roundabout route through the wilderness of Edom. After seven days, they have no water for the people or animals.",
+    "places": [
+      "samaria",
+      "jerusalem",
+      "edom"
+    ],
+    "movement": "south",
+    "note": "The arrows show the general approach from the south. Kings names the wilderness of Edom and leaves the exact route open.",
+    "people": {
+      "samaria": "Jehoram",
+      "jerusalem": "Jehoshaphat",
+      "edom": "King of Edom"
+    }
+  },
+  {
+    "id": "jehoshaphat-seeks-a-prophet",
+    "passage": "2 Kings 3:11–15",
+    "title": "Jehoshaphat asks for a prophet of Yahweh",
+    "text": "Jehoshaphat again asks whether there is a prophet of Yahweh. A servant points to Elisha, who served Elijah. All three kings go to him. Elisha says he will hear them out because of Jehoshaphat. When a musician plays, Yahweh’s hand comes upon Elisha.",
+    "comparison": "1 Kings 22:5–8",
+    "places": [
+      "edom",
+      "camp"
+    ],
+    "note": "This meeting is in the campaign setting. The place where the kings find Elisha stays open.",
+    "people": {}
+  },
+  {
+    "id": "water-comes-from-edom",
+    "passage": "2 Kings 3:16–20",
+    "title": "Water comes by the way of Edom",
+    "text": "Elisha says Yahweh will fill the valley with water and give Moab into their hands. In the morning, around the time of the offering, water comes from the direction of Edom.",
+    "places": [
+      "edom",
+      "camp"
+    ],
+    "note": "The direction of the water is named. The valley and camp stay open on the map.",
+    "people": {}
+  },
+  {
+    "id": "moab-mistakes-the-water",
+    "passage": "2 Kings 3:21–24",
+    "title": "Moab sees what looks like blood",
+    "text": "The morning sun shines on the water. The Moabites think the kings have fought each other and that they are seeing blood. They go to plunder the camp. Israel rises against them and pushes into Moab.",
+    "places": [
+      "moab",
+      "camp"
+    ],
+    "note": "Kings mentions Moab’s border and Israel’s camp. Their exact locations in this scene stay open.",
+    "people": {}
+  },
+  {
+    "id": "kir-hareseth",
+    "passage": "2 Kings 3:25–26",
+    "title": "The fighting reaches Kir Hareseth",
+    "text": "The army ruins towns, fields, springs, and trees. The fighting reaches Kir Hareseth. Mesha tries unsuccessfully to break through to the king of Edom.",
+    "places": [
+      "moab",
+      "kir"
+    ],
+    "note": "Kir Hareseth is commonly identified with modern Kerak, east of the Dead Sea.",
+    "people": {
+      "kir": "Mesha"
+    }
+  },
+  {
+    "id": "israel-withdraws",
+    "passage": "2 Kings 3:27",
+    "title": "Israel withdraws from Moab",
+    "text": "Mesha offers his eldest son, the heir to his throne, as a burnt offering on the wall. Kings says there was great wrath against Israel. The army withdraws and returns to its own land.",
+    "places": [
+      "moab",
+      "kir"
+    ],
+    "note": "The chapter ends with Israel’s withdrawal. It leaves both the return route and the source of the wrath open.",
+    "people": {
+      "kir": "Mesha"
+    }
+  }
+];
+
+const placeInfo = {
+  "samaria": [
+    "Samaria",
+    "Jehoram’s capital and the place from which he sets out to gather Israel."
+  ],
+  "jerusalem": [
+    "Jerusalem",
+    "Jehoshaphat’s capital in Judah. This chapter gives no rendezvous point for the armies."
+  ],
+  "moab": [
+    "Moab",
+    "Mesha’s kingdom, east of the Dead Sea. Its name is shown as a region."
+  ],
+  "edom": [
+    "Edom",
+    "The three kings take the wilderness way of Edom, south of Moab. The Edomite king is unnamed in this chapter."
+  ],
+  "camp": [
+    "Camp and valley",
+    "The chapter gives no named location for the camp, the meeting with Elisha, or the valley that fills with water."
+  ],
+  "kir": [
+    "Kir Hareseth",
+    "A Moabite city commonly identified with modern Kerak. The account names the city and describes the fighting there."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Jehoram: 'israel', Jehoshaphat: 'judah', Mesha: 'other', 'King of Edom': 'other'
+};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  document.querySelector('[data-camp-people]').hidden = scene.id !== 'jehoshaphat-seeks-a-prophet';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.dataset.point === 'camp') point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-three-kings-against-moab-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

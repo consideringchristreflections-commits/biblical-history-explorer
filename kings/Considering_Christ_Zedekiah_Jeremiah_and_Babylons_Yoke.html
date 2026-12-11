@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zedekiah, Jeremiah, and Babylon’s Yoke | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+[data-realm="babylon"]{--realm-color:#7b3d53}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.reigns p{flex:1 1 160px;background:var(--paper);border-left:4px solid var(--judah);margin:0;padding:7px 9px}
+.region-wash{fill:#d4a657;fill-opacity:.24;stroke:#9b7b4b;stroke-dasharray:4 3}
+.scene-place .region-wash{fill-opacity:.44}
+.selected-place .region-wash{stroke:#124e43;stroke-width:2}
+.milestones dt{font-weight:750}
+.milestones dd{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Zedekiah, Jeremiah, and Babylon’s Yoke</h1>
+<p class="era">Jeremiah 27–28 · Jerusalem under Zedekiah</p>
+<div class="reigns" aria-label="Chronology">
+<p><strong>597 BC</strong> · Nebuchadnezzar installs Zedekiah in Jerusalem.</p>
+<p><strong>Zedekiah’s fourth year · c. 594/593 BC</strong> · Hananiah challenges Jeremiah at the Temple.</p>
+</div>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="era" id="scene-date">Early in Zedekiah’s reign · linked to his fourth year</p>
+<p class="passage" id="passage">Jeremiah 27:1–7</p>
+<h2 id="scene-title">Jeremiah sends a message through five delegations</h2>
+<p id="scene-text">Messengers from Edom, Moab, Ammon, Tyre, and Sidon come to Jerusalem to see Zedekiah. Yahweh tells Jeremiah to put a yoke on his neck and send the message through these messengers. Yahweh says he made the earth and has given these lands into the hand of Nebuchadnezzar for a time.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?version=WEB&amp;search=Jeremiah%2027%3A1-7">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 420 330" role="img" aria-labelledby="map-title map-description">
+<title id="map-title">Judah and the five lands that send envoys</title>
+<desc id="map-description">North is up. Sidon and Tyre are to the north on the Mediterranean coast. Ammon and Moab are east of Judah. Edom lies southeast.</desc>
+<rect width="420" height="330" rx="9" fill="#f3ead5"/>
+<path d="M0 0H159Q148 59 110 113Q72 164 54 222Q37 281 19 330H0Z" fill="#cfe4e9"/>
+<path d="M267 0Q255 58 260 108Q250 132 249 190L248 214" class="water-line"/>
+<ellipse cx="260" cy="95" rx="10" ry="15" class="sea-shape"/>
+<path d="M243 210Q252 203 257 224L260 250L252 275L242 253Z" class="sea-shape"/>
+<text x="15" y="100" class="water-label"><tspan x="15">Med.</tspan><tspan x="15" dy="17">Sea</tspan></text>
+<text x="267" y="240" class="water-label">Dead Sea</text>
+<text x="375" y="25">N ↑</text>
+<g data-point="sidon"><circle cx="154" cy="37" r="5" class="city-pin"/><text x="170" y="43">Sidon</text></g>
+<g data-point="tyre"><circle cx="142" cy="69" r="5" class="city-pin"/><text x="158" y="74">Tyre</text></g>
+<g data-point="gibeon"><circle cx="194" cy="191" r="5" class="city-pin"/><text x="181" y="188" text-anchor="end">Gibeon</text></g>
+<g data-point="jerusalem"><circle cx="201" cy="214" r="5" class="city-pin"/><text x="186" y="219" text-anchor="end">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="184" y="239" text-anchor="end" hidden></text></g>
+<g data-point="ammon"><ellipse cx="310" cy="174" rx="30" ry="18" class="region-wash"/><text x="344" y="177">Ammon</text></g>
+<g data-point="moab"><ellipse cx="329" cy="253" rx="28" ry="14" class="region-wash"/><text x="364" y="258">Moab</text></g>
+<g data-point="edom"><ellipse cx="283" cy="300" rx="34" ry="17" class="region-wash"/><text x="323" y="306">Edom</text></g>
+</svg>
+<p class="muted map-caption">The map shows approximate positions. Shading marks general areas.</p>
+<div class="local-places" aria-label="Places beyond the map markers">
+<p data-point="temple" hidden><strong>Yahweh’s house</strong> · Temple in Jerusalem</p>
+<p data-point="babylon" hidden><strong>Babylon</strong> · Nebuchadnezzar’s capital, farther east</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">Judah</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and date sources</summary>
+<ul>
+<li><a href="https://ebible.org/eng-web/JER27.htm">Jeremiah 27 · The yoke and the five delegations</a></li>
+<li><a href="https://ebible.org/eng-web/JER28.htm">Jeremiah 28 · Hananiah’s challenge</a></li>
+<li><a href="https://www.bible.com/bible/107/JER.27.NET">NET Bible notes on Jeremiah 27:1 and the date</a></li>
+</ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">What each prophet says</h2>
+<dl class="milestones">
+<dt>Jeremiah</dt><dd>Serve Babylon and live. What remains in the Temple will go to Babylon and stay there until Yahweh restores it.</dd>
+<dt>Hananiah</dt><dd>Babylon’s hold will be broken within two years. Jehoiachin, the exiles, and the vessels will come back.</dd>
+</dl>
+<details><summary>Why do translations name different kings in Jeremiah 27:1?</summary>
+<p>Most Hebrew manuscripts name Jehoiakim in the opening verse, and the World English Bible follows that reading. Some manuscripts and translations read Zedekiah. Verses 3 and 12 address Zedekiah, and chapter 28 dates the Temple exchange to his fourth year. Those details anchor this entry in Zedekiah’s reign.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=Jeremiah+27%3A1-3%3B+Jeremiah+27%3A12%3B+Jeremiah+28%3A1&amp;version=WEB%3BNABRE">Compare the readings</a></p>
+</details>
+<details><summary>What does the yoke show?</summary>
+<p>A yoke is a bar used to harness animals for work. Here it pictures serving a foreign ruler. Jeremiah wears the wooden yoke in public. The iron yoke comes in Yahweh’s message after Hananiah breaks the wood.</p>
+</details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Jehoiachin_and_the_Exile_of_597_BC.html">Previous chapter · Jehoiachin and the Exile of 597 BC</a>
+<a rel="next" href="Considering_Christ_Zedekiahs_Revolt_and_the_Siege_of_Jerusalem.html">Next chapter · Zedekiah’s Revolt and the Siege of Jerusalem</a>
+<a href="https://www.biblegateway.com/passage/?search=Ezekiel+17%3A11-21%3B+Jeremiah+37%3A1-10%3B+2+Kings+25%3A1-4&amp;version=WEB">Next reading · Zedekiah’s revolt, Egypt, and the siege</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "envoys-in-jerusalem",
+    "date": "Early in Zedekiah’s reign · linked to his fourth year",
+    "passage": "Jeremiah 27:1–7",
+    "title": "Jeremiah sends a message through five delegations",
+    "text": "Messengers from Edom, Moab, Ammon, Tyre, and Sidon come to Jerusalem to see Zedekiah. Yahweh tells Jeremiah to put a yoke on his neck and send the message through these messengers. Yahweh says he made the earth and has given these lands into the hand of Nebuchadnezzar for a time.",
+    "places": [
+      "jerusalem",
+      "edom",
+      "moab",
+      "ammon",
+      "tyre",
+      "sidon"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah, Zedekiah"
+    },
+    "note": "Tyre and Sidon are on the coast to the north. Edom, Moab, and Ammon are east or southeast of Jerusalem.",
+    "comparison": ""
+  },
+  {
+    "id": "serve-and-live",
+    "date": "Early in Zedekiah’s reign",
+    "passage": "Jeremiah 27:8–15",
+    "title": "Jeremiah tells Zedekiah to serve Babylon and live",
+    "text": "Jeremiah warns the nations that resisting Babylon will bring war, hunger, and disease. Yahweh says those who submit can live and work in their land. Jeremiah gives Zedekiah the same warning and urges him to serve Babylon so that he and his people may live.",
+    "places": [
+      "jerusalem",
+      "babylon"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah, Zedekiah"
+    },
+    "note": "Jeremiah speaks to Judah’s king in Jerusalem. Nebuchadnezzar rules from Babylon, far to the east.",
+    "comparison": ""
+  },
+  {
+    "id": "vessels-remain",
+    "date": "Early in Zedekiah’s reign",
+    "passage": "Jeremiah 27:16–22",
+    "title": "The Temple vessels are at the center of the warning",
+    "text": "Jeremiah tells the priests and people that prophets are promising a quick return of the vessels already taken to Babylon. He challenges those prophets to plead for what still remains in Jerusalem. Yahweh says the remaining vessels will go to Babylon and stay there until he brings them back.",
+    "places": [
+      "jerusalem",
+      "temple",
+      "babylon"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah"
+    },
+    "note": "The chapter distinguishes the articles already in Babylon from those still in Jerusalem.",
+    "comparison": "2 Kings 24:13–16"
+  },
+  {
+    "id": "hananiah-promises-return",
+    "date": "Zedekiah’s fourth year · fifth month · c. 594/593 BC",
+    "passage": "Jeremiah 28:1–4",
+    "title": "Hananiah promises a return within two years",
+    "text": "Hananiah son of Azzur, a prophet from Gibeon, speaks before the priests and people at the Temple. He claims Yahweh has broken Babylon’s yoke. He promises that the Temple vessels, Jehoiachin, and the exiles will return within two years.",
+    "places": [
+      "gibeon",
+      "jerusalem",
+      "temple",
+      "babylon"
+    ],
+    "people": {
+      "jerusalem": "Hananiah, Jeremiah"
+    },
+    "note": "Gibeon is Hananiah’s hometown. He gives his message at the Temple in Jerusalem.",
+    "comparison": ""
+  },
+  {
+    "id": "how-peace-is-tested",
+    "date": "Zedekiah’s fourth year · fifth month",
+    "passage": "Jeremiah 28:5–9",
+    "title": "Jeremiah says how the promise of peace can be tested",
+    "text": "Jeremiah says he would welcome the return of the vessels and the people. He reminds the assembly that earlier prophets warned nations of war and disaster. A prophet who announces peace is recognized as one Yahweh sent when the promised peace comes to pass.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah, Hananiah"
+    },
+    "note": "Jeremiah answers Hananiah in front of the priests and the people at the Temple.",
+    "comparison": ""
+  },
+  {
+    "id": "wooden-yoke-broken",
+    "date": "Zedekiah’s fourth year · fifth month",
+    "passage": "Jeremiah 28:10–11",
+    "title": "Hananiah breaks the wooden yoke",
+    "text": "Hananiah removes the yoke from Jeremiah’s neck and breaks it in front of the people. He says Yahweh will break Babylon’s hold on the nations just as he has broken the yoke. Jeremiah goes on his way.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "people": {
+      "jerusalem": "Hananiah, Jeremiah"
+    },
+    "note": "Hananiah makes his claim visible to the people gathered at the Temple.",
+    "comparison": ""
+  },
+  {
+    "id": "iron-yoke",
+    "date": "After the breaking of the wooden yoke",
+    "passage": "Jeremiah 28:12–16",
+    "title": "Yahweh answers with a yoke of iron",
+    "text": "Yahweh gives Jeremiah a word for Hananiah. The wooden yoke has been replaced by a yoke of iron. The nations will serve Nebuchadnezzar. Jeremiah tells Hananiah that Yahweh did not send him, that he has led the people to trust a lie, and that he will die that year.",
+    "places": [
+      "jerusalem",
+      "babylon"
+    ],
+    "people": {},
+    "note": "Jerusalem and Babylon locate the wider dispute. The passage leaves the place of this later exchange open.",
+    "comparison": ""
+  },
+  {
+    "id": "hananiah-dies",
+    "date": "Zedekiah’s fourth year · seventh month",
+    "passage": "Jeremiah 28:17",
+    "title": "Hananiah dies that same year",
+    "text": "Jeremiah records that Hananiah dies in the seventh month of the same year. Hananiah had spoken publicly at the Temple in the fifth month.",
+    "places": [
+      "jerusalem"
+    ],
+    "people": {},
+    "note": "The account dates Hananiah’s death and leaves its place open. Jerusalem marks the setting of the public exchange earlier that year.",
+    "comparison": "Jeremiah 28:1–4"
+  }
+];
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "Judah’s capital. Five delegations come here to Zedekiah."
+  ],
+  "edom": [
+    "Edom",
+    "Land southeast of Judah, south of Moab. Edom sends a messenger to Jerusalem."
+  ],
+  "moab": [
+    "Moab",
+    "Land east of the Dead Sea. Moab sends a messenger to Jerusalem."
+  ],
+  "ammon": [
+    "Ammon",
+    "Land east of the Jordan, generally north of Moab. Ammon sends a messenger to Jerusalem."
+  ],
+  "tyre": [
+    "Tyre",
+    "Phoenician coastal city north of Judah and south of Sidon."
+  ],
+  "sidon": [
+    "Sidon",
+    "Phoenician coastal city north of Tyre."
+  ],
+  "gibeon": [
+    "Gibeon",
+    "Hananiah’s hometown, northwest of Jerusalem. His public challenge takes place in Jerusalem."
+  ],
+  "temple": [
+    "Yahweh’s house",
+    "Jeremiah and Hananiah speak before the priests and people here."
+  ],
+  "babylon": [
+    "Babylon",
+    "Nebuchadnezzar’s capital far to the east of this map. It is also the place to which Jehoiachin and many others were deported."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Jeremiah: 'judah', Zedekiah: 'judah', Hananiah: 'judah'
+};
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-zedekiah-jeremiah-and-babylons-yoke-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-date').textContent = scene.date;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

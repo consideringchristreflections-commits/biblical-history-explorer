@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zedekiah’s Revolt and the Siege of Jerusalem | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+[data-realm="babylon"]{--realm-color:#7b3d53}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.reigns p{flex:1 1 160px;background:var(--paper);border-left:4px solid var(--judah);margin:0;padding:7px 9px}
+.region-wash{fill:#d4a657;fill-opacity:.24;stroke:#9b7b4b;stroke-dasharray:4 3}
+.scene-place .region-wash{fill-opacity:.44}
+.selected-place .region-wash{stroke:#124e43;stroke-width:2}
+.milestones dt{font-weight:750}
+.milestones dd{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Zedekiah’s Revolt and the Siege of Jerusalem</h1>
+<p class="era">2 Kings 25:1–2 · Jeremiah 34, 37–38 · Ezekiel 17 and 24</p>
+<div class="reigns" aria-label="Siege chronology">
+<p><strong>Zedekiah’s ninth year</strong> · The siege begins, c. 588 BC.</p>
+<p><strong>During the siege</strong> · Egypt advances. Babylon withdraws for a time.</p>
+<p><strong>Zedekiah’s eleventh year</strong> · The siege ends with Jerusalem’s fall.</p>
+</div>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="era" id="scene-date">Before the siege</p>
+<p class="passage" id="passage">Ezekiel 17:11–21</p>
+<h2 id="scene-title">Zedekiah breaks his oath and appeals to Egypt</h2>
+<p id="scene-text">Nebuchadnezzar had installed Zedekiah and bound him by an oath. Zedekiah rebels and sends envoys to Egypt for horses and troops. Ezekiel says Yahweh holds Zedekiah to the oath and that Pharaoh’s army will fail to save him.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?version=WEB&amp;search=Ezekiel%2017%3A11-21">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" id="local-map" viewBox="0 0 420 305" role="img" aria-labelledby="local-title local-description">
+<title id="local-title">Jerusalem, the land of Benjamin, Azekah, and Lachish</title>
+<desc id="local-description">North is up. Benjamin is shown north of Jerusalem. Azekah and Lachish are southwest of Jerusalem. City settings are listed below.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M0 0H102Q85 69 60 118Q35 172 13 262L0 285Z" fill="#cfe4e9"/>
+<path d="M292 0Q285 40 298 86Q303 118 289 161" class="water-line"/>
+<path d="M281 155Q295 151 303 177L301 232L290 271L276 229Z" class="sea-shape"/>
+<text x="10" y="39" class="water-label"><tspan x="10">Med.</tspan><tspan x="10" dy="17">Sea</tspan></text>
+<text x="308" y="213" class="water-label">Dead Sea</text>
+<text x="375" y="25">N ↑</text>
+<g data-point="benjamin"><ellipse cx="226" cy="96" rx="35" ry="22" class="region-wash"/><text x="171" y="101" text-anchor="end">Benjamin</text></g>
+<g data-point="jerusalem"><circle cx="229" cy="156" r="5" class="city-pin"/><text x="243" y="157">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="238" y="177" hidden></text></g>
+<g data-point="azekah"><circle cx="158" cy="190" r="5" class="city-pin"/><text x="142" y="195" text-anchor="end">Azekah</text></g>
+<g data-point="lachish"><circle cx="125" cy="235" r="5" class="city-pin"/><text x="110" y="239" text-anchor="end">Lachish</text></g>
+</svg>
+<svg class="scene-map" id="regional-map" viewBox="0 0 420 305" role="img" aria-labelledby="regional-title regional-description" hidden>
+<title id="regional-title">Jerusalem between Egypt and Babylonia</title>
+<desc id="regional-description">North is up. Egypt is southwest of Judah, and Babylon is far to the east. Shading near Babylon indicates the general region of Ezekiel’s audience among the exiles.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M0 0H164Q160 52 123 92Q112 120 105 150Q100 175 64 201Q34 190 0 215Z" fill="#cfe4e9"/>
+<path d="M36 305Q34 253 44 224L39 202M44 224L59 202" class="water-line"/>
+<path d="M179 0Q184 28 176 57Q167 85 225 101Q273 122 305 161Q328 190 360 202L420 236" class="water-line"/>
+<text x="12" y="103" class="water-label"><tspan x="12">Mediterranean</tspan><tspan x="12" dy="17">Sea</tspan></text>
+<text x="261" y="117" class="water-label">Euphrates</text>
+<text x="375" y="25">N ↑</text>
+<g data-point="jerusalem"><circle cx="128" cy="175" r="5" class="city-pin"/><text x="141" y="176">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="142" y="196" hidden></text></g>
+<g data-point="egypt"><ellipse cx="69" cy="251" rx="40" ry="23" class="region-wash"/><text x="70" y="255">Egypt</text></g>
+<g data-point="babylon"><circle cx="331" cy="186" r="5" class="city-pin"/><text x="344" y="190">Babylon</text></g>
+<g data-point="exiles"><ellipse cx="348" cy="233" rx="37" ry="19" class="region-wash"/><text x="345" y="260" text-anchor="end">Exiles in Babylonia</text><text class="map-person" data-person-at="exiles" x="345" y="280" text-anchor="end" hidden></text></g>
+</svg>
+<p class="muted map-caption">Approximate locations and directions. Shading marks general areas.</p>
+<div class="local-places" aria-label="Settings within Jerusalem">
+<p data-point="gate" hidden><strong>Benjamin’s Gate</strong> · Where Jeremiah is arrested</p>
+<p data-point="prison" hidden><strong>Jonathan’s house</strong> · The first prison</p>
+<p data-point="guard" hidden><strong>Court of the guard</strong> · Jeremiah’s later confinement</p>
+<p data-point="cistern" hidden><strong>Cistern of Malchijah</strong> · Inside the court of the guard</p>
+<p data-point="temple" hidden><strong>Third entrance</strong> · At Yahweh’s house</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">Judah and the exiles</span><span data-realm="babylon">Babylon</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and map sources</summary>
+<ul>
+<li><a href="https://ebible.org/eng-web/2KI25.htm">2 Kings 25 · The siege and fall</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=Jeremiah+34%3B+Jeremiah+37-38&amp;version=WEB">Jeremiah 34 and 37–38 · The siege in Judah</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=Ezekiel+17%3B+Ezekiel+24&amp;version=WEB">Ezekiel 17 and 24 · The oath and the day the siege began</a></li>
+<li><a href="https://azekah.org/about-tel-azekah-2/">Tel Azekah excavation project</a></li>
+</ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Jeremiah and Ezekiel during the siege</h2>
+<dl class="milestones">
+<dt>Jerusalem</dt><dd>Jeremiah tells Zedekiah that Egypt’s help is temporary. He later urges him to surrender and spare the city.</dd>
+<dt>Babylonia</dt><dd>Ezekiel explains why Yahweh holds Zedekiah to his oath. He records the same siege date given in Kings.</dd>
+</dl>
+<details><summary>The covenant to free enslaved people</summary>
+<p>Jeremiah 34 says that leaders and people in Jerusalem agree to free their Hebrew slaves, then force them back into slavery. Yahweh condemns the reversal and says the Babylonian army that has withdrawn will return.</p>
+<p><a href="https://ebible.org/eng-web/JER34.htm">Read Jeremiah 34:8–22</a></p>
+</details>
+<details><summary>Jeremiah buys a field during the siege</summary>
+<p>In Zedekiah’s tenth year, Jeremiah buys a field at Anathoth while held in the court of the guard. The deed is preserved as a sign that houses, fields, and vineyards will again be bought in the land.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=Jeremiah+32%3A1-15&amp;version=WEB">Read Jeremiah 32:1–15</a></p>
+</details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Zedekiah_Jeremiah_and_Babylons_Yoke.html">Previous chapter · Zedekiah, Jeremiah, and Babylon’s Yoke</a>
+<a rel="next" href="Considering_Christ_The_Fall_of_Jerusalem.html">Next chapter · The Fall of Jerusalem</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+25%3A3-21%3B+Jeremiah+39%3A1-10&amp;version=WEB">Next reading · The fall of Jerusalem</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "zedekiah-breaks-oath",
+    "date": "Before the siege",
+    "passage": "Ezekiel 17:11–21",
+    "title": "Zedekiah breaks his oath and appeals to Egypt",
+    "text": "Nebuchadnezzar had installed Zedekiah and bound him by an oath. Zedekiah rebels and sends envoys to Egypt for horses and troops. Ezekiel says Yahweh holds Zedekiah to the oath and that Pharaoh’s army will fail to save him.",
+    "places": [
+      "jerusalem",
+      "egypt",
+      "babylon"
+    ],
+    "people": {
+      "jerusalem": "Zedekiah"
+    },
+    "note": "The appeal goes toward Egypt, southwest of Judah. Babylon is far to the east.",
+    "comparison": "2 Chronicles 36:11–13",
+    "regional": true
+  },
+  {
+    "id": "siege-begins",
+    "date": "Zedekiah’s ninth year · tenth month · tenth day",
+    "passage": "2 Kings 25:1–2",
+    "title": "Nebuchadnezzar lays siege to Jerusalem",
+    "text": "Nebuchadnezzar and his army camp around Jerusalem and build siege works. Kings gives the day the siege begins and says Jerusalem is besieged into Zedekiah’s eleventh year.",
+    "places": [
+      "jerusalem"
+    ],
+    "people": {
+      "jerusalem": "Zedekiah, Nebuchadnezzar"
+    },
+    "note": "Jerusalem is the target of the siege. The map marks the city.",
+    "comparison": "Jeremiah 52:4–5",
+    "regional": false
+  },
+  {
+    "id": "ezekiel-marks-the-day",
+    "date": "The day the siege starts",
+    "passage": "Ezekiel 24:1–14",
+    "title": "Ezekiel records the day in Babylonia",
+    "text": "Yahweh tells Ezekiel to write down the date because the king of Babylon has come against Jerusalem that very day. Ezekiel gives the exiles the image of a cooking pot over the fire and calls Jerusalem a city of bloodshed.",
+    "places": [
+      "jerusalem",
+      "exiles"
+    ],
+    "people": {
+      "exiles": "Ezekiel"
+    },
+    "note": "Kings sets the siege at Jerusalem. Ezekiel speaks among the exiles in Babylonia.",
+    "comparison": "2 Kings 25:1",
+    "regional": true
+  },
+  {
+    "id": "judahs-fortified-cities",
+    "date": "During the siege · exact date open",
+    "passage": "Jeremiah 34:1–7",
+    "title": "Jerusalem, Lachish, and Azekah are under attack",
+    "text": "Jeremiah names Lachish and Azekah as the fortified cities still holding out besides Jerusalem. He tells Zedekiah that Jerusalem will be burned and that the king will be taken to Babylon.",
+    "places": [
+      "jerusalem",
+      "lachish",
+      "azekah"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah, Zedekiah"
+    },
+    "note": "Azekah and Lachish lie southwest of Jerusalem. Lachish is farther south.",
+    "comparison": "",
+    "regional": false
+  },
+  {
+    "id": "egyptian-army-marches",
+    "date": "During the siege · temporary withdrawal",
+    "passage": "Jeremiah 37:3–10",
+    "title": "Egypt’s advance briefly lifts the siege",
+    "text": "Zedekiah asks Jeremiah to pray. When Pharaoh’s army marches out of Egypt, the Babylonians hear the news and withdraw from Jerusalem. Jeremiah tells Zedekiah that Egypt’s army will go home and the Babylonians will return, take the city, and burn it.",
+    "places": [
+      "jerusalem",
+      "egypt"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah, Zedekiah"
+    },
+    "note": "The account gives the direction of Egypt’s advance and leaves the route and the Babylonian army’s position during the pause open.",
+    "comparison": "Jeremiah 34:21–22",
+    "regional": true
+  },
+  {
+    "id": "jeremiah-is-arrested",
+    "date": "While the Babylonian army is away",
+    "passage": "Jeremiah 37:11–16",
+    "title": "Jeremiah is arrested at Benjamin’s Gate",
+    "text": "Jeremiah sets out for the land of Benjamin. At the gate Irijah accuses him of deserting to the Babylonians. Jeremiah denies it. Irijah takes him to the officials, who put him in the house of Jonathan the scribe, which is being used as a prison.",
+    "places": [
+      "jerusalem",
+      "benjamin",
+      "gate",
+      "prison"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah"
+    },
+    "note": "The gate and the prison are settings in Jerusalem. The intended destination within Benjamin is open.",
+    "comparison": "",
+    "regional": false
+  },
+  {
+    "id": "court-of-the-guard",
+    "date": "During the siege crisis · exact date open",
+    "passage": "Jeremiah 37:17–21",
+    "title": "The king moves Jeremiah to the court of the guard",
+    "text": "Zedekiah asks Jeremiah in private whether there is a word from Yahweh. Jeremiah says the king will be handed over to Babylon. At Jeremiah’s request, Zedekiah keeps him out of Jonathan’s prison. He is moved to the court of the guard and given bread while supplies last.",
+    "places": [
+      "jerusalem",
+      "prison",
+      "guard"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah, Zedekiah"
+    },
+    "note": "Jonathan’s house and the court of the guard are distinct places of confinement.",
+    "comparison": "",
+    "regional": false
+  },
+  {
+    "id": "ebed-melech-rescues-jeremiah",
+    "date": "During the siege crisis · exact date open",
+    "passage": "Jeremiah 38:1–13",
+    "title": "Ebed-melech pulls Jeremiah from the cistern",
+    "text": "Officials accuse Jeremiah of weakening the people and lower him into a cistern with no water, only mud. Ebed-melech, a Cushite in the king’s household, appeals to Zedekiah. With the king’s permission he brings men to lift Jeremiah out, and Jeremiah stays in the court of the guard.",
+    "places": [
+      "jerusalem",
+      "gate",
+      "guard",
+      "cistern"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah, Ebed-melech"
+    },
+    "note": "Ebed-melech appeals to the king at Benjamin’s Gate. The cistern is inside the court of the guard.",
+    "comparison": "Jeremiah 39:15–18",
+    "regional": false
+  },
+  {
+    "id": "zedekiah-hears-the-choice",
+    "date": "Before Jerusalem falls · exact date open",
+    "passage": "Jeremiah 38:14–28",
+    "title": "Jeremiah urges Zedekiah to surrender",
+    "text": "At an entrance to the Temple, Jeremiah tells Zedekiah that surrender will save his life and spare the city from fire. Zedekiah says he fears what will happen if the Babylonians hand him over to Judeans who have already gone over to them. Jeremiah urges him to obey Yahweh. Jeremiah stays in the court of the guard until the city is taken.",
+    "places": [
+      "jerusalem",
+      "temple",
+      "guard"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah, Zedekiah"
+    },
+    "note": "The private conversation takes place at the third entrance to the Temple.",
+    "comparison": "2 Kings 25:2–4",
+    "regional": false
+  }
+];
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "Judah’s capital, where Zedekiah reigns and Jeremiah speaks during the siege."
+  ],
+  "egypt": [
+    "Egypt",
+    "Zedekiah appeals to Egypt. Pharaoh’s army later marches out, and the Babylonians lift the siege for a time."
+  ],
+  "babylon": [
+    "Babylon",
+    "Nebuchadnezzar’s capital and the city to which Jehoiachin was taken in 597 BC."
+  ],
+  "exiles": [
+    "Exiles in Babylonia",
+    "Ezekiel speaks in Babylonia. The shaded area is a general setting for the exiles, and the exact place of the oracle is open."
+  ],
+  "azekah": [
+    "Azekah",
+    "A fortified city in the low hills southwest of Jerusalem, north of Lachish."
+  ],
+  "lachish": [
+    "Lachish",
+    "A fortified city southwest of Jerusalem and south of Azekah."
+  ],
+  "benjamin": [
+    "Land of Benjamin",
+    "Jeremiah heads for this area north of Jerusalem. The account leaves the destination within Benjamin open."
+  ],
+  "gate": [
+    "Benjamin’s Gate",
+    "Irijah arrests Jeremiah here. Later Ebed-melech finds Zedekiah here."
+  ],
+  "prison": [
+    "Jonathan’s house",
+    "The house of Jonathan the scribe is used as a prison. Jeremiah is held there before the king moves him."
+  ],
+  "guard": [
+    "Court of the guard",
+    "Jeremiah is held here after leaving Jonathan’s prison. He remains here until Jerusalem is taken."
+  ],
+  "cistern": [
+    "Cistern of Malchijah",
+    "The cistern in the court of the guard where Jeremiah sinks into the mud."
+  ],
+  "temple": [
+    "Temple entrance",
+    "Jeremiah and the king speak privately at the third entrance to Yahweh’s house."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Zedekiah: 'judah', Jeremiah: 'judah', Ezekiel: 'judah',
+  'Ebed-melech': 'judah', Nebuchadnezzar: 'babylon'
+};
+
+function renderGeography(scene) {
+  get('local-map').toggleAttribute('hidden', scene.regional);
+  get('regional-map').toggleAttribute('hidden', !scene.regional);
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place && !point.closest('svg[hidden]'));
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-zedekiah-revolt-and-the-siege-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-date').textContent = scene.date;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

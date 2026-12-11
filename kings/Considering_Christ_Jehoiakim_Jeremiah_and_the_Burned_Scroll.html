@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jehoiakim, Jeremiah, and the Burned Scroll | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+[data-realm="babylon"]{--realm-color:#7b3d53}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.reigns p{flex:1 1 160px;background:var(--paper);border-left:4px solid var(--judah);margin:0;padding:7px 9px}
+.region-wash{fill:#d4a657;fill-opacity:.24;stroke:#9b7b4b;stroke-dasharray:4 3}
+.scene-place .region-wash{fill-opacity:.44}
+.selected-place .region-wash{stroke:#124e43;stroke-width:2}
+.milestones dt{font-weight:750}
+.milestones dd{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Jehoiakim, Jeremiah, and the Burned Scroll</h1>
+<p class="era">2 Kings 23–24 · Jeremiah 26, 36, and 46</p>
+<div class="reigns" aria-label="Approximate dates and regnal years">
+<p><strong>Jehoiakim’s reign</strong> · c. 609–598 BC</p>
+<p><strong>Fourth year</strong> · Egypt loses at Carchemish. Baruch writes the scroll.</p>
+<p><strong>Fifth year</strong> · Baruch reads the scroll. Jehoiakim burns it.</p>
+</div>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="era" id="scene-date">About 609 BC</p>
+<p class="passage" id="passage">2 Kings 23:33–37</p>
+<h2 id="scene-title">Pharaoh Necho appoints Jehoiakim</h2>
+<p id="scene-text">After Josiah’s death and Jehoahaz’s three-month reign, Pharaoh Necho makes Eliakim king and renames him Jehoiakim. Jehoiakim raises the silver and gold Pharaoh requires by taxing the people. He reigns in Jerusalem for eleven years.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?version=WEB&amp;search=2%20Kings%2023%3A33-37">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" id="local-map" viewBox="0 0 420 305" role="img" aria-labelledby="local-title local-description">
+<title id="local-title">Jerusalem and Shiloh</title>
+<desc id="local-description">North is up. Shiloh is north of Jerusalem. Settings within Jerusalem are listed below.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M0 0H75Q56 82 32 134L0 206Z" fill="#cfe4e9"/>
+<path d="M296 0Q282 40 290 72Q298 109 287 152L288 184" class="water-line"/>
+<path d="M281 177Q296 172 302 192L301 247L289 273L277 244Z" class="sea-shape"/>
+<text x="12" y="30" class="water-label"><tspan x="12">Med.</tspan><tspan x="12" dy="17">Sea</tspan></text>
+<text x="312" y="229" class="water-label">Dead Sea</text>
+<text x="375" y="25">N ↑</text>
+<g data-point="shiloh"><circle cx="216" cy="82" r="5" class="city-pin"/><text x="231" y="87">Shiloh</text></g>
+<g data-point="jerusalem"><circle cx="186" cy="185" r="5" class="city-pin"/><text x="170" y="189" text-anchor="end">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="171" y="210" text-anchor="end" hidden></text></g>
+</svg>
+<svg class="scene-map" id="regional-map" viewBox="0 0 420 305" role="img" aria-labelledby="regional-title regional-description" hidden>
+<title id="regional-title">Egypt, Jerusalem, Carchemish, and Babylon</title>
+<desc id="regional-description">North is up. Carchemish is north of Jerusalem on the Euphrates, Babylon is far to the east, and Egypt is southwest.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M0 0H168Q168 50 141 85Q128 112 122 147Q118 182 89 207Q61 193 0 216Z" fill="#cfe4e9"/>
+<path d="M37 305Q33 270 49 231L43 204M49 231L62 204" class="water-line"/>
+<path d="M195 0Q200 35 198 58Q181 83 228 100Q260 105 282 127Q306 151 331 171Q363 201 382 212" class="water-line"/>
+<text x="12" y="112" class="water-label"><tspan x="12">Mediterranean</tspan><tspan x="12" dy="17">Sea</tspan></text>
+<text x="307" y="136" class="water-label">Euphrates</text>
+<text x="375" y="25">N ↑</text>
+<g data-point="carchemish"><circle cx="198" cy="58" r="5" class="city-pin"/><text x="213" y="61">Carchemish</text><text class="map-person" data-person-at="carchemish" x="213" y="81" hidden></text></g>
+<g data-point="babylon"><circle cx="336" cy="179" r="5" class="city-pin"/><text x="323" y="201" text-anchor="end">Babylon</text></g>
+<g data-point="jerusalem"><circle cx="143" cy="194" r="5" class="city-pin"/><text x="156" y="200">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="156" y="220" hidden></text></g>
+<g data-point="egypt"><path d="M12 244Q56 229 106 243L113 296H12Z" class="region-wash"/><text x="53" y="265">Egypt</text><text class="map-person" data-person-at="egypt" x="53" y="285" hidden></text></g>
+</svg>
+<p class="muted map-caption">Approximate locations and directions.</p>
+<div class="local-places" aria-label="Settings in Jerusalem">
+<p data-point="temple" hidden><strong>Yahweh’s house</strong> · The Temple and its New Gate</p>
+<p data-point="palace" hidden><strong>King’s house</strong> · The officials and the scribe’s room</p>
+<p data-point="winter" hidden><strong>Winter house</strong> · Where Jehoiakim hears and burns the scroll</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">Judah</span><span data-realm="other">Egypt</span><span data-realm="babylon">Babylon</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and history sources</summary>
+<ul>
+<li><a href="https://ebible.org/eng-web/2KI24.htm">2 Kings 24 · Babylon and Judah</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=Jeremiah+26&amp;version=WEB">Jeremiah 26 · The Temple warning</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=Jeremiah+36&amp;version=WEB">Jeremiah 36 · The scroll</a></li>
+<li><a href="https://classic.biblegateway.com/verse/en/Jeremiah%2046%3A2">Jeremiah 46:2 · Carchemish</a></li>
+<li><a href="https://www.caeno.org/pdf/Wiseman_Chronicles.pdf">D. J. Wiseman’s edition of the Babylonian Chronicle</a></li>
+</ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Jeremiah’s words reach two kings’ reigns</h2>
+<dl class="milestones">
+<dt>Josiah’s 13th year</dt><dd>Yahweh’s word first comes to Jeremiah.</dd>
+<dt>Josiah’s 18th year</dt><dd>Hilkiah finds the book of the law. Josiah tears his clothes when he hears it.</dd>
+<dt>Jehoiakim’s 4th and 5th years</dt><dd>Baruch records Jeremiah’s words going back to Josiah’s days. When Jehoiakim hears the scroll, he burns it. Jeremiah 36:24 says he and his servants do not tear their clothes.</dd>
+</dl>
+<p><a href="https://www.biblegateway.com/passage/?search=Jeremiah+1%3A1-3%3B+2+Kings+22%3A3-13%3B+Jeremiah+36%3A1-4&amp;version=WEB">Read the passages together</a></p>
+<details><summary>Jeremiah’s charge about unpaid workers</summary>
+<p>Jeremiah says Jehoiakim builds his palace using labor he fails to pay for. He remembers Josiah judging the cause of the poor and needy and connects that justice with knowing Yahweh. The oracle gives no exact year.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=Jeremiah+22%3A13-19&amp;version=WEB">Read Jeremiah 22:13–19</a></p>
+</details>
+<details><summary>Jehoiakim and Jehoiachin</summary>
+<p>Jehoiakim is the son of Josiah and reigns eleven years. Jehoiachin is the son who follows Jehoiakim and reigns for about three months.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Kings+23%3A36-37%3B+2+Kings+24%3A6-12&amp;version=WEB">Compare the two reigns</a></p>
+</details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Josiahs_Covenant_Passover_and_Megiddo.html">Previous chapter · Josiah’s Covenant, Passover, and Megiddo</a>
+<a rel="next" href="Considering_Christ_Jehoiachin_and_the_Exile_of_597_BC.html">Next chapter · Jehoiachin and the Exile of 597 BC</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+24%3A8-17%3B+Jeremiah+24&amp;version=WEB">Next reading · Jehoiachin and the exile of 597 BC</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "necho-appoints-jehoiakim",
+    "date": "About 609 BC",
+    "passage": "2 Kings 23:33–37",
+    "title": "Pharaoh Necho appoints Jehoiakim",
+    "text": "After Josiah’s death and Jehoahaz’s three-month reign, Pharaoh Necho makes Eliakim king and renames him Jehoiakim. Jehoiakim raises the silver and gold Pharaoh requires by taxing the people. He reigns in Jerusalem for eleven years.",
+    "places": [
+      "jerusalem",
+      "egypt"
+    ],
+    "people": {
+      "jerusalem": "Jehoiakim",
+      "egypt": "Necho"
+    },
+    "note": "Jerusalem is Judah’s capital. Egypt is to the southwest.",
+    "comparison": "2 Chronicles 36:1–5",
+    "regional": true
+  },
+  {
+    "id": "jeremiah-warns-at-temple",
+    "date": "Early in Jehoiakim’s reign",
+    "passage": "Jeremiah 26:1–9",
+    "title": "Jeremiah warns the worshipers at the Temple",
+    "text": "Yahweh sends Jeremiah to speak to the people gathering from the cities of Judah. If they turn from evil, Yahweh may relent. If they refuse to listen, the Temple will become like Shiloh. When Jeremiah finishes, the priests, prophets, and people seize him and call for his death.",
+    "places": [
+      "jerusalem",
+      "temple",
+      "shiloh"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah"
+    },
+    "note": "Jeremiah speaks in Jerusalem. Shiloh is the earlier sanctuary he names.",
+    "comparison": "Jeremiah 7:1–15",
+    "regional": false
+  },
+  {
+    "id": "officials-hear-jeremiah",
+    "date": "Early in Jehoiakim’s reign",
+    "passage": "Jeremiah 26:10–19",
+    "title": "The officials hear Jeremiah at the New Gate",
+    "text": "Judah’s officials come from the king’s house to the New Gate of the Temple. Jeremiah again calls the people to change their ways. The officials and people say he should live. Some elders recall how King Hezekiah listened to Micah and sought Yahweh when Jerusalem faced a similar warning.",
+    "places": [
+      "jerusalem",
+      "temple",
+      "palace"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah"
+    },
+    "note": "The officials move from the king’s house to the Temple.",
+    "comparison": "Micah 3:9–12",
+    "regional": false
+  },
+  {
+    "id": "uriah-flees-to-egypt",
+    "date": "During Jehoiakim’s reign · exact year open",
+    "passage": "Jeremiah 26:20–24",
+    "title": "Uriah flees to Egypt",
+    "text": "Uriah, a prophet from Kiriath Jearim, gives a warning like Jeremiah’s. He flees to Egypt when Jehoiakim seeks to kill him. Jehoiakim sends Elnathan and others to bring Uriah back, then kills him. The chapter closes by saying that Ahikam son of Shaphan protects Jeremiah.",
+    "places": [
+      "egypt",
+      "jerusalem"
+    ],
+    "people": {
+      "egypt": "Uriah",
+      "jerusalem": "Jehoiakim"
+    },
+    "note": "The passage names Egypt as Uriah’s refuge and leaves the route and place in Egypt open.",
+    "comparison": "2 Kings 22:11–14",
+    "regional": true
+  },
+  {
+    "id": "carchemish",
+    "date": "Jehoiakim’s 4th year · about 605 BC",
+    "passage": "Jeremiah 46:1–2",
+    "title": "Babylon defeats Egypt at Carchemish",
+    "text": "Nebuchadnezzar defeats Pharaoh Necho’s army at Carchemish, beside the Euphrates. The Babylonian Chronicle describes Nebuchadnezzar leading the army as crown prince. Jeremiah dates the battle to Jehoiakim’s fourth year, the same regnal year in which Jeremiah begins the scroll. The passages leave the order of those two events within that year open.",
+    "places": [
+      "carchemish",
+      "egypt",
+      "babylon"
+    ],
+    "people": {
+      "carchemish": "Nebuchadnezzar"
+    },
+    "note": "Carchemish lies far north of Judah on the Euphrates. The map shows relative locations and leaves the army’s route open.",
+    "comparison": "Jeremiah 25:1–11",
+    "regional": true
+  },
+  {
+    "id": "baruch-writes",
+    "date": "Jehoiakim’s 4th year",
+    "passage": "Jeremiah 36:1–8",
+    "title": "Baruch writes down Jeremiah’s words",
+    "text": "Yahweh tells Jeremiah to write the words he has spoken since Josiah’s days. If people hear and turn from evil, Yahweh may forgive them. Baruch writes as Jeremiah dictates. Jeremiah says he cannot go into the Temple and asks Baruch to read there on a fast day.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "people": {},
+    "note": "The Temple is the place chosen for the reading. Jeremiah 36 leaves the place where they wrote the scroll open.",
+    "comparison": "Jeremiah 45:1–5",
+    "regional": false
+  },
+  {
+    "id": "baruch-reads-at-temple",
+    "date": "Jehoiakim’s 5th year · ninth month",
+    "passage": "Jeremiah 36:9–13",
+    "title": "Baruch reads the scroll at the Temple",
+    "text": "When a fast is proclaimed, people come to Jerusalem from the cities of Judah. Baruch reads aloud from Gemariah’s room near the New Gate of the Temple. Micaiah hears him and goes down to the king’s house to tell the officials what he heard.",
+    "places": [
+      "jerusalem",
+      "temple",
+      "palace"
+    ],
+    "people": {
+      "jerusalem": "Baruch, Micaiah"
+    },
+    "note": "The message moves from the Temple to the king’s house through Micaiah’s report.",
+    "comparison": "Jeremiah 26:8–11",
+    "regional": false
+  },
+  {
+    "id": "officials-hear-the-scroll",
+    "date": "Jehoiakim’s 5th year · ninth month",
+    "passage": "Jeremiah 36:14–20",
+    "title": "The officials tell Baruch and Jeremiah to hide",
+    "text": "The officials ask Baruch to read the scroll to them. They are alarmed by what they hear. They tell Baruch and Jeremiah to hide, leave the scroll in the scribe’s room, and go to report its words to the king.",
+    "places": [
+      "jerusalem",
+      "palace"
+    ],
+    "people": {
+      "jerusalem": "Baruch"
+    },
+    "note": "The officials hear Baruch in the king’s house. The hiding place is left open.",
+    "comparison": "",
+    "regional": false
+  },
+  {
+    "id": "king-burns-the-scroll",
+    "date": "Jehoiakim’s 5th year · ninth month",
+    "passage": "Jeremiah 36:21–26",
+    "title": "Jehoiakim burns the scroll",
+    "text": "Jehudi reads the scroll aloud to Jehoiakim in the winter house. After every three or four columns, the king cuts off what has been read and throws it into the fire. Three officials urge him to stop. He burns the entire scroll and orders Jeremiah and Baruch arrested. Yahweh hides them.",
+    "places": [
+      "jerusalem",
+      "winter"
+    ],
+    "people": {
+      "jerusalem": "Jehoiakim, Jehudi"
+    },
+    "note": "The king hears the scroll in his winter house. The map marks Jerusalem, with the winter house listed below.",
+    "comparison": "2 Kings 22:8–13",
+    "regional": false
+  },
+  {
+    "id": "second-scroll",
+    "date": "After the burning",
+    "passage": "Jeremiah 36:27–32",
+    "title": "Jeremiah and Baruch write another scroll",
+    "text": "Yahweh tells Jeremiah to take another scroll and write the words that Jehoiakim burned. Jeremiah dictates them, Baruch writes, and many similar words are added.",
+    "places": [
+      "jerusalem"
+    ],
+    "people": {},
+    "note": "The events center on Jerusalem. The passage leaves the place where the second scroll was written open.",
+    "comparison": "",
+    "regional": false
+  },
+  {
+    "id": "jehoiakim-rebels",
+    "date": "Late in Jehoiakim’s reign",
+    "passage": "2 Kings 24:1–7",
+    "title": "Jehoiakim rebels against Babylon",
+    "text": "Jehoiakim serves Nebuchadnezzar for three years and then rebels. Kings records raiding bands from Babylonia, Aram, Moab, and Ammon and connects Judah’s trouble to Manasseh’s sins and the innocent blood he shed. Jehoiakim dies, and his son Jehoiachin succeeds him.",
+    "places": [
+      "jerusalem",
+      "babylon"
+    ],
+    "people": {
+      "jerusalem": "Jehoiakim"
+    },
+    "note": "The map shows Judah and the Babylonian capital. The passages leave the raiders’ routes open.",
+    "comparison": "2 Chronicles 36:5–8",
+    "regional": true
+  }
+];
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "Judah’s capital. The Temple and the king’s house are distinct settings in the story."
+  ],
+  "shiloh": [
+    "Shiloh",
+    "An earlier place of worship north of Jerusalem. Jeremiah says to look at what happened to it as a warning to the Temple."
+  ],
+  "temple": [
+    "Yahweh’s house",
+    "Jeremiah warns the worshipers here. Later Baruch reads from a room by the New Gate."
+  ],
+  "palace": [
+    "King’s house",
+    "The officials leave here for the Temple in Jeremiah 26. In Jeremiah 36, Baruch reads to officials in the scribe’s room here."
+  ],
+  "winter": [
+    "Winter house",
+    "Here Jehudi reads to Jehoiakim, who burns the scroll in the fire."
+  ],
+  "egypt": [
+    "Egypt",
+    "Pharaoh Necho controls Judah at the start of Jehoiakim’s reign. Uriah later flees to Egypt."
+  ],
+  "carchemish": [
+    "Carchemish",
+    "City on the Euphrates where Nebuchadnezzar defeats Pharaoh Necho’s army."
+  ],
+  "babylon": [
+    "Babylon",
+    "Capital of Nebuchadnezzar’s kingdom, the power to which Jehoiakim later submits."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Jehoiakim: 'judah', Jeremiah: 'judah', Uriah: 'judah', Baruch: 'judah',
+  Micaiah: 'judah', Jehudi: 'judah', Necho: 'other', Nebuchadnezzar: 'babylon'
+};
+
+function renderGeography(scene) {
+  get('local-map').toggleAttribute('hidden', scene.regional);
+  get('regional-map').toggleAttribute('hidden', !scene.regional);
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place && !point.closest('svg[hidden]'));
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-jehoiakim-jeremiah-and-the-burned-scroll-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-date').textContent = scene.date;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

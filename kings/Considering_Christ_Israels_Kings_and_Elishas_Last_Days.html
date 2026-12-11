@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Israel’s Kings and Elisha’s Last Days | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.reigns p{background:var(--paper);border-left:4px solid var(--realm-color);margin:0;padding:7px 9px}
+.region-name{font-size:14px;letter-spacing:1px}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.approx-pin{fill:none;stroke:#777466;stroke-width:2;stroke-dasharray:3 3}
+.scene-place .approx-pin{stroke:#833c2a}
+.selected-place .approx-pin{stroke:#124e43;stroke-width:3}
+.scene-map .region-name{font-size:14px;letter-spacing:1px}
+.scene-map .selected-place .region-name{text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Israel’s Kings and Elisha’s Last Days</h1>
+<p class="era">2 Kings 13 · Israel, Judah, and Aram</p>
+<div class="reigns" aria-label="Approximate reigns">
+<p data-realm="israel"><strong>Israel</strong><br>Jehoahaz · c. 814/813–798 BC<br>Jehoash · c. 798–782/781 BC</p>
+<p data-realm="judah"><strong>Judah</strong><br>Joash · c. 835–796 BC<br>Amaziah · c. 796–767 BC</p>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · The year of Elisha’s death stays open.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 13:1–3</p>
+<h2 id="scene-title">Jehoahaz rules Israel under pressure from Aram</h2>
+<p id="scene-text">Jehoahaz son of Jehu rules Israel from Samaria. Kings counts seventeen years for his reign and says he follows the sins of Jeroboam. Yahweh gives Israel into the hands of Hazael of Aram and Hazael’s son Ben-Hadad.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+13%3A1-3&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 430 326" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Samaria, Jerusalem, Aram, Moab, and the proposed Aphek area</title>
+<desc id="map-description">North is up. Jerusalem is south of Samaria. The proposed area for Aphek lies east of the Sea of Galilee. Aram lies to the northeast and Moab to the east of the Dead Sea. Elisha’s bedside and tomb are listed below without map pins.</desc>
+<rect width="430" height="326" rx="9" fill="#f3ead5"/>
+<path d="M0 0H109Q90 58 65 113Q46 162 28 222L0 271Z" fill="#cfe4e9"/>
+<path d="M273 37Q271 66 269 104T266 156Q261 182 266 225" class="water-line"/>
+<ellipse cx="270" cy="89" rx="10" ry="18" fill="#b9d8e1" stroke="#5c8490"/>
+<path d="M259 217Q271 209 278 229L279 265L270 284L258 273L253 235Z" fill="#b9d8e1" stroke="#5c8490"/>
+<text x="11" y="44" class="water-label"><tspan x="11">Med.</tspan><tspan x="11" dy="18">Sea</tspan></text>
+<text x="254" y="85" class="water-label" text-anchor="end">Sea of Galilee</text>
+<text x="280" y="173" class="water-label">Jordan</text>
+<text x="277" y="295" class="water-label">Dead Sea</text>
+<text x="387" y="26">N ↑</text>
+<g data-point="aram"><text x="346" y="58" class="region-name">ARAM</text></g>
+<g data-point="aphek"><circle cx="295" cy="100" r="9" class="approx-pin"/><text x="309" y="105">Aphek area</text></g>
+<g data-point="samaria"><circle cx="155" cy="159" r="5" class="city-pin"/><text x="169" y="161">Samaria</text><text class="map-person" data-person-at="samaria" x="169" y="181" hidden></text></g>
+<g data-point="jerusalem"><circle cx="164" cy="229" r="5" class="city-pin"/><text x="177" y="226">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="146" y="251" text-anchor="end" hidden></text></g>
+<g data-point="moab"><text x="318" y="258" class="region-name">MOAB</text></g>
+</svg>
+<p class="muted map-caption">Dashed circle · proposed Aphek area</p>
+<div class="local-places" aria-label="Settings with open locations">
+<p data-point="bedside" hidden><strong>Elisha’s bedside</strong> · Location open</p>
+<p data-point="tomb" hidden><strong>Elisha’s tomb</strong> · Location open</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Aram and Moab</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and place sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI13.htm">2 Kings 13 in the World English Bible</a></li>
+<li><a href="https://www.openbible.info/geo/ancient/a6fc60d">Proposed sites for Aphek</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">“My father, my father”</h2>
+<p>When Elijah is taken away, Elisha calls after him. When Elisha is dying, the king of Israel repeats the same words. Compare who speaks, who is about to leave, and what happens next in each scene.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Kings+2%3A11-14%3B+2+Kings+13%3A14-19&amp;version=WEB">Compare 2 Kings 2 and 2 Kings 13</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Joash_and_the_Temple_Repairs.html">Previous chapter · Joash and the Temple Repairs</a>
+<a rel="next" href="Considering_Christ_Amaziah_and_Jeroboam_II.html">Next chapter · Amaziah and Jeroboam II</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+14&amp;version=WEB">Next reading · Amaziah and Jeroboam II (2 Kings 14)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "jehoahaz-succeeds-jehu",
+    "passage": "2 Kings 13:1–3",
+    "title": "Jehoahaz rules Israel under pressure from Aram",
+    "text": "Jehoahaz son of Jehu rules Israel from Samaria. Kings counts seventeen years for his reign and says he follows the sins of Jeroboam. Yahweh gives Israel into the hands of Hazael of Aram and Hazael’s son Ben-Hadad.",
+    "places": [
+      "samaria",
+      "jerusalem",
+      "aram"
+    ],
+    "note": "Samaria and Jerusalem show the two kingdoms. Joash of Judah is in his twenty-third year when Jehoahaz takes the northern throne.",
+    "people": {
+      "samaria": "Jehoahaz",
+      "jerusalem": "Joash of Judah"
+    },
+    "comparison": "2 Kings 10:32–36"
+  },
+  {
+    "id": "yahweh-hears-jehoahaz",
+    "passage": "2 Kings 13:4–7",
+    "title": "Jehoahaz pleads and Yahweh hears",
+    "text": "Jehoahaz pleads with Yahweh. Yahweh sees Israel’s suffering under Aram and gives Israel a deliverer. The passage leaves the deliverer unnamed. Kings says the people still follow Jeroboam’s practices, and the Asherah remains in Samaria.",
+    "places": [
+      "samaria",
+      "aram"
+    ],
+    "note": "The account describes pressure on Israel as a kingdom. It leaves the places of the deliverance open.",
+    "people": {
+      "samaria": "Jehoahaz"
+    },
+    "comparison": null
+  },
+  {
+    "id": "two-kings-called-joash",
+    "passage": "2 Kings 13:8–13",
+    "title": "Jehoash of Israel takes the northern throne",
+    "text": "Jehoahaz dies and is buried in Samaria. His son Jehoash, also called Joash, succeeds him. The southern king Joash is still on the throne in Jerusalem. Kings first gives a summary of the northern Jehoash’s reign, then returns to an event from his lifetime.",
+    "places": [
+      "samaria",
+      "jerusalem"
+    ],
+    "note": "The two kings with the same name overlap. Jehoash son of Jehoahaz rules in Samaria. Joash son of Ahaziah rules in Jerusalem.",
+    "people": {
+      "samaria": "Jehoash of Israel",
+      "jerusalem": "Joash of Judah"
+    },
+    "comparison": "2 Kings 12:1–3"
+  },
+  {
+    "id": "jehoash-visits-elisha",
+    "passage": "2 Kings 13:14",
+    "title": "Jehoash weeps over Elisha",
+    "text": "Elisha becomes ill with the illness from which he will die. Jehoash of Israel visits him and weeps. He calls out to Elisha with the same words Elisha used when Elijah was taken away, beginning, “My father, my father.”",
+    "places": [
+      "bedside"
+    ],
+    "note": "Kings names the people in the room and leaves its location open.",
+    "people": {},
+    "comparison": "2 Kings 2:11–12"
+  },
+  {
+    "id": "the-east-window-and-the-arrows",
+    "passage": "2 Kings 13:15–19",
+    "title": "Elisha speaks of victory at Aphek",
+    "text": "At an east-facing window, Elisha calls the king’s arrow Yahweh’s sign of victory over Aram at Aphek. Then Jehoash strikes the ground three times with the arrows. Elisha tells him that he will defeat Aram three times.",
+    "places": [
+      "bedside",
+      "aphek"
+    ],
+    "note": "The window faces east. Aphek is the place named in the prophecy. The map gives a proposed area for Aphek and leaves the bedside location open.",
+    "people": {},
+    "comparison": null
+  },
+  {
+    "id": "elishas-tomb",
+    "passage": "2 Kings 13:20–21",
+    "title": "A man revives at Elisha’s tomb",
+    "text": "Elisha dies and is buried. When a burial party spots Moabite raiders, the people put the dead man into Elisha’s tomb. The man comes to life and stands up when he touches Elisha’s bones.",
+    "places": [
+      "tomb",
+      "moab"
+    ],
+    "note": "Moab identifies the raiders’ home region. The chapter leaves Elisha’s burial place and the raiders’ route open.",
+    "people": {},
+    "comparison": null
+  },
+  {
+    "id": "yahweh-remembers-his-covenant",
+    "passage": "2 Kings 13:22–23",
+    "title": "Yahweh shows Israel compassion",
+    "text": "Kings looks back on Hazael’s oppression during the reign of Jehoahaz. It says Yahweh is gracious and has compassion on Israel because of his covenant with Abraham, Isaac, and Jacob. At this point Yahweh spares Israel.",
+    "places": [
+      "samaria",
+      "aram"
+    ],
+    "note": "The passage describes the relationship between Yahweh and Israel, with Aram as the oppressing power.",
+    "people": {},
+    "comparison": "Genesis 17:7–8; 26:2–5; 28:13–15"
+  },
+  {
+    "id": "jehoash-recovers-the-cities",
+    "passage": "2 Kings 13:24–25",
+    "title": "Jehoash recovers Israel’s cities",
+    "text": "Hazael dies and his son Ben-Hadad becomes king of Aram. Jehoash of Israel defeats him three times and takes back cities that had been captured from his father Jehoahaz.",
+    "places": [
+      "samaria",
+      "aram"
+    ],
+    "note": "The closing verses leave the recovered cities and battle sites unnamed.",
+    "people": {
+      "samaria": "Jehoash of Israel"
+    },
+    "comparison": "2 Kings 13:18–19"
+  }
+];
+
+const placeInfo = {
+  "samaria": [
+    "Samaria",
+    "The northern capital. Jehoahaz and his son Jehoash reign here."
+  ],
+  "jerusalem": [
+    "Jerusalem",
+    "The southern capital. Joash of Judah is the son of Ahaziah."
+  ],
+  "aram": [
+    "Aram",
+    "Hazael and his son Ben-Hadad rule Aram, called Syria in the World English Bible."
+  ],
+  "bedside": [
+    "Elisha’s bedside",
+    "The account describes an east-facing window and names Aphek in Elisha’s prophecy. The room’s location stays open."
+  ],
+  "aphek": [
+    "Aphek (proposed area)",
+    "Tel Ein Gev and Fiq, near the eastern side of the Sea of Galilee, are proposed sites for the Aphek associated with the wars with Aram."
+  ],
+  "moab": [
+    "Moab",
+    "The Moabite raiders are named by their home region, east of the Dead Sea. Kings leaves their route open."
+  ],
+  "tomb": [
+    "Elisha’s tomb",
+    "A man put into Elisha’s tomb comes back to life there. Kings leaves the location of the tomb open."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Jehoahaz: 'israel', 'Jehoash of Israel': 'israel', 'Joash of Judah': 'judah'
+};
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-israels-kings-and-elishas-last-days-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

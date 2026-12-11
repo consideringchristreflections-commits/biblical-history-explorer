@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hezekiah’s Prayer and Isaiah’s Answer | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.region-name{font-size:14px;letter-spacing:1px}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.scene-map .region-name{font-size:14px;letter-spacing:1px}
+.scene-map .selected-place .region-name{text-decoration:underline}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 15px}
+.reigns p{flex:1 1 130px;background:var(--paper);border-left:4px solid var(--realm-color);margin:0;padding:7px 9px}
+.approx-pin{fill:none;stroke:#777466;stroke-width:2;stroke-dasharray:3 3}
+.scene-place .approx-pin{stroke:#833c2a}
+.selected-place .approx-pin{stroke:#124e43;stroke-width:3}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Hezekiah’s Prayer and Isaiah’s Answer</h1>
+<p class="era">2 Kings 19 and Isaiah 37 · Judah and Assyria</p>
+<div class="reigns" aria-label="Dates of the campaign and its later aftermath">
+<p data-realm="judah"><strong>701 BC</strong><br>Assyria’s campaign in Judah</p>
+<p data-realm="other"><strong>681 BC</strong><br>Sennacherib’s death</p>
+</div>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 19:1–4</p>
+<h2 id="scene-title">Hezekiah asks Isaiah to pray</h2>
+<p id="scene-text">Hezekiah hears what the Assyrian spokesman said. He tears his clothes, puts on sackcloth, and goes into Yahweh’s house. He sends officials and elders of the priests to Isaiah and asks him to pray for the people who are still left.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+19%3A1-4&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 480 322" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Judah, Nineveh, and the land of Ararat</title>
+<desc id="map-description">North is up. Lachish lies southwest of Jerusalem. Nineveh lies northeast of Judah along the Tigris. The land of Ararat is farther north. A dashed arrow shows the general direction of Sennacherib’s return to Nineveh.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="480" height="322" rx="9" fill="#f3ead5"/>
+<path d="M0 0H180Q158 38 141 78Q127 125 107 158Q91 201 55 252L0 258Z" fill="#cfe4e9"/>
+<path d="M226 13Q242 46 237 71Q237 105 270 121T326 173L383 247" class="water-line"/>
+<path d="M285 13Q298 52 318 83Q337 106 350 145T401 249" class="water-line"/>
+<text x="18" y="83" class="water-label"><tspan x="18">Med.</tspan><tspan x="18" dy="17">Sea</tspan></text>
+<text x="270" y="151" class="water-label" text-anchor="end">Euphrates</text>
+<text x="356" y="147" class="water-label">Tigris</text>
+<text x="432" y="27">N ↑</text>
+<path data-movement="return" class="travel-arrow" d="M153 223Q204 166 305 96" aria-hidden="true" hidden/>
+<g data-point="jerusalem"><circle cx="145" cy="233" r="5" class="city-pin"/><text x="158" y="239">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="160" y="259" hidden></text></g>
+<g data-point="lachish"><circle cx="116" cy="259" r="5" class="city-pin"/><text x="105" y="263" text-anchor="end">Lachish</text></g>
+<g data-point="libnah"><circle cx="120" cy="243" r="7" class="approx-pin"/><text x="107" y="237" text-anchor="end">Libnah area</text></g>
+<g data-point="nineveh"><circle cx="325" cy="89" r="5" class="city-pin"/><text x="340" y="88">Nineveh</text><text class="map-person" data-person-at="nineveh" x="339" y="107" hidden></text></g>
+<g data-point="ararat"><text x="311" y="40" class="region-name">LAND OF ARARAT</text></g>
+<g data-point="cush"><text x="14" y="302" class="region-name">↙ CUSH</text></g>
+</svg>
+<p class="muted map-caption">Dashed arrow · general return direction<br>Dashed circle · proposed Libnah area</p>
+<div class="local-places" aria-label="Settings named in Kings">
+<p data-point="temple" hidden><strong>Yahweh’s house</strong> · Jerusalem</p>
+<p data-point="camp" hidden><strong>Assyrian camp</strong> · Exact site open</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Assyria and Cush</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and historical sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI19.htm">2 Kings 19 in the World English Bible</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=Isaiah+37&amp;version=WEB">The parallel in Isaiah 37</a></li>
+<li><a href="https://biblical-archaeology.org/en/locations/libnah-identification/">Proposed locations for Libnah</a></li>
+<li><a href="https://epub.ub.uni-muenchen.de/31824/1/Grayson_Novotny_RINAP_3_2.pdf#page=38">Historical sources for Sennacherib’s death in 681 BC</a></li></ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">What does Hezekiah ask for?</h2>
+<p>Hezekiah asks Yahweh to hear Sennacherib’s words. He acknowledges what Assyria has done to other nations, then asks for rescue so all kingdoms may know Yahweh alone is God. Isaiah’s answer begins with Yahweh saying he has heard the prayer.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Kings+19%3A14-20%3B+Isaiah+37%3A14-21&amp;version=WEB">Read the prayer and the opening of the answer</a></p>
+<details><summary>Sennacherib’s own record</summary>
+<p>Sennacherib’s annals boast of Judah’s captured cities and Hezekiah’s tribute. They say he confined Hezekiah in Jerusalem like a bird in a cage. The annals claim tribute and submission. Kings and Isaiah recount the Assyrian withdrawal and tell how Jerusalem was spared.</p>
+<p><a href="https://www.metmuseum.org/exhibitions/listings/2014/assyria-to-iberia/blog/posts/sennacherib-and-jerusalem">Read the Met’s comparison of the accounts</a></p>
+</details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Hezekiah_and_Assyria_at_Jerusalem.html">Previous chapter · Hezekiah and Assyria at Jerusalem</a>
+<a rel="next" href="Considering_Christ_Hezekiah_and_the_Babylonian_Envoys.html">Next chapter · Hezekiah and the Babylonian Envoys</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+20&amp;version=WEB">Next reading · Hezekiah’s illness and the Babylonian envoys (2 Kings 20)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "hezekiah-sends-to-isaiah",
+    "passage": "2 Kings 19:1–4",
+    "title": "Hezekiah asks Isaiah to pray",
+    "text": "Hezekiah hears what the Assyrian spokesman said. He tears his clothes, puts on sackcloth, and goes into Yahweh’s house. He sends officials and elders of the priests to Isaiah and asks him to pray for the people who are still left.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "note": "Hezekiah goes to the Temple. The chapter leaves the place where the messengers find Isaiah open.",
+    "people": {
+      "jerusalem": "Hezekiah"
+    },
+    "movement": null,
+    "comparison": "Isaiah 37:1–4"
+  },
+  {
+    "id": "isaiah-first-answer",
+    "passage": "2 Kings 19:5–7",
+    "title": "Isaiah tells Hezekiah to take courage",
+    "text": "Isaiah tells the messengers to bring back Yahweh’s answer. Hezekiah is to take courage in the face of the Assyrians’ insults. Yahweh says the Assyrian king will hear news, return to his own land, and die there.",
+    "places": [
+      "jerusalem",
+      "nineveh"
+    ],
+    "note": "Jerusalem is the setting of the crisis. Nineveh is named later as the city to which Sennacherib returns.",
+    "people": {
+      "jerusalem": "Isaiah"
+    },
+    "movement": null,
+    "comparison": "Isaiah 37:5–7"
+  },
+  {
+    "id": "a-new-threat-from-assyria",
+    "passage": "2 Kings 19:8–13",
+    "title": "A second threat comes from Assyria",
+    "text": "The Assyrian spokesman finds Sennacherib fighting at Libnah, having left Lachish. Sennacherib hears that Tirhakah of Cush is coming to fight him. He sends another threat to Hezekiah and points to lands Assyria has already conquered.",
+    "places": [
+      "lachish",
+      "libnah",
+      "jerusalem",
+      "cush"
+    ],
+    "note": "Lachish and Libnah are successive settings for Sennacherib. The precise site of Libnah and the messengers’ route stay open.",
+    "people": {
+      "jerusalem": "Hezekiah"
+    },
+    "movement": null,
+    "comparison": "Isaiah 37:8–13"
+  },
+  {
+    "id": "hezekiah-spreads-the-letter",
+    "passage": "2 Kings 19:14–19",
+    "title": "Hezekiah spreads the letter before Yahweh",
+    "text": "Hezekiah reads the letter and spreads it out before Yahweh in the Temple. He begins by naming Yahweh as the God over every kingdom and the maker of heaven and earth. He asks Yahweh to hear what Sennacherib has said and to save Judah so the kingdoms of the earth will know who Yahweh is.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "note": "The prayer takes place in Yahweh’s house in Jerusalem.",
+    "people": {
+      "jerusalem": "Hezekiah"
+    },
+    "movement": null,
+    "comparison": "Isaiah 37:14–20"
+  },
+  {
+    "id": "yahweh-has-heard",
+    "passage": "2 Kings 19:20–28",
+    "title": "Isaiah brings Yahweh’s answer",
+    "text": "Isaiah sends word to Hezekiah that Yahweh has heard his prayer. The answer addresses Sennacherib’s pride and says Yahweh will turn him back. It also says that Assyria’s victories took place within what Yahweh had long planned.",
+    "places": [
+      "jerusalem"
+    ],
+    "note": "The word is sent to Hezekiah. The chapter leaves the messenger’s route open.",
+    "people": {
+      "jerusalem": "Isaiah, Hezekiah"
+    },
+    "movement": null,
+    "comparison": "Isaiah 37:21–29"
+  },
+  {
+    "id": "the-remnant-will-take-root",
+    "passage": "2 Kings 19:29–31",
+    "title": "Yahweh gives a sign for Judah’s survivors",
+    "text": "The sign speaks of eating what grows on its own this year and the next, then sowing, reaping, and planting vineyards in the third year. The survivors of Judah will take root and bear fruit again. A remnant will come out of Jerusalem.",
+    "places": [
+      "jerusalem"
+    ],
+    "note": "Jerusalem and Mount Zion are named in the promise about the people who survive.",
+    "people": {},
+    "movement": null,
+    "comparison": "Isaiah 37:30–32"
+  },
+  {
+    "id": "yahweh-will-defend-jerusalem",
+    "passage": "2 Kings 19:32–34",
+    "title": "Yahweh promises to defend Jerusalem",
+    "text": "Yahweh says Sennacherib will turn back and will neither shoot an arrow into the city nor build a siege mound against it. Yahweh will defend Jerusalem for his own sake and for the sake of David his servant.",
+    "places": [
+      "jerusalem"
+    ],
+    "note": "The promise concerns Jerusalem. It comes after Kings has already described the capture of fortified towns in Judah.",
+    "people": {},
+    "movement": null,
+    "comparison": "Isaiah 37:33–35"
+  },
+  {
+    "id": "sennacherib-returns-to-nineveh",
+    "passage": "2 Kings 19:35–36",
+    "title": "The Assyrian camp is struck and Sennacherib leaves",
+    "text": "Kings says Yahweh’s angel strikes the Assyrian camp that night and gives the number as 185,000. Sennacherib withdraws and returns to Nineveh.",
+    "places": [
+      "jerusalem",
+      "camp",
+      "nineveh"
+    ],
+    "note": "The arrow shows the general direction back to Nineveh. Kings leaves the site of the camp and the route open.",
+    "people": {
+      "nineveh": "Sennacherib"
+    },
+    "movement": "return",
+    "comparison": "Isaiah 37:36–37"
+  },
+  {
+    "id": "sennacherib-dies-years-later",
+    "passage": "2 Kings 19:37",
+    "title": "Years later, Sennacherib is killed",
+    "text": "Sennacherib is killed while worshiping in the temple of his god Nisroch. Kings names Adrammelech and Sharezer and says they escape to the land of Ararat. Esarhaddon succeeds him. Sennacherib’s death is dated to 681 BC, about twenty years after the campaign in Judah.",
+    "places": [
+      "nineveh",
+      "ararat"
+    ],
+    "note": "Nineveh is where the narrative last places Sennacherib. The fugitives’ exact destination in the land of Ararat stays open.",
+    "people": {
+      "nineveh": "Sennacherib"
+    },
+    "movement": null,
+    "comparison": "Isaiah 37:38"
+  }
+];
+
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "Hezekiah receives the threat and Isaiah’s answer here. The promise of rescue concerns this city."
+  ],
+  "temple": [
+    "Yahweh’s house",
+    "Hezekiah goes to the Temple at the start of the chapter and returns there to spread the letter before Yahweh."
+  ],
+  "lachish": [
+    "Lachish",
+    "Sennacherib was at Lachish in 2 Kings 18. The spokesman learns in 2 Kings 19 that he has left it."
+  ],
+  "libnah": [
+    "Libnah",
+    "Sennacherib is fighting here in verse 8. Tel Burna is a proposed location."
+  ],
+  "cush": [
+    "Toward Cush",
+    "Kings calls Tirhakah king of Cush. The chapter reports that he comes to fight Assyria and leaves the encounter’s location open."
+  ],
+  "nineveh": [
+    "Nineveh",
+    "Sennacherib returns to this Assyrian city after withdrawing from Judah."
+  ],
+  "camp": [
+    "Assyrian camp",
+    "Kings records what happens in the camp and leaves its exact site open."
+  ],
+  "ararat": [
+    "Land of Ararat",
+    "The region to which the men who kill Sennacherib flee. The chapter gives no particular city or route."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {Hezekiah: 'judah', Isaiah: 'judah', Sennacherib: 'other'};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-hezekiahs-prayer-and-isaiahs-answer-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

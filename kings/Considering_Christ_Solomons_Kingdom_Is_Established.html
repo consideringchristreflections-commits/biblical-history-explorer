@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solomon’s Kingdom Is Established | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.map{position:relative;min-height:220px;border:1px solid var(--line);border-radius:8px;background:#ede9d9}
+.map button,.north{position:absolute}
+.north{right:10px;top:5px;font-weight:700}
+.map [data-place="jerusalem"]{right:6%;top:42%}
+.map [data-place="anathoth"]{right:6%;top:15%}
+.map [data-place="gath"]{left:6%;top:72%}
+.direction{position:absolute;left:44%;top:55%;font-size:2rem;line-height:1;color:#326650;transform:rotate(-24deg)}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+.place-note{margin-top:.65em}
+details{margin-top:12px}
+summary{font-weight:700;cursor:pointer}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Solomon’s Kingdom Is Established</h1>
+<p class="era">1 Kings 2:13–46 · Solomon’s early reign · Exact years open</p>
+</header>
+<nav class="controls" aria-label="Chapter scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">1 Kings 2:13–18</p>
+<h2 id="scene-title">Adonijah asks Bathsheba for help</h2>
+<p id="scene-text">Adonijah says the kingdom became Solomon’s by Yahweh’s doing. He asks Bathsheba to speak to Solomon so he can marry Abishag, the woman who cared for David. Bathsheba agrees to carry the request.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=1+Kings+2%3A13-18&amp;version=WEB">Read 1 Kings 2:13–18 (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<aside class="panel context" aria-labelledby="map-title">
+<h2 id="map-title">Jerusalem, Anathoth, and Gath</h2>
+<div class="map" role="group" aria-label="Schematic map, north up. Anathoth lies northeast of Jerusalem, and Gath lies to the west and south.">
+<span class="north" aria-hidden="true">N ↑</span>
+<button type="button" data-place="jerusalem" aria-pressed="false">Jerusalem</button>
+<button type="button" data-place="anathoth" aria-pressed="false">Anathoth</button>
+<button type="button" data-place="gath" aria-pressed="false">Gath</button>
+<span class="direction" id="gath-direction" aria-hidden="true" hidden>⇄</span>
+</div>
+<p class="place-note" id="place-note" aria-live="polite"></p>
+<p class="muted">The map shows approximate placement, with directions drawn for the trip to Gath and back. Roads stay open.</p>
+<p><a href="https://www.kontextbibel.com/en/read/bsb/1ki/2/">Place references for 1 Kings 2</a></p>
+<details>
+<summary>Who takes each office?</summary>
+<dl>
+<dt>Army</dt><dd>Benaiah takes Joab’s place.</dd>
+<dt>Priesthood</dt><dd>Zadok takes Abiathar’s place.</dd>
+</dl>
+</details>
+</aside>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Davids_Charge_to_Solomon.html">Previous chapter · David’s Charge to Solomon</a>
+<a rel="next" href="Considering_Christ_Solomon_Asks_for_Wisdom.html">Next chapter · Solomon Asks for Wisdom</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+3&amp;version=WEB">Next reading · Solomon asks for wisdom (1 Kings 3)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "adonijah-asks-for-abishag",
+    "verses": "13–18",
+    "title": "Adonijah asks Bathsheba for help",
+    "text": "Adonijah says the kingdom became Solomon’s by Yahweh’s doing. He asks Bathsheba to speak to Solomon so he can marry Abishag, the woman who cared for David. Bathsheba agrees to carry the request.",
+    "comparison": "1 Kings 2:13–18",
+    "place": "jerusalem"
+  },
+  {
+    "id": "bathsheba-brings-the-request",
+    "verses": "19–25",
+    "title": "Solomon hears the request as a claim to the throne",
+    "text": "Solomon gives his mother a seat at his right hand. When she asks for Abishag on Adonijah’s behalf, Solomon speaks of the kingdom and names Adonijah’s ties to Abiathar and Joab. Solomon orders Benaiah to put Adonijah to death.",
+    "comparison": "1 Kings 1:5–10, 49–53",
+    "place": "jerusalem"
+  },
+  {
+    "id": "abiathar-sent-to-anathoth",
+    "verses": "26–27",
+    "title": "Abiathar is sent home to Anathoth",
+    "text": "Solomon removes Abiathar from the priesthood and sends him to his own fields. Solomon spares his life because Abiathar carried the ark before David and shared David’s troubles. The narrator links his removal to Yahweh’s word about Eli’s house at Shiloh.",
+    "comparison": "1 Samuel 2:27–36",
+    "place": "anathoth"
+  },
+  {
+    "id": "joab-flees-to-the-altar",
+    "verses": "28–33",
+    "title": "Joab takes hold of the altar",
+    "text": "Joab hears what happened and flees to Yahweh’s Tent. When he refuses to come out, Solomon tells Benaiah to carry out the sentence there. Solomon names the deaths of Abner and Amasa as the bloodshed for which Joab must answer.",
+    "comparison": "2 Samuel 3:26–30; 2 Samuel 20:8–10",
+    "place": "altar"
+  },
+  {
+    "id": "benaiah-and-zadok-take-office",
+    "verses": "34–35",
+    "title": "Benaiah and Zadok take office",
+    "text": "Benaiah carries out Solomon’s order, and Joab is buried at his home in the wilderness. Solomon puts Benaiah over the army in Joab’s place and puts Zadok in Abiathar’s place as priest.",
+    "comparison": "1 Kings 1:32–39",
+    "place": "burial"
+  },
+  {
+    "id": "shimei-agrees-to-stay",
+    "verses": "36–38",
+    "title": "Shimei agrees to stay in Jerusalem",
+    "text": "Solomon tells Shimei to build a house in Jerusalem and stay in the city. He warns him about crossing the Kidron. Shimei accepts the terms and remains in Jerusalem.",
+    "comparison": "1 Kings 2:8–9",
+    "place": "kidron"
+  },
+  {
+    "id": "shimei-goes-to-gath",
+    "verses": "39–41",
+    "title": "Shimei goes to Gath and returns",
+    "text": "After three years, two of Shimei’s slaves flee to Achish, king of Gath. Shimei rides to Gath, finds them, and brings them back. Solomon is told that Shimei left Jerusalem and returned.",
+    "comparison": "1 Kings 2:36–38",
+    "place": "gath"
+  },
+  {
+    "id": "solomon-confronts-shimei",
+    "verses": "42–46",
+    "title": "Solomon calls Shimei to account",
+    "text": "Solomon brings up both Shimei’s oath and what Shimei did to David. He orders Benaiah to put Shimei to death. The chapter closes by saying that the kingdom is established in Solomon’s hand.",
+    "comparison": "2 Samuel 16:5–13; 2 Samuel 19:18–23",
+    "place": "jerusalem"
+  }
+];
+const placeNotes = {
+  jerusalem: 'Solomon hears petitions and hands down decisions in Jerusalem.',
+  anathoth: 'Solomon sends Abiathar back to his fields in Anathoth, northeast of Jerusalem. The marker shows the approximate area.',
+  altar: 'Joab takes hold of the altar at Yahweh’s Tent. The chapter leaves the site of this encounter open.',
+  burial: 'Joab is buried at his house in the wilderness. The chapter leaves the site open.',
+  kidron: 'Solomon names the Kidron in warning Shimei about leaving Jerusalem. The text follows Shimei to Gath and back. His exact route is open.',
+  gath: 'Shimei travels from Jerusalem westward to Gath, then returns. The map shows the general direction. The road is open.'
+};
+const placeButtons = document.querySelectorAll('[data-place]');
+
+function selectPlace(place) {
+  get('place-note').textContent = placeNotes[place];
+  for (const button of placeButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.place === place));
+  }
+}
+for (const button of placeButtons) {
+  button.addEventListener('click', () => selectPlace(button.dataset.place));
+}
+const get = id => document.getElementById(id);
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-1-kings-2-kingdom-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = '1 Kings 2:' + scene.verses;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  selectPlace(scene.place);
+  get('gath-direction').hidden = scene.place !== 'gath';
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hezekiah and Assyria at Jerusalem | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.region-name{font-size:14px;letter-spacing:1px}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.scene-map .region-name{font-size:14px;letter-spacing:1px}
+.scene-map .selected-place .region-name{text-decoration:underline}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 15px}
+.reigns p{flex:1 1 130px;background:var(--paper);border-left:4px solid var(--realm-color);margin:0;padding:7px 9px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Hezekiah and Assyria at Jerusalem</h1>
+<p class="era">2 Kings 18 · With 2 Chronicles 29–30 and Isaiah 36</p>
+<div class="reigns" aria-label="Kings and the Assyrian campaign">
+<p data-realm="judah"><strong>Judah</strong><br>Hezekiah, son of Ahaz</p>
+<p data-realm="other"><strong>Assyria</strong><br>Sennacherib’s campaign · 701 BC</p>
+</div>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 18:1–3</p>
+<h2 id="scene-title">Hezekiah succeeds Ahaz and reopens the Temple</h2>
+<p id="scene-text">Hezekiah is Ahaz’s son. Kings says he does what is right in Yahweh’s eyes, following David’s example. Chronicles tells us what he does in his first month. He opens and repairs the Temple doors and tells the priests and Levites to make Yahweh’s house ready for worship.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+18%3A1-3&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 480 347" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Judah and neighboring places in Hezekiah’s reign</title>
+<desc id="map-description">North is up. Dan and Samaria are north of Jerusalem. Lachish is southwest, Gaza is nearer the coast, and Beersheba is farther south. Arrows between Jerusalem and Lachish show general directions in the tribute and delegation scenes.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="480" height="347" rx="9" fill="#f3ead5"/>
+<path d="M0 0H128Q113 62 88 114T52 203Q42 237 24 264L0 295Z" fill="#cfe4e9"/>
+<path d="M279 19Q283 42 280 67L277 94Q272 128 276 159T275 219" class="water-line"/>
+<ellipse cx="280" cy="77" rx="10" ry="16" fill="#b9d8e1"/>
+<path d="M268 213Q280 207 286 228L286 263L278 281L267 267Z" class="sea-shape"/>
+<text x="12" y="62" class="water-label"><tspan x="12">Med.</tspan><tspan x="12" dy="17">Sea</tspan></text>
+<text x="296" y="83" class="water-label">Sea of Galilee</text>
+<text x="292" y="256" class="water-label">Dead Sea</text>
+<text x="431" y="28">N ↑</text>
+<path data-movement="tribute" class="travel-arrow" d="M184 224L132 252" aria-hidden="true" hidden/>
+<path data-movement="delegation" class="travel-arrow" d="M133 252L184 224" aria-hidden="true" hidden/>
+<g data-point="dan"><circle cx="274" cy="32" r="5" class="city-pin"/><text x="259" y="35" text-anchor="end">Dan</text></g>
+<g data-point="samaria"><circle cx="191" cy="143" r="5" class="city-pin"/><text x="179" y="147" text-anchor="end">Samaria</text></g>
+<g data-point="jerusalem"><circle cx="198" cy="216" r="5" class="city-pin"/><text x="211" y="214">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="213" y="238" hidden></text></g>
+<g data-point="gaza"><circle cx="57" cy="254" r="5" class="city-pin"/><text x="66" y="240">Gaza</text></g>
+<g data-point="lachish"><circle cx="120" cy="259" r="5" class="city-pin"/><text x="132" y="266">Lachish</text><text class="map-person" data-person-at="lachish" x="131" y="285" hidden></text></g>
+<g data-point="beersheba"><circle cx="151" cy="310" r="5" class="city-pin"/><text x="164" y="315">Beersheba</text></g>
+<g data-point="egypt"><text x="19" y="322" class="region-name">↙ EGYPT</text></g>
+</svg>
+<p class="muted map-caption">Dashed arrows · general directions between Jerusalem and Lachish</p>
+<div class="local-places" aria-label="Places in and around Jerusalem">
+<p data-point="temple" hidden><strong>Yahweh’s house</strong> · Jerusalem</p>
+<p data-point="pool" hidden><strong>Upper Pool conduit</strong> · Road to the Fuller’s Field, exact site open</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Other kingdoms</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and historical sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI18.htm">2 Kings 18 in the World English Bible</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+29-30&amp;version=WEB">The Temple and Passover in Chronicles</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=Isaiah+36&amp;version=WEB">The parallel in Isaiah 36</a></li>
+<li><a href="https://www.metmuseum.org/exhibitions/listings/2014/assyria-to-iberia/blog/posts/sennacherib-and-jerusalem">The 701 BC campaign and the Lachish reliefs</a></li></ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">What does it mean to trust Yahweh?</h2>
+<p>Kings praises Hezekiah for trusting Yahweh and removing the high places. It also records that Hezekiah pays tribute to Sennacherib. At the Upper Pool, the Rabshakeh uses the removal of the high places as an argument against trusting Yahweh. Read what Kings says about the reforms and what the Assyrian spokesman claims about them.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Kings+18%3A4-8%3B+2+Kings+18%3A14-25&amp;version=WEB">Compare the reforms, tribute, and speech</a></p>
+<details><summary>Two Assyrian crises</summary>
+<p>The chapter looks back to Samaria’s fall around 722 BC and then moves to Sennacherib’s campaign in 701 BC. It gives a year of Hezekiah’s reign for both events. How those regnal counts fit together remains debated.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2Kgs.16-2Kgs.20&amp;version=NABRE">See the chronology note for 2 Kings 16–20</a></p>
+</details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_The_Fall_of_Samaria.html">Previous chapter · The Fall of Samaria</a>
+<a rel="next" href="Considering_Christ_Hezekiahs_Prayer_and_Isaiahs_Answer.html">Next chapter · Hezekiah’s Prayer and Isaiah’s Answer</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+19&amp;version=WEB">Next reading · Hezekiah’s prayer and Isaiah’s answer (2 Kings 19)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "hezekiah-opens-the-temple",
+    "passage": "2 Kings 18:1–3",
+    "title": "Hezekiah succeeds Ahaz and reopens the Temple",
+    "text": "Hezekiah is Ahaz’s son. Kings says he does what is right in Yahweh’s eyes, following David’s example. Chronicles tells us what he does in his first month. He opens and repairs the Temple doors and tells the priests and Levites to make Yahweh’s house ready for worship.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "note": "Jerusalem is Judah’s capital. In Chronicles, Ahaz closes the Temple doors and Hezekiah reopens them.",
+    "people": {
+      "jerusalem": "Hezekiah"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 29:3–9"
+  },
+  {
+    "id": "hezekiah-removes-the-high-places",
+    "passage": "2 Kings 18:4–8",
+    "title": "Hezekiah takes down the high places",
+    "text": "Hezekiah removes the high places, breaks the sacred pillars, and cuts down the Asherah. He breaks the bronze serpent Moses had made because people are burning incense to it. Kings says Hezekiah trusts Yahweh. It also records his break with Assyria and his victories as far as Gaza.",
+    "places": [
+      "jerusalem",
+      "gaza"
+    ],
+    "note": "Gaza marks the reach of the fighting in verse 8. The chapter leaves the sites of individual high places open.",
+    "people": {
+      "jerusalem": "Hezekiah"
+    },
+    "movement": null,
+    "comparison": "Numbers 21:4–9"
+  },
+  {
+    "id": "kings-recalls-samaria",
+    "passage": "2 Kings 18:9–12",
+    "title": "Kings recalls the fall of Samaria",
+    "text": "Kings looks back to Hoshea’s last years and links them with Hezekiah’s reign. Shalmaneser besieges Samaria, the city falls after three years, and Israelites are carried into exile. The narrator again connects the fall with Israel’s refusal to listen to Yahweh.",
+    "places": [
+      "samaria",
+      "jerusalem"
+    ],
+    "note": "Samaria is the capital that fell. Jerusalem is the center of the story that now follows.",
+    "people": {},
+    "movement": null,
+    "comparison": "2 Kings 17:1–6"
+  },
+  {
+    "id": "the-passover-invitation",
+    "passage": "2 Chronicles 30:1–12",
+    "title": "Hezekiah invites the North to Passover",
+    "text": "Chronicles records an invitation to all Israel and Judah, including Ephraim and Manasseh. Hezekiah calls the people who escaped Assyria to return to Yahweh and keep Passover in Jerusalem. Some laugh at the messengers. Others humble themselves and come.",
+    "places": [
+      "dan",
+      "beersheba",
+      "jerusalem",
+      "temple"
+    ],
+    "note": "From Beersheba to Dan describes the reach of the invitation. Chronicles names Jerusalem as the gathering place and gives no exact BC year.",
+    "people": {
+      "jerusalem": "Hezekiah"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "sennacherib-invades-judah",
+    "passage": "2 Kings 18:13",
+    "title": "Sennacherib takes fortified cities of Judah",
+    "text": "Sennacherib comes against Judah in the campaign usually dated to 701 BC. Kings says he takes fortified cities. The verse gives no list. The next verses place Sennacherib at Lachish, whose capture is shown in reliefs from his palace.",
+    "places": [
+      "lachish",
+      "jerusalem"
+    ],
+    "note": "Lachish lies southwest of Jerusalem. Both cities are part of the 701 BC crisis.",
+    "people": {
+      "lachish": "Sennacherib"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 32:9–10"
+  },
+  {
+    "id": "hezekiah-sends-tribute",
+    "passage": "2 Kings 18:14–16",
+    "title": "Hezekiah sends tribute to Lachish",
+    "text": "Hezekiah asks Sennacherib to withdraw and agrees to pay what he demands. He sends silver from the Temple and palace treasuries. He also strips gold from Temple doors and fittings and gives it to Assyria.",
+    "places": [
+      "jerusalem",
+      "temple",
+      "lachish"
+    ],
+    "note": "The arrow shows the general direction of the tribute from Jerusalem to Lachish.",
+    "people": {
+      "jerusalem": "Hezekiah",
+      "lachish": "Sennacherib"
+    },
+    "movement": "tribute",
+    "comparison": null
+  },
+  {
+    "id": "the-officials-at-the-upper-pool",
+    "passage": "2 Kings 18:17–18",
+    "title": "Assyria’s officers come to the Upper Pool",
+    "text": "Sennacherib sends officers and a large force from Lachish to Jerusalem. The Assyrians stand by the conduit of the Upper Pool. Eliakim, Shebna, and Joah come out to meet them. Isaiah had met Ahaz at the place described by the same landmarks.",
+    "places": [
+      "lachish",
+      "jerusalem",
+      "pool"
+    ],
+    "note": "The arrow shows movement from Lachish to Jerusalem. The pool’s exact site stays open.",
+    "people": {
+      "jerusalem": "Rabshakeh"
+    },
+    "movement": "delegation",
+    "comparison": "Isaiah 7:3; Isaiah 36:1–3"
+  },
+  {
+    "id": "what-do-you-trust",
+    "passage": "2 Kings 18:19–25",
+    "title": "The Assyrian spokesman challenges Judah’s trust",
+    "text": "The Rabshakeh asks what Hezekiah is relying on. He calls Egypt a broken reed. He claims Hezekiah’s removal of the high places has offended Yahweh, and claims that Yahweh sent him against Judah. These are the spokesman’s words to Hezekiah’s officials.",
+    "places": [
+      "jerusalem",
+      "pool",
+      "egypt"
+    ],
+    "note": "Egypt appears in the Assyrian speech. The speaker is at Jerusalem.",
+    "people": {
+      "jerusalem": "Rabshakeh"
+    },
+    "movement": null,
+    "comparison": "2 Kings 18:4–6"
+  },
+  {
+    "id": "the-people-on-the-wall-hear",
+    "passage": "2 Kings 18:26–35",
+    "title": "Assyria speaks directly to the people on the wall",
+    "text": "Judah’s officials ask the spokesman to speak Aramaic. He calls out in the language of Judah so the people on the wall can hear. He promises food if they surrender, then says Assyria will take them away. He points to Samaria and asks how Yahweh could save Jerusalem.",
+    "places": [
+      "jerusalem",
+      "samaria"
+    ],
+    "note": "The speech is at Jerusalem. The spokesman brings up the fall of Samaria.",
+    "people": {
+      "jerusalem": "Rabshakeh"
+    },
+    "movement": null,
+    "comparison": "Isaiah 36:11–20"
+  },
+  {
+    "id": "the-officials-report-back",
+    "passage": "2 Kings 18:36–37",
+    "title": "The people stay silent and the officials report back",
+    "text": "The people answer nothing, as Hezekiah has instructed. Eliakim, Shebna, and Joah tear their clothes and report what they heard. Chapter 19 opens with Hezekiah’s response.",
+    "places": [
+      "jerusalem"
+    ],
+    "note": "The chapter closes in Jerusalem with the outcome still ahead.",
+    "people": {
+      "jerusalem": "Hezekiah"
+    },
+    "movement": null,
+    "comparison": "2 Kings 19:1–7"
+  }
+];
+
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "Judah’s capital. The early Temple scenes and the standoff with Assyria are set here."
+  ],
+  "temple": [
+    "Yahweh’s house",
+    "Chronicles records the reopening of the doors. Kings later records that Hezekiah gives gold from the Temple to Assyria."
+  ],
+  "gaza": [
+    "Gaza",
+    "The farthest named point of Hezekiah’s campaign against the Philistines in 2 Kings 18:8."
+  ],
+  "samaria": [
+    "Samaria",
+    "The northern capital falls to Assyria before Sennacherib’s campaign in Judah."
+  ],
+  "dan": [
+    "Dan",
+    "The northern end of the Passover proclamation as described in 2 Chronicles 30:5."
+  ],
+  "beersheba": [
+    "Beersheba",
+    "The southern end of the Passover proclamation as described in 2 Chronicles 30:5."
+  ],
+  "lachish": [
+    "Lachish",
+    "Sennacherib is at Lachish when Hezekiah offers tribute and when Assyria sends officers to Jerusalem."
+  ],
+  "pool": [
+    "Upper Pool conduit",
+    "Both Isaiah’s meeting with Ahaz and the Assyrian officers’ arrival are located by this conduit on the road to the Fuller’s Field."
+  ],
+  "egypt": [
+    "Toward Egypt",
+    "The Rabshakeh speaks of Egypt as a source of help he says Judah cannot rely on. Egypt lies beyond the map."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {Hezekiah: 'judah', Sennacherib: 'other', Rabshakeh: 'other'};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-hezekiah-and-assyria-at-jerusalem-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

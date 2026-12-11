@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeroboam’s Worship Centers at Bethel and Dan | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.districts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.districts button{text-align:left;line-height:1.2}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.map-region-mark,.map-approx{fill:none;stroke:#6f604c;stroke-width:2}
+.map-approx{stroke-dasharray:2 3}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.map-route{fill:none;stroke:#a04f38;stroke-width:3;stroke-dasharray:5 4;marker-end:url(#route-arrow)}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+.map-event{margin:9px 0;padding:8px 10px;border-left:3px solid #796990;background:#f6f1f7}
+.map-event p{margin:.12em 0 .4em}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Jeroboam’s Worship Centers at Bethel and Dan</h1>
+<p class="era">Early divided kingdom · <a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Approximate reigns</a> · Jeroboam I in Israel, c. 931/930–910 BC · Rehoboam in Judah, c. 931/930–913 BC</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">1 Kings 12:25</p>
+<h2 id="scene-title">Jeroboam builds up Shechem and Penuel</h2>
+<p id="scene-text">Jeroboam builds up Shechem and then Penuel. Rehoboam reigns in Judah.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=1+Kings+12%3A25&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 450 394" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Map of Jeroboam’s worship centers</title>
+<desc id="map-description">North is up. Dan is in the far north. Shechem and Bethel lie north of Jerusalem. Penuel lies east of the Jordan. Scene place buttons give further details.</desc>
+<defs><marker id="route-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a04f38"/></marker></defs>
+<rect width="450" height="394" rx="9" fill="#f3ead5"/>
+<path d="M0 0H195Q183 64 145 111Q123 130 129 164Q89 226 57 278L0 287Z" fill="#cfe4e9"/>
+<text x="21" y="39" class="map-water"><tspan x="21">Mediterranean</tspan><tspan x="21" dy="19">Sea</tspan></text>
+<path d="M300 71Q306 97 297 116T299 159Q293 179 299 199T293 233Q297 249 287 267T290 293" class="map-river"/>
+<ellipse cx="299" cy="124" rx="13" ry="21" fill="#b9d8e1" stroke="#5c8490" stroke-width="2"/>
+<ellipse cx="288" cy="321" rx="13" ry="27" fill="#b9d8e1" stroke="#5c8490" stroke-width="2"/>
+<text x="307" y="188" class="map-water">Jordan</text>
+<text x="314" y="333" class="map-water">Dead Sea</text>
+<text x="398" y="40" class="map-north">N ↑</text>
+<path data-route="shechem-penuel" d="M247 214Q297 205 353 230" class="map-route" hidden/>
+<path data-route="israel-jerusalem" d="M158 171Q170 240 213 305" class="map-route" hidden/>
+<path data-route="judah-bethel" d="M195 355Q180 304 211 277" class="map-route" hidden/>
+<g data-point="dan"><circle cx="285" cy="56" r="5" class="map-pin"/><text x="273" y="61" text-anchor="end">Dan</text><text class="map-person" data-person-at="dan" x="273" y="78" text-anchor="end" hidden></text></g>
+<g data-point="shechem"><circle cx="235" cy="216" r="5" class="map-pin"/><text x="223" y="221" text-anchor="end">Shechem</text><text class="map-person" data-person-at="shechem" x="223" y="238" text-anchor="end" hidden></text></g>
+<g data-point="penuel"><circle cx="365" cy="235" r="5" class="map-pin"/><circle cx="365" cy="235" r="9" class="map-approx"/><text x="377" y="240" text-anchor="start">Penuel*</text><text class="map-person" data-person-at="penuel" x="377" y="257" text-anchor="start" hidden></text></g>
+<g data-point="bethel"><circle cx="222" cy="266" r="5" class="map-pin"/><circle cx="222" cy="266" r="9" class="map-approx"/><text x="210" y="271" text-anchor="end">Bethel*</text><text class="map-person" data-person-at="bethel" x="210" y="288" text-anchor="end" hidden></text></g>
+<g data-point="jerusalem"><circle cx="217" cy="317" r="5" class="map-pin"/><text x="229" y="322" text-anchor="start">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="229" y="339" text-anchor="start" hidden></text></g>
+<g data-point="israel"><path d="M143 164l8 -8m-7 0l8 8" class="map-region-mark"/><text x="136" y="165" text-anchor="end">Israel</text><text class="map-person" data-person-at="israel" x="136" y="182" text-anchor="end" hidden></text></g>
+<g data-point="judah"><path d="M191 372l8 -8m-7 0l8 8" class="map-region-mark"/><text x="184" y="373" text-anchor="end">Judah</text><text class="map-person" data-person-at="judah" x="184" y="390" text-anchor="end" hidden></text></g>
+</svg>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<p class="muted">* Proposed locations. Arrows show general direction. Exact roads and borders stay open.</p>
+<details>
+<summary>Place sources</summary>
+<ul>
+<li><a href="https://ngsba.org/excavations/tel-dan/">Tel Dan excavations</a></li>
+<li><a href="https://www.openbible.info/geo/ancient/a64f355">Proposed sites for Bethel</a></li>
+<li><a href="https://classic.biblegateway.com/resources/encyclopedia-of-the-bible/Jabbok">Penuel and the Jabbok</a></li>
+</ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="bethel-thread">
+<h2 id="bethel-thread">Follow Bethel across the reigns</h2>
+<ol>
+<li>Jeroboam sets up an altar and a calf. <a href="https://www.biblegateway.com/passage/?search=1+Kings+12%3A28-33&amp;version=WEB">1 Kings 12:28–33</a></li>
+<li>A man of God announces judgment at the altar. <a href="https://www.biblegateway.com/passage/?search=1+Kings+13%3A1-5&amp;version=WEB">1 Kings 13:1–5</a></li>
+<li>Amaziah the priest calls Bethel the king’s sanctuary when he confronts Amos. <a href="https://www.biblegateway.com/passage/?search=Amos+7%3A10-17&amp;version=WEB">Amos 7:10–17</a></li>
+<li>Josiah tears down the altar. <a href="https://www.biblegateway.com/passage/?search=2+Kings+23%3A15-18&amp;version=WEB">2 Kings 23:15–18</a></li>
+</ol>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_The_Road_to_the_Divided_Kingdom.html">Previous chapter · The Road to the Divided Kingdom</a>
+<a rel="next" href="Considering_Christ_Jeroboam_and_Rehoboam.html">Next chapter · Jeroboam and Rehoboam</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+14&amp;version=WEB">Next reading · Jeroboam and Rehoboam (1 Kings 14)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "shechem-and-penuel",
+    "passage": "1 Kings 12:25",
+    "title": "Jeroboam builds up Shechem and Penuel",
+    "text": "Jeroboam builds up Shechem in the hill country of Ephraim and lives there. He then goes east of the Jordan and builds up Penuel. Rehoboam rules Judah from Jerusalem.",
+    "comparison": "1 Kings 12:16–24",
+    "places": [
+      "shechem",
+      "penuel",
+      "jerusalem"
+    ],
+    "route": "shechem-penuel",
+    "note": "Shechem to the Penuel area · general direction",
+    "people": {
+      "shechem": "Jeroboam",
+      "jerusalem": "Rehoboam"
+    }
+  },
+  {
+    "id": "jeroboams-concern",
+    "passage": "1 Kings 12:26–27",
+    "title": "Jeroboam fears losing the kingdom",
+    "text": "Jeroboam thinks that if his people go to Yahweh’s temple in Jerusalem to sacrifice, their loyalty will return to Rehoboam. He fears they will kill him. This is the reason Kings gives before it describes the new worship centers.",
+    "comparison": "",
+    "places": [
+      "shechem",
+      "jerusalem"
+    ],
+    "route": "",
+    "note": "Jerusalem is the destination Jeroboam is worried about.",
+    "people": {
+      "shechem": "Jeroboam",
+      "jerusalem": "Rehoboam"
+    }
+  },
+  {
+    "id": "two-calves",
+    "passage": "1 Kings 12:28–30",
+    "title": "Jeroboam puts calves at Bethel and Dan",
+    "text": "Jeroboam takes counsel, makes two gold calves, and tells Israel it is too much to go up to Jerusalem. He places one calf at Bethel and the other at Dan. Kings calls this a sin.",
+    "comparison": "Exodus 32:1–8",
+    "places": [
+      "bethel",
+      "dan",
+      "jerusalem"
+    ],
+    "route": "",
+    "note": "Bethel is near the southern end of Israel. Dan is far to the north.",
+    "people": {}
+  },
+  {
+    "id": "priests-and-feast",
+    "passage": "1 Kings 12:31–33",
+    "title": "Jeroboam appoints priests and sets a feast",
+    "text": "Jeroboam builds shrines, appoints priests from outside the tribe of Levi, and sets a feast for the fifteenth day of the eighth month. At Bethel he goes up to the altar. Kings says he chose the month himself.",
+    "comparison": "Leviticus 23:33–36",
+    "places": [
+      "bethel",
+      "jerusalem"
+    ],
+    "route": "",
+    "note": "The account places the king at the altar in Bethel.",
+    "people": {
+      "bethel": "Jeroboam"
+    }
+  },
+  {
+    "id": "levites-to-judah",
+    "passage": "2 Chronicles 11:13–17",
+    "title": "Priests and Levites go to Judah",
+    "text": "Chronicles says that priests and Levites came to Judah and Jerusalem after Jeroboam kept them from serving as priests of Yahweh. People from the tribes of Israel who wanted to seek Yahweh followed them to Jerusalem to sacrifice.",
+    "comparison": "1 Kings 12:31",
+    "places": [
+      "israel",
+      "jerusalem"
+    ],
+    "route": "israel-jerusalem",
+    "note": "The movement is from Israel toward Judah and Jerusalem. Individual starting places stay open.",
+    "people": {
+      "jerusalem": "Rehoboam"
+    }
+  },
+  {
+    "id": "warning-at-bethel",
+    "passage": "1 Kings 13:1–10",
+    "title": "A man of God from Judah warns Bethel",
+    "text": "A man of God comes from Judah and speaks against the altar at Bethel while Jeroboam is there. He names a future king, Josiah, from David’s house. The altar splits as the man said it would. He prays for Jeroboam, whose hand is restored, and then leaves by a different way.",
+    "comparison": "2 Kings 23:15–18",
+    "places": [
+      "judah",
+      "bethel"
+    ],
+    "route": "judah-bethel",
+    "note": "Judah to Bethel · the man’s hometown and both roads stay open.",
+    "people": {
+      "bethel": "Jeroboam"
+    }
+  },
+  {
+    "id": "two-unnamed-prophets",
+    "passage": "1 Kings 13:11–32",
+    "title": "An old prophet brings the man back",
+    "text": "An old prophet who lives in Bethel goes after the man of God and falsely tells him he can return to eat. The man comes back and eats. After he leaves, a lion kills him on the road. The old prophet buries him and says Yahweh’s word against the altar will come true.",
+    "comparison": "2 Kings 23:16–18",
+    "places": [
+      "bethel"
+    ],
+    "route": "",
+    "note": "The old prophet lives at Bethel. The oak, the road, and the tomb stay open.",
+    "people": {}
+  },
+  {
+    "id": "jeroboam-persists",
+    "passage": "1 Kings 13:33–34",
+    "title": "Jeroboam continues appointing priests",
+    "text": "Jeroboam continues appointing priests at the high places. Kings ties this to the fall of his family. Bethel remains in the story. Amos will speak there, and the account of Josiah will return to this altar.",
+    "comparison": "Amos 7:10–17; 2 Kings 23:15–18",
+    "places": [
+      "bethel",
+      "dan"
+    ],
+    "route": "",
+    "note": "Use the Bethel reading links to follow the site across later reigns.",
+    "people": {}
+  }
+];
+const placeInfo = {"dan": ["Dan", "Jeroboam puts one of the calves at Dan, in the far north. Ancient Dan is identified with Tel Dan."], "shechem": ["Shechem", "Jeroboam builds up Shechem and lives there. This is also where the assembly met Rehoboam."], "penuel": ["Penuel", "Jeroboam builds up Penuel east of the Jordan. The map shows a proposed area near the Jabbok."], "bethel": ["Bethel", "Jeroboam sets up a calf and altar at Bethel. The map uses the commonly proposed area near Beitin."], "jerusalem": ["Jerusalem", "Yahweh’s temple is here. Jeroboam fears that worship there will draw the people back to Rehoboam."], "israel": ["Israel", "Chronicles describes priests, Levites, and others coming from throughout Israel."], "judah": ["Judah", "The man of God comes from Judah. Kings gives the kingdom as his starting point."]};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapRoutes = [...document.querySelectorAll('[data-route]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    point.classList.toggle('scene-place', scene.places.includes(point.dataset.point));
+    point.classList.remove('selected-place');
+  }
+  for (const line of mapRoutes) line.toggleAttribute('hidden', line.dataset.route !== scene.route);
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt] || '';
+    label.textContent = names;
+    label.toggleAttribute('hidden', !names);
+  }
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-bethel-and-dan-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Baasha to Ahab | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.districts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.districts button{text-align:left;line-height:1.2}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.map-region-mark,.map-approx{fill:none;stroke:#6f604c;stroke-width:2}
+.map-approx{stroke-dasharray:2 3}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.map-route{fill:none;stroke:#a04f38;stroke-width:3;stroke-dasharray:5 4;marker-end:url(#route-arrow)}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+.map-event{margin:9px 0;padding:8px 10px;border-left:3px solid #796990;background:#f6f1f7}
+.map-event p{margin:.12em 0 .4em}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 7px}
+.reigns .panel{padding:8px 11px}
+.north-reign{border-left:4px solid var(--israel)}
+.south-reign{border-left:4px solid var(--judah)}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span,.person-note strong{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.person-note{border-left:3px solid var(--line);padding-left:9px;margin:6px 0 10px;font-size:.92rem}
+#scene-kingdom{font-size:.87rem;font-weight:750;margin:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>From Baasha to Ahab</h1>
+<div class="reigns" aria-label="Approximate reigns">
+<div class="panel north-reign"><strong>Israel · North</strong><br>Elah · c. 886/885–885/884 BC<br>Zimri · seven days, c. 885/884 BC<br>Omri · c. 885/884–874/873 BC<br>Tibni · rival, c. 885/884–880 BC<br>Ahab · c. 874/873–853 BC</div>
+<div class="panel south-reign"><strong>Judah · South</strong><br>Asa · c. 911/910–870/869 BC<br>Asa’s reign provides the time markers in 1 Kings 16.</div>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · Approximate reigns. The dates for Omri and Tibni overlap during their rivalry.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p id="scene-kingdom" class="passage">Israel</p>
+<p class="passage" id="passage">1 Kings 16:1–7</p>
+<h2 id="scene-title">Jehu warns Baasha</h2>
+<p id="scene-text">Yahweh speaks against Baasha through Jehu son of Hanani. Baasha had destroyed Jeroboam’s house, then followed Jeroboam’s ways. Yahweh says Baasha’s house will meet the same end. Baasha dies and is buried in Tirzah.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=1+Kings+16%3A1-7&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 450 394" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Israel’s royal seats and their neighbors</title>
+<desc id="map-description">North is up. Sidon is on the coast. Samaria lies west of Tirzah. Jerusalem is farther south, and Jericho is by the Jordan.</desc>
+<defs><marker id="route-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a04f38"/></marker></defs>
+<rect width="450" height="394" rx="9" fill="#f3ead5"/>
+<path d="M0 0H231Q214 45 193 92Q177 126 145 168Q116 215 72 277Q47 312 0 346Z" fill="#cfe4e9"/>
+<text x="20" y="42" class="map-water"><tspan x="20">Mediterranean</tspan><tspan x="20" dy="19">Sea</tspan></text>
+<path d="M299 106Q304 149 299 181T297 239Q293 278 305 330" class="map-river"/>
+<ellipse cx="300" cy="126" rx="14" ry="18" fill="#b9d8e1" stroke="#5c8490" stroke-width="2"/>
+<ellipse cx="307" cy="367" rx="15" ry="33" fill="#b9d8e1" stroke="#5c8490" stroke-width="2"/>
+<text x="314" y="192" class="map-water">Jordan</text>
+<text x="334" y="371" class="map-water">Dead Sea</text>
+<text x="400" y="34" class="map-north">N ↑</text>
+<path data-route="camp-tirzah" d="M106 336Q156 252 246 214" class="map-route" hidden/>
+<path data-route="tirzah-samaria" d="M244 211Q224 200 200 214" class="map-route" hidden/>
+<g data-point="sidon"><circle cx="225" cy="45" r="5" class="map-pin"/><text x="213" y="49" text-anchor="end">Sidon</text><text class="map-person" data-person-at="sidon" x="213" y="66" text-anchor="end" hidden></text></g>
+<g data-point="samaria"><circle cx="189" cy="219" r="5" class="map-pin"/><text x="177" y="223" text-anchor="end">Samaria</text><text class="map-person" data-person-at="samaria" x="177" y="240" text-anchor="end" hidden></text></g>
+<g data-point="tirzah"><circle cx="254" cy="207" r="5" class="map-pin"/><circle cx="254" cy="207" r="9" class="map-approx"/><text x="266" y="212" text-anchor="start">Tirzah*</text><text class="map-person" data-person-at="tirzah" x="266" y="229" text-anchor="start" hidden></text></g>
+<g data-point="bethel"><circle cx="210" cy="281" r="5" class="map-pin"/><circle cx="210" cy="281" r="9" class="map-approx"/><text x="198" y="286" text-anchor="end">Bethel*</text><text class="map-person" data-person-at="bethel" x="198" y="303" text-anchor="end" hidden></text></g>
+<g data-point="jericho"><circle cx="278" cy="309" r="5" class="map-pin"/><text x="291" y="314" text-anchor="start">Jericho</text><text class="map-person" data-person-at="jericho" x="291" y="331" text-anchor="start" hidden></text></g>
+<g data-point="jerusalem"><circle cx="211" cy="345" r="5" class="map-pin"/><text x="223" y="350" text-anchor="start">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="223" y="367" text-anchor="start" hidden></text></g>
+<g data-point="philistia"><path d="M89 347l8 -8m-7 0l8 8" class="map-region-mark"/><text x="82" y="348" text-anchor="end">Philistia</text><text class="map-person" data-person-at="philistia" x="82" y="365" text-anchor="end" hidden></text></g>
+</svg>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Other kingdoms</span>
+</div>
+<p id="people-note" class="person-note" hidden><strong id="people-note-names"></strong> <span id="people-note-text"></span></p>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<p class="muted">* Proposed locations. Arrows show general direction. Exact roads and borders stay open.</p>
+<details><summary>Place sources</summary>
+<ul><li><a href="https://biblia.com/books/fsb/1Ki16.13">Samaria and the hill of Shemer</a></li>
+<li><a href="https://biblical-archaeology.org/en/locations/tirzah/">Tirzah and Tell el-Far’ah North</a></li>
+<li><a href="https://www.openbible.info/geo/ancient/a64f355">Proposed sites for Bethel</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="time-title">
+<h2 id="time-title">Why Omri and Tibni overlap</h2>
+<p>The army proclaims Omri in Asa’s twenty-seventh year. After the contest with Tibni, Kings marks Omri’s reign in Asa’s thirty-first year. The working ranges show the years of rivalry within Omri’s reign.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=1+Kings+16%3A15-24&amp;version=WEB">Read 1 Kings 16:15–24</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Abijam_Asa_Nadab_and_Baasha.html">Previous chapter · Abijam, Asa, Nadab, and Baasha</a>
+<a rel="next" href="Considering_Christ_Elijah_and_the_Widow_at_Zarephath.html">Next chapter · Elijah and the Widow at Zarephath</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+17&amp;version=WEB">Next reading · Elijah and the drought (1 Kings 17)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "jehu-warns-baasha",
+    "passage": "1 Kings 16:1–7",
+    "title": "Jehu warns Baasha",
+    "text": "Yahweh speaks against Baasha through Jehu son of Hanani. Baasha had destroyed Jeroboam’s house, then followed Jeroboam’s ways. Yahweh says Baasha’s house will meet the same end. Baasha dies and is buried in Tirzah.",
+    "comparison": "1 Kings 15:29–34",
+    "places": [
+      "tirzah"
+    ],
+    "route": "",
+    "note": "Tirzah is Baasha’s royal seat. The site of Jehu’s warning stays open.",
+    "people": {
+      "tirzah": "Baasha"
+    },
+    "kingdom": "Israel"
+  },
+  {
+    "id": "elah-and-zimri",
+    "passage": "1 Kings 16:8–14",
+    "title": "Zimri kills Elah in Tirzah",
+    "text": "Elah takes the throne in Asa’s twenty-sixth year. In Asa’s twenty-seventh year, Zimri kills him in Arza’s house and takes the throne. He destroys Baasha’s household, as Jehu had warned.",
+    "comparison": "1 Kings 16:1–4",
+    "places": [
+      "tirzah"
+    ],
+    "route": "",
+    "note": "Kings names Tirzah and Arza’s house. The house’s exact site stays open.",
+    "people": {
+      "tirzah": "Elah, Zimri"
+    },
+    "kingdom": "Israel"
+  },
+  {
+    "id": "omri-from-the-camp",
+    "passage": "1 Kings 16:15–20",
+    "title": "The army makes Omri king",
+    "text": "Zimri reigns seven days. The army at Gibbethon hears what he has done and makes its commander Omri king. Omri besieges Tirzah. When the city falls, Zimri dies in the fire he sets in the royal palace.",
+    "comparison": "1 Kings 15:27–28",
+    "places": [
+      "philistia",
+      "tirzah"
+    ],
+    "route": "camp-tirzah",
+    "note": "The arrow shows the general direction from the Philistine region to Tirzah. Gibbethon’s exact site stays open.",
+    "people": {
+      "tirzah": "Zimri"
+    },
+    "kingdom": "Israel"
+  },
+  {
+    "id": "omri-and-tibni",
+    "passage": "1 Kings 16:21–23",
+    "title": "Israel divides between Omri and Tibni",
+    "text": "After Zimri’s death, part of Israel follows Omri and part follows Tibni son of Ginath. Omri’s supporters prevail. Tibni dies, and Omri rules Israel. Kings says Omri ruled six years in Tirzah.",
+    "comparison": "",
+    "places": [
+      "tirzah"
+    ],
+    "route": "",
+    "note": "Tirzah is Omri’s royal seat. Kings leaves Tibni’s base and the site of his death open.",
+    "people": {
+      "tirzah": "Omri"
+    },
+    "kingdom": "Israel"
+  },
+  {
+    "id": "omri-builds-samaria",
+    "passage": "1 Kings 16:24–28",
+    "title": "Omri builds Samaria",
+    "text": "Omri buys a hill from Shemer and builds a city he names Samaria. It becomes Israel’s royal seat. Kings says Omri continues in the ways of Jeroboam. Omri is buried in Samaria, and Ahab succeeds him.",
+    "comparison": "1 Kings 16:29",
+    "places": [
+      "tirzah",
+      "samaria"
+    ],
+    "route": "tirzah-samaria",
+    "note": "The royal seat moves west from Tirzah to Samaria. The arrow gives general direction.",
+    "people": {
+      "samaria": "Omri"
+    },
+    "kingdom": "Israel"
+  },
+  {
+    "id": "ahab-and-jezebel",
+    "passage": "1 Kings 16:29–33",
+    "title": "Ahab sets up an altar for Baal",
+    "text": "Ahab begins to reign in Asa’s thirty-eighth year. He marries Jezebel, daughter of Ethbaal, king of the Sidonians. Ahab serves Baal and builds a house and altar for Baal in Samaria.",
+    "comparison": "1 Kings 12:28–33",
+    "places": [
+      "samaria",
+      "sidon",
+      "jerusalem"
+    ],
+    "route": "",
+    "note": "Samaria is the site of Ahab’s temple to Baal. Sidon shows Jezebel’s family connection.",
+    "people": {
+      "samaria": "Ahab",
+      "sidon": "Ethbaal",
+      "jerusalem": "Asa"
+    },
+    "kingdom": "Israel"
+  },
+  {
+    "id": "hiel-rebuilds-jericho",
+    "passage": "1 Kings 16:34",
+    "title": "Hiel rebuilds Jericho",
+    "text": "During Ahab’s reign, Hiel of Bethel rebuilds Jericho. Kings records the loss of his sons Abiram and Segub and connects their deaths to Yahweh’s word through Joshua.",
+    "comparison": "Joshua 6:26",
+    "places": [
+      "jericho",
+      "bethel"
+    ],
+    "route": "",
+    "note": "Jericho is the rebuilding site. Bethel identifies Hiel’s home connection.",
+    "people": {},
+    "kingdom": "Israel"
+  }
+];
+const placeInfo = {"sidon": ["Sidon", "Kings identifies Ethbaal as king of the Sidonians and as Jezebel’s father."], "samaria": ["Samaria", "Omri buys the hill and builds Samaria. Ahab later builds a temple for Baal here."], "tirzah": ["Tirzah", "Tirzah is the royal seat before Samaria. Tell el-Far’ah North is the commonly identified site."], "bethel": ["Bethel", "Hiel is identified as a Bethelite. The map uses a proposed location near Beitin."], "jericho": ["Jericho", "Hiel rebuilds Jericho in Ahab’s reign. Kings links this to Joshua’s earlier words."], "jerusalem": ["Jerusalem", "Asa rules Judah from Jerusalem during the northern successions in this chapter."], "philistia": ["Philistia", "Gibbethon belonged to the Philistines. The map shows the region because the camp’s location stays open."]};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapRoutes = [...document.querySelectorAll('[data-route]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Asa: 'judah', Baasha: 'israel', Elah: 'israel', Zimri: 'israel',
+  Omri: 'israel', Ahab: 'israel', Ethbaal: 'other'
+};
+const peopleNotes = {
+  'jehu-warns-baasha': ['Jehu son of Hanani', 'A prophet addressing the king of Israel. The place where he spoke stays open.'],
+  'omri-from-the-camp': ['Omri', 'The army makes him king at the camp near Gibbethon. The exact site stays open.'],
+  'omri-and-tibni': ['Tibni', 'A rival for the throne of Israel. His base stays open.']
+};
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const line of mapRoutes) line.toggleAttribute('hidden', line.dataset.route !== scene.route);
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.textContent = (index ? ', ' : '') + name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  const note = peopleNotes[scene.id];
+  get('people-note').hidden = !note;
+  if (note) {
+    const [names, message] = note;
+    const label = get('people-note-names');
+    label.textContent = names + ' ·';
+    label.dataset.realm = scene.kingdom === 'Israel' ? 'israel' : 'judah';
+    get('people-note-text').textContent = message;
+  }
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-from-baasha-to-ahab-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-kingdom').textContent = scene.kingdom;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

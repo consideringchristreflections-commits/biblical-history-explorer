@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joash and the Temple Repairs | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.reigns p{background:var(--paper);border-left:4px solid var(--realm-color);margin:0;padding:7px 9px}
+.region-name{font-size:14px;letter-spacing:1px}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Joash and the Temple Repairs</h1>
+<p class="era">2 Kings 12 · With scenes from 2 Chronicles 24</p>
+<div class="reigns" aria-label="Approximate reigns">
+<p data-realm="judah"><strong>Judah</strong><br>Joash · c. 835–796 BC</p>
+<p data-realm="israel"><strong>Israel</strong><br>Jehu, then Jehoahaz and Jehoash overlap this reign</p>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · Kings counts forty years for Joash in Jerusalem.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 12:1–3</p>
+<h2 id="scene-title">Joash rules under Jehoiada’s guidance</h2>
+<p id="scene-text">Joash, also called Jehoash, rules forty years in Jerusalem. His mother is Zibiah of Beersheba. Kings says Joash does what is right while Jehoiada teaches him. The people still sacrifice and burn incense at the high places.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+12%3A1-3&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 430 326" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Jerusalem, Gath, Beersheba, and Damascus</title>
+<desc id="map-description">Gath lies west of Jerusalem, Beersheba lies southwest, and Damascus is to the northeast. Arrows indicate the intended direction toward Jerusalem in Kings and the movement of plunder toward Damascus in Chronicles.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="430" height="326" rx="9" fill="#f3ead5"/>
+<path d="M0 0H109Q90 58 65 113Q46 162 28 222L0 271Z" fill="#cfe4e9"/>
+<path d="M270 44Q264 75 267 103T265 158Q258 180 263 213" class="water-line"/>
+<ellipse cx="268" cy="92" rx="9" ry="16" fill="#b9d8e1" stroke="#5c8490"/>
+<path d="M255 206Q270 201 274 222L275 256L266 275L255 264L250 231Z" fill="#b9d8e1" stroke="#5c8490"/>
+<text x="12" y="44" class="water-label"><tspan x="12">Med.</tspan><tspan x="12" dy="18">Sea</tspan></text>
+<text x="278" y="168" class="water-label">Jordan</text>
+<text x="283" y="253" class="water-label">Dead Sea</text>
+<text x="387" y="26">N ↑</text>
+<g aria-hidden="true">
+<path data-movement="threat" class="travel-arrow" d="M124 228L194 216" hidden/>
+<path data-movement="plunder" class="travel-arrow" d="M215 199L340 65" hidden/>
+</g>
+<g data-point="damascus"><circle cx="350" cy="57" r="5" class="city-pin"/><text x="336" y="55" text-anchor="end">Damascus</text></g>
+<g data-point="gath"><circle cx="110" cy="231" r="5" class="city-pin"/><text x="98" y="229" text-anchor="end">Gath</text><text class="map-person" data-person-at="gath" x="97" y="248" text-anchor="end" hidden></text></g>
+<g data-point="jerusalem"><circle cx="207" cy="212" r="5" class="city-pin"/><text x="216" y="204">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="221" y="228" hidden></text></g>
+<g data-point="beersheba"><circle cx="134" cy="284" r="5" class="city-pin"/><text x="147" y="291">Beersheba</text></g>
+</svg>
+<p class="muted map-caption">Dashed arrows · general movement of the threat or plunder</p>
+<div class="local-places" aria-label="Named locations in Jerusalem">
+<p data-point="temple" hidden><strong>Yahweh’s house</strong> · Temple in Jerusalem</p>
+<p data-point="millo" hidden><strong>Millo and Silla</strong> · Precise site open</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Aram · Other kingdoms</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and place sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI12.htm">2 Kings 12 in the World English Bible</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+24&amp;version=WEB">2 Chronicles 24 in the World English Bible</a></li>
+<li><a href="https://biblical-archaeology.org/en/locations/gath/">Gath and Tell es-Safi</a></li>
+<li><a href="https://www.openbible.info/geo/ancient/ab56451">Silla and its association with Millo</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">The Temple at three points in Joash’s life</h2>
+<p>As a child, Joash is hidden in Yahweh’s house. As king, he arranges for it to be repaired. Later, Chronicles says that he orders the death of Jehoiada’s son Zechariah in the Temple court.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Kings+11%3A2-3%3B+2+Kings+12%3A9-15%3B+2+Chronicles+24%3A20-22&amp;version=WEB">Read the three scenes together</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Athaliah_and_Joash_the_Hidden_Heir.html">Previous chapter · Athaliah and Joash, the Hidden Heir</a>
+<a rel="next" href="Considering_Christ_Israels_Kings_and_Elishas_Last_Days.html">Next chapter · Israel’s Kings and Elisha’s Last Days</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+13&amp;version=WEB">Next reading · Israel’s kings and Elisha’s last days (2 Kings 13)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "joash-rules-in-jerusalem",
+    "passage": "2 Kings 12:1–3",
+    "title": "Joash rules under Jehoiada’s guidance",
+    "text": "Joash, also called Jehoash, rules forty years in Jerusalem. His mother is Zibiah of Beersheba. Kings says Joash does what is right while Jehoiada teaches him. The people still sacrifice and burn incense at the high places.",
+    "places": [
+      "jerusalem",
+      "beersheba"
+    ],
+    "note": "Jerusalem is the royal seat. Beersheba is named as Zibiah’s home.",
+    "people": {
+      "jerusalem": "Joash"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 24:1–3"
+  },
+  {
+    "id": "repairs-have-stalled",
+    "passage": "2 Kings 12:4–8",
+    "title": "The Temple repairs stall",
+    "text": "Joash tells the priests to use money brought to Yahweh’s house to repair the damage. By the twenty-third year of his reign the work still has not been done. Joash calls in Jehoiada and the priests and changes how the repair money will be handled.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "note": "The repairs concern Yahweh’s house in Jerusalem.",
+    "people": {
+      "jerusalem": "Joash, Jehoiada"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 24:4–7"
+  },
+  {
+    "id": "the-chest-and-the-workers",
+    "passage": "2 Kings 12:9–16",
+    "title": "A collection chest and paid workers",
+    "text": "Jehoiada sets out a chest for the gifts. The king’s scribe and the high priest deal with the money, and the overseers pay builders, carpenters, and stoneworkers and buy supplies. Chronicles adds that after the repairs, surplus money is used to make vessels for worship.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "note": "Kings places the collection chest beside the altar. Chronicles describes a chest outside at the gate of Yahweh’s house.",
+    "people": {
+      "jerusalem": "Jehoiada"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 24:8–14"
+  },
+  {
+    "id": "after-jehoiada-dies",
+    "passage": "2 Chronicles 24:15–19",
+    "title": "After Jehoiada dies, Judah turns away",
+    "text": "Chronicles says Jehoiada is buried among the kings in David’s city. After his death, Joash listens to the leaders of Judah. They abandon Yahweh’s house and serve idols. Yahweh sends prophets to bring them back, but they do not listen.",
+    "places": [
+      "jerusalem"
+    ],
+    "note": "Chronicles names David’s city for Jehoiada’s burial and describes the people turning away in Judah and Jerusalem.",
+    "people": {
+      "jerusalem": "Joash"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "zechariah-speaks-in-the-court",
+    "passage": "2 Chronicles 24:20–22",
+    "title": "Zechariah speaks and is killed",
+    "text": "God’s Spirit comes on Zechariah, Jehoiada’s son. He tells the people they have forsaken Yahweh. At Joash’s command, Zechariah is stoned in the Temple court. Chronicles recalls the kindness Jehoiada had shown to Joash.",
+    "places": [
+      "jerusalem",
+      "temple"
+    ],
+    "note": "The account places Zechariah’s death in the court of Yahweh’s house.",
+    "people": {
+      "jerusalem": "Zechariah, Joash"
+    },
+    "movement": null,
+    "comparison": "2 Kings 11:4–12"
+  },
+  {
+    "id": "hazael-captures-gath",
+    "passage": "2 Kings 12:17–18",
+    "title": "Hazael takes Gath and threatens Jerusalem",
+    "text": "Hazael of Aram captures Gath and turns his attention to Jerusalem. Joash sends him dedicated gifts and gold from the Temple and palace treasuries. Kings says Hazael goes away from Jerusalem.",
+    "places": [
+      "gath",
+      "jerusalem"
+    ],
+    "note": "The arrow shows Hazael’s intended direction from Gath toward Jerusalem. The exact route stays open.",
+    "people": {
+      "gath": "Hazael",
+      "jerusalem": "Joash"
+    },
+    "movement": "threat",
+    "comparison": null
+  },
+  {
+    "id": "chronicles-records-an-invasion",
+    "passage": "2 Chronicles 24:23–24",
+    "title": "Chronicles records an attack on Judah",
+    "text": "Chronicles tells how an army from Aram attacks Judah and Jerusalem, kills Judah’s leaders, and sends plunder to the king of Damascus. It connects Judah’s defeat with turning away from Yahweh.",
+    "places": [
+      "jerusalem",
+      "damascus"
+    ],
+    "note": "Chronicles names where the plunder goes. How this account fits with the episode at Gath in Kings stays open.",
+    "people": {},
+    "movement": "plunder",
+    "comparison": "2 Kings 12:17–18"
+  },
+  {
+    "id": "amaziah-succeeds-joash",
+    "passage": "2 Kings 12:19–21",
+    "title": "Joash is killed and Amaziah succeeds him",
+    "text": "Joash’s own servants conspire against him and kill him. Kings names the house of Millo on the way down to Silla. Chronicles adds that Joash is wounded before his servants kill him and that his burial in David’s city is outside the royal tombs. His son Amaziah becomes king.",
+    "places": [
+      "jerusalem",
+      "millo"
+    ],
+    "note": "Kings names Millo and Silla. The precise site stays open.",
+    "people": {
+      "jerusalem": "Amaziah"
+    },
+    "movement": null,
+    "comparison": "2 Chronicles 24:25–27"
+  }
+];
+
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "Judah’s capital. It is the setting of the repairs and the last events of Joash’s reign."
+  ],
+  "beersheba": [
+    "Beersheba",
+    "The hometown named for Joash’s mother, Zibiah. It lies south of Jerusalem."
+  ],
+  "temple": [
+    "Yahweh’s house",
+    "People give toward the repairs here. Chronicles also names the Temple court as the place where Zechariah is killed."
+  ],
+  "gath": [
+    "Gath",
+    "A Philistine city usually identified with Tell es-Safi. Kings says Hazael captures it before turning toward Jerusalem."
+  ],
+  "damascus": [
+    "Damascus",
+    "Chronicles says the Aramean army sends plunder to the king of Damascus."
+  ],
+  "millo": [
+    "Millo and Silla",
+    "Kings names the house of Millo on the way down to Silla. The map leaves the precise site open."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Joash: 'judah', Jehoiada: 'judah', Zechariah: 'judah', Amaziah: 'judah', Hazael: 'other'
+};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-joash-and-the-temple-repairs-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

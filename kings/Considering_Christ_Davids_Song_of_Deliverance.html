@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David’s Song of Deliverance | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+blockquote{margin:14px 0;background:#f4f5ed;border-left:3px solid #648372;padding:9px 12px;font-family:Georgia,serif}
+blockquote p{margin:0}
+blockquote footer{font:.9rem/1.4 system-ui,sans-serif;margin-top:4px;color:var(--muted)}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>David’s Song of Deliverance</h1>
+<p class="era">2 Samuel 22 · David looks back · Exact year open</p>
+</header>
+<nav class="controls" aria-label="Song scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Samuel 22:1–7</p>
+<h2 id="scene-title">David calls Yahweh his rock</h2>
+<p id="scene-text">David looks back on being rescued from his enemies, including Saul. He calls Yahweh his rock, fortress, and deliverer. In his distress he calls out, and Yahweh hears him.</p>
+<blockquote><p id="quote">“my rock, my fortress”</p><footer id="quote-reference">2 Samuel 22:2 · WEB</footer></blockquote>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Samuel+22%3A1-7&amp;version=WEB">Read 2 Samuel 22:1–7 (WEB)</a></p>
+<p id="cross-reference"><a id="cross-link" href="https://www.biblegateway.com/passage/?search=Psalm+18&amp;version=WEB">Compare Psalm 18</a></p>
+</article>
+<aside class="panel context" aria-labelledby="context-title">
+<h2 id="context-title">The song in David’s story</h2>
+<dl>
+<dt>When</dt>
+<dd>The song follows the Philistine battles in the book. Its opening looks back on David’s rescue from Saul and his other enemies. The year and place of the song are open.</dd>
+<dt>What to follow</dt>
+<dd>David moves from rescue and refuge to the help Yahweh gave him as king. The last verse reaches forward to David’s offspring.</dd>
+</dl>
+</aside>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="next" href="Considering_Christ_Davids_Last_Words.html">Next chapter · David’s Last Words</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Samuel+23%3A1-7&amp;version=WEB">Next reading · David’s last words (2 Samuel 23:1–7)</a>
+</nav>
+<noscript><p><a href="https://www.biblegateway.com/passage/?search=2+Samuel+22&amp;version=WEB">Read the full chapter (WEB)</a></p></noscript>
+</main>
+<script>
+const scenes = [
+  {
+    id: 'rock-and-refuge', verses: '1–7', title: 'David calls Yahweh his rock',
+    text: 'David looks back on being rescued from his enemies, including Saul. He calls Yahweh his rock, fortress, and deliverer. In his distress he calls out, and Yahweh hears him.',
+    quote: 'my rock, my fortress', verse: 2
+  },
+  {
+    id: 'drawn-from-the-waters', verses: '8–20', title: 'Yahweh draws David out',
+    text: 'David pictures the earth shaking and Yahweh thundering from heaven. Then the picture narrows to one man in danger. Yahweh draws David out of deep waters, rescues him from enemies stronger than he is, and brings him into a wide place.',
+    quote: 'many waters', verse: 17
+  },
+  {
+    id: 'mercy-and-pride', verses: '21–28', title: 'Yahweh saves the afflicted',
+    text: 'David says Yahweh has seen how he has walked and rewarded him. He then widens his view. Yahweh shows mercy to the merciful, saves the afflicted, and brings down the proud.',
+    quote: 'save the afflicted people', verse: 28
+  },
+  {
+    id: 'lamp-and-strength', verses: '29–37', title: 'Yahweh lights David’s darkness',
+    text: 'David calls Yahweh his lamp. He credits Yahweh with giving him strength, training his hands, and keeping his feet steady. The rock and shield from the opening verses appear again.',
+    quote: 'you are my lamp', verse: 29
+  },
+  {
+    id: 'enemies-and-nations', verses: '38–46', title: 'David remembers his battles',
+    text: 'David recalls pursuing his enemies and says Yahweh gave him strength for battle. He also speaks of being rescued from strife among his own people and being placed over nations.',
+    quote: 'the strivings of my people', verse: 44
+  },
+  {
+    id: 'david-and-his-offspring', verses: '47–51', title: 'David praises Yahweh among the nations',
+    text: 'David blesses Yahweh as the rock of his salvation. He ends by praising Yahweh for the deliverance he gives his king and the lasting kindness he shows to David and his offspring.',
+    quote: 'to David and to his offspring', verse: 51,
+    comparison: ['Read Yahweh’s promise about David’s house · 2 Samuel 7:12–16', '2 Samuel 7:12–16']
+  }
+];
+
+const get = id => document.getElementById(id);
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-2-samuel-22-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = '2 Samuel 22:' + scene.verses;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('quote').textContent = '“' + scene.quote + '”';
+  get('quote-reference').textContent = '2 Samuel 22:' + scene.verse + ' · WEB';
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  const [label, reference] = scene.comparison ?? ['Compare Psalm 18', 'Psalm 18'];
+  get('cross-link').textContent = label;
+  get('cross-link').href = bibleUrl(reference);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

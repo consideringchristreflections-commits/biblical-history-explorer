@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahab and Ben-Hadad | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.districts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.districts button{text-align:left;line-height:1.2}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.map-region-mark,.map-approx{fill:none;stroke:#6f604c;stroke-width:2}
+.map-approx{stroke-dasharray:2 3}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.map-route{fill:none;stroke:#a04f38;stroke-width:3;stroke-dasharray:5 4;marker-end:url(#route-arrow)}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+.map-event{margin:9px 0;padding:8px 10px;border-left:3px solid #796990;background:#f6f1f7}
+.map-event p{margin:.12em 0 .4em}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 7px}
+.reigns .panel{padding:8px 11px}
+.north-reign{border-left:4px solid var(--israel)}
+.south-reign{border-left:4px solid var(--judah)}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span,.person-note strong{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.person-note{border-left:3px solid var(--line);padding-left:9px;margin:6px 0 10px;font-size:.92rem}
+#scene-kingdom{font-size:.87rem;font-weight:750;margin:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Ahab and Ben-Hadad</h1>
+<div class="reigns" aria-label="Approximate reigns">
+<div class="panel north-reign"><strong>Israel · North</strong><br>Ahab · c. 874/873–853 BC</div>
+<div class="panel south-reign"><strong>Judah · South</strong><br>Asa and then Jehoshaphat during Ahab’s reign</div>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · The two encounters are told in successive years. Their exact BC dates stay open.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p id="scene-kingdom" class="passage">Israel</p>
+<p class="passage" id="passage">1 Kings 20:1–12</p>
+<h2 id="scene-title">Ben-Hadad besieges Samaria</h2>
+<p id="scene-text">Ben-Hadad, king of Aram, surrounds Samaria and demands silver, gold, and members of Ahab’s household. Ahab agrees at first. When Ben-Hadad says his servants will search the houses and take what they want, Ahab consults the elders and refuses the new demand.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=1+Kings+20%3A1-12&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 475 320" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Samaria, Damascus, and the proposed Aphek area</title>
+<desc id="map-description">North is up. Samaria is southwest of Damascus. A dashed circle shows a proposed area for Aphek east of the Sea of Galilee.</desc>
+<rect width="475" height="320" rx="9" fill="#f3ead5"/>
+<path d="M0 0H176Q166 67 134 121Q99 182 57 248L0 277Z" fill="#cfe4e9"/>
+<path d="M290 75Q295 95 292 143Q284 179 294 212T296 320" class="map-river"/>
+<ellipse cx="292" cy="131" rx="14" ry="21" fill="#b9d8e1" stroke="#5c8490" stroke-width="2"/>
+<text x="20" y="40" class="map-water"><tspan x="20">Mediterranean</tspan><tspan x="20" dy="19">Sea</tspan></text>
+<text x="267" y="111" text-anchor="end" class="map-water">Sea of Galilee</text>
+<text x="309" y="229" class="map-water">Jordan</text>
+<text x="425" y="32" class="map-north">N ↑</text>
+<g data-point="samaria"><circle cx="209" cy="248" r="5" class="map-pin"/><text x="197" y="253" text-anchor="end">Samaria</text><text class="map-person" data-person-at="samaria" x="197" y="270" text-anchor="end" hidden></text></g>
+<g data-point="damascus"><circle cx="352" cy="61" r="5" class="map-pin"/><text x="340" y="65" text-anchor="end">Damascus</text><text class="map-person" data-person-at="damascus" x="340" y="82" text-anchor="end" hidden></text></g>
+<g data-point="aphek"><ellipse cx="325" cy="153" rx="14" ry="13" class="map-approx"/><text x="338" y="158" text-anchor="start">Aphek area</text><text class="map-person" data-person-at="aphek" x="338" y="175" text-anchor="start" hidden></text></g>
+</svg>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="judah">Judah · South</span>
+<span data-realm="other">Other kingdoms</span>
+</div>
+<p id="people-note" class="person-note" hidden><strong id="people-note-names"></strong> <span id="people-note-text"></span></p>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<p class="muted">The dashed outline shows a proposed area for Aphek. The roads stay open.</p>
+<details><summary>Place sources</summary>
+<ul><li><a href="https://www.openbible.info/geo/ancient/a6fc60d">Proposed sites for Aphek</a></li>
+<li><a href="https://biblia.com/books/fsb/1Ki16.13">Samaria and Omri’s royal seat</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">What Yahweh wants Ahab to know</h2>
+<p>At Samaria and again in the Aphek account, a messenger tells Ahab that the victory will show him who Yahweh is. At the end, another prophetic message holds the king accountable for the choice he made.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=1+Kings+20%3A13%2C28%2C41-43&amp;version=WEB">Read the three messages together</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Elijah_Goes_to_Horeb.html">Previous chapter · Elijah Goes to Horeb</a>
+<a rel="next" href="Considering_Christ_Naboths_Vineyard.html">Next chapter · Naboth’s Vineyard</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+21&amp;version=WEB">Next reading · Naboth’s vineyard (1 Kings 21)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "samaria-besieged",
+    "passage": "1 Kings 20:1–12",
+    "title": "Ben-Hadad besieges Samaria",
+    "text": "Ben-Hadad, king of Aram, surrounds Samaria and demands silver, gold, and members of Ahab’s household. Ahab agrees at first. When Ben-Hadad says his servants will search the houses and take what they want, Ahab consults the elders and refuses the new demand.",
+    "comparison": "",
+    "places": [
+      "samaria",
+      "damascus"
+    ],
+    "route": "",
+    "note": "The siege is at Samaria. Damascus gives the setting of Ben-Hadad’s kingdom.",
+    "people": {
+      "samaria": "Ahab, Ben-Hadad"
+    },
+    "kingdom": "Israel and Aram"
+  },
+  {
+    "id": "word-at-samaria",
+    "passage": "1 Kings 20:13–21",
+    "title": "Yahweh sends a word to Ahab",
+    "text": "An unnamed prophet says Yahweh will give the larger army into Ahab’s hand so Ahab will know who Yahweh is. Israel goes out from Samaria and wins. Ben-Hadad escapes.",
+    "comparison": "",
+    "places": [
+      "samaria"
+    ],
+    "route": "",
+    "note": "Samaria is the city from which the Israelites go out.",
+    "people": {
+      "samaria": "Ahab"
+    },
+    "kingdom": "Israel and Aram"
+  },
+  {
+    "id": "return-of-the-year",
+    "passage": "1 Kings 20:22–27",
+    "title": "Aram returns and Israel goes to Aphek",
+    "text": "The prophet warns Ahab that the king of Aram will return the following year. Ben-Hadad’s advisers say Israel’s God is a god of the hills and expect a different outcome on level ground. Ben-Hadad brings his army to Aphek.",
+    "comparison": "",
+    "places": [
+      "samaria",
+      "aphek"
+    ],
+    "route": "",
+    "note": "Aphek is named as the setting of the second encounter. Its exact location stays open.",
+    "people": {},
+    "kingdom": "Israel and Aram"
+  },
+  {
+    "id": "word-at-aphek",
+    "passage": "1 Kings 20:28–30",
+    "title": "Yahweh answers Aram’s claim",
+    "text": "A man of God tells Ahab that Yahweh will give him victory because the Arameans say Yahweh is God of the hills only. Israel prevails. The survivors flee into Aphek, where the city wall falls, and Ben-Hadad hides in an inner room.",
+    "comparison": "1 Kings 20:13",
+    "places": [
+      "aphek"
+    ],
+    "route": "",
+    "note": "The armies face each other near Aphek. Their camps and the wall’s exact location stay open.",
+    "people": {},
+    "kingdom": "Israel and Aram"
+  },
+  {
+    "id": "ben-hadad-asks-to-live",
+    "passage": "1 Kings 20:31–34",
+    "title": "Ahab releases Ben-Hadad after a treaty",
+    "text": "Ben-Hadad’s servants plead for his life. Ahab calls him his brother. Ben-Hadad offers to return cities and grant Ahab trading rights in Damascus. Ahab makes a treaty and lets him go.",
+    "comparison": "",
+    "places": [
+      "aphek",
+      "damascus",
+      "samaria"
+    ],
+    "route": "",
+    "note": "Aphek is the setting for the treaty. Damascus and Samaria are named in its terms.",
+    "people": {},
+    "kingdom": "Israel and Aram"
+  },
+  {
+    "id": "a-prophet-waits-on-the-road",
+    "passage": "1 Kings 20:35–40",
+    "title": "A prophet asks Ahab to judge a case",
+    "text": "A member of a prophetic group disguises himself and waits for the king by the road. He tells of a prisoner he was told to guard who got away. Ahab says the man has already decided his own judgment.",
+    "comparison": "",
+    "places": [
+      "samaria"
+    ],
+    "route": "",
+    "note": "The place on the road where the prophet waits stays open. Samaria is Ahab’s destination.",
+    "people": {},
+    "kingdom": "Israel and Aram"
+  },
+  {
+    "id": "ahab-returns-to-samaria",
+    "passage": "1 Kings 20:41–43",
+    "title": "Ahab hears Yahweh’s judgment",
+    "text": "The man removes his disguise and Ahab recognizes him as a prophet. He says Yahweh will hold Ahab responsible for letting Ben-Hadad go. Ahab goes home to Samaria angry and troubled.",
+    "comparison": "1 Kings 20:31–34",
+    "places": [
+      "samaria"
+    ],
+    "route": "",
+    "note": "The warning is on the road. The chapter ends in Samaria.",
+    "people": {
+      "samaria": "Ahab"
+    },
+    "kingdom": "Israel and Aram"
+  }
+];
+const placeInfo = {"samaria": ["Samaria", "Ahab’s capital, where the first siege and the end of the chapter are set."], "damascus": ["Damascus", "Damascus is named in the treaty. The roads and the exact places of the negotiations stay open."], "aphek": ["Aphek area", "Tel Ein Gev and Fiq, near the east side of the Sea of Galilee, are among the proposed sites. The area is approximate."]};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {Ahab: 'israel', 'Ben-Hadad': 'other'};
+const peopleNotes = {
+  'word-at-samaria': ['Unnamed prophet', 'Speaks to Ahab in the setting of the siege. The exact meeting spot stays open.'],
+  'word-at-aphek': ['Man of God', 'Speaks to the king in the Aphek account. Kings leaves his name and the exact meeting spot open.'],
+  'ben-hadad-asks-to-live': ['Treaty at Aphek', 'Ahab and Ben-Hadad make a treaty in the Aphek account. The meeting spot stays open.'],
+  'a-prophet-waits-on-the-road': ['Unnamed prophet', 'A member of a prophetic group speaks to Ahab on the road. The place stays open.']
+};
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.textContent = (index ? ', ' : '') + name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  const note = peopleNotes[scene.id];
+  get('people-note').hidden = !note;
+  if (note) {
+    const [names, message] = note;
+    const label = get('people-note-names');
+    label.textContent = names + ' ·';
+    label.dataset.realm = scene.id === 'ben-hadad-asks-to-live' ? 'other' : 'israel';
+    get('people-note-text').textContent = message;
+  }
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-ahab-and-ben-hadad-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-kingdom').textContent = scene.kingdom;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

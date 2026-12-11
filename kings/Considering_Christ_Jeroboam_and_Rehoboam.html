@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeroboam and Rehoboam | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.districts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.districts button{text-align:left;line-height:1.2}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.map-region-mark,.map-approx{fill:none;stroke:#6f604c;stroke-width:2}
+.map-approx{stroke-dasharray:2 3}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.map-route{fill:none;stroke:#a04f38;stroke-width:3;stroke-dasharray:5 4;marker-end:url(#route-arrow)}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+.map-event{margin:9px 0;padding:8px 10px;border-left:3px solid #796990;background:#f6f1f7}
+.map-event p{margin:.12em 0 .4em}
+.reigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 7px}
+.reigns .panel{padding:8px 11px}
+.north-reign{border-left:4px solid #648372}
+.south-reign{border-left:4px solid #a04f38}
+#scene-kingdom{font-size:.87rem;font-weight:750;margin:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Jeroboam and Rehoboam</h1>
+<div class="reigns" aria-label="Approximate reigns">
+<div class="panel north-reign"><strong>Israel · North</strong><br>Jeroboam I · c. 931/930–910 BC</div>
+<div class="panel south-reign"><strong>Judah · South</strong><br>Rehoboam · c. 931/930–913 BC</div>
+</div>
+<p class="era"><a href="https://www.understandchristianity.com/timelines/chronology-old-testament-kings/">Working reign dates</a> · Kings gives no year for the visit to Ahijah.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p id="scene-kingdom" class="passage">Judah</p>
+<p class="passage" id="passage">2 Chronicles 11:5–12</p>
+<h2 id="scene-title">Rehoboam fortifies towns in Judah</h2>
+<p id="scene-text">Rehoboam lives in Jerusalem and strengthens a chain of towns in Judah and Benjamin. He puts commanders and supplies in them. The list includes Bethlehem, Hebron, and Lachish.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Chronicles+11%3A5-12&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 450 394" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Map of the first two kingdoms</title>
+<desc id="map-description">North is up. Tirzah and Shiloh lie north of Jerusalem. Hebron, Bethlehem, and Lachish lie to its south or southwest. Egypt is shown off the main map to the southwest.</desc>
+<defs><marker id="route-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a04f38"/></marker></defs>
+<rect width="450" height="394" rx="9" fill="#f3ead5"/>
+<path d="M0 0H185Q164 32 154 81Q145 123 110 163Q92 206 62 251Q39 282 0 308Z" fill="#cfe4e9"/>
+<text x="20" y="43" class="map-water"><tspan x="20">Mediterranean</tspan><tspan x="20" dy="19">Sea</tspan></text>
+<path d="M306 0Q302 38 309 76T305 139Q308 169 299 200T300 254" class="map-river"/>
+<ellipse cx="302" cy="296" rx="16" ry="43" fill="#b9d8e1" stroke="#5c8490" stroke-width="2"/>
+<text x="320" y="166" class="map-water">Jordan</text>
+<text x="323" y="306" class="map-water">Dead Sea</text>
+<text x="397" y="40" class="map-north">N ↑</text>
+<path d="M26 342H135V385H26Z" fill="#efe4ce" stroke="#aa9270" stroke-dasharray="4 3"/>
+<path data-route="egypt-judah" d="M139 361Q166 324 233 267" class="map-route" hidden/>
+<path data-route="shiloh-tirzah" d="M249 123Q251 94 263 77" class="map-route" hidden/>
+<g data-point="tirzah"><circle cx="265" cy="65" r="5" class="map-pin"/><circle cx="265" cy="65" r="9" class="map-approx"/><text x="277" y="70" text-anchor="start">Tirzah*</text><text class="map-person" data-person-at="tirzah" x="277" y="87" text-anchor="start" hidden></text></g>
+<g data-point="shiloh"><circle cx="245" cy="135" r="5" class="map-pin"/><text x="233" y="140" text-anchor="end">Shiloh</text><text class="map-person" data-person-at="shiloh" x="233" y="157" text-anchor="end" hidden></text></g>
+<g data-point="jerusalem"><circle cx="218" cy="236" r="5" class="map-pin"/><text x="206" y="228" text-anchor="end">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="206" y="245" text-anchor="end" hidden></text></g>
+<g data-point="bethlehem"><circle cx="213" cy="263" r="5" class="map-pin"/><text x="226" y="268" text-anchor="start">Bethlehem</text><text class="map-person" data-person-at="bethlehem" x="226" y="285" text-anchor="start" hidden></text></g>
+<g data-point="hebron"><circle cx="194" cy="328" r="5" class="map-pin"/><text x="182" y="333" text-anchor="end">Hebron</text><text class="map-person" data-person-at="hebron" x="182" y="350" text-anchor="end" hidden></text></g>
+<g data-point="lachish"><circle cx="125" cy="307" r="5" class="map-pin"/><text x="113" y="312" text-anchor="end">Lachish</text><text class="map-person" data-person-at="lachish" x="113" y="329" text-anchor="end" hidden></text></g>
+<g data-point="judah"><path d="M259 311l8 -8m-7 0l8 8" class="map-region-mark"/><text x="276" y="312" text-anchor="start">Judah</text><text class="map-person" data-person-at="judah" x="276" y="329" text-anchor="start" hidden></text></g>
+<g data-point="egypt"><path d="M49 369l8 -8m-7 0l8 8" class="map-region-mark"/><text x="66" y="370" text-anchor="start">Egypt</text><text class="map-person" data-person-at="egypt" x="66" y="387" text-anchor="start" hidden></text></g>
+</svg>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<p class="muted">* Proposed locations. Arrows show general direction. Exact roads and borders stay open.</p>
+<details>
+<summary>Place sources</summary>
+<ul>
+<li><a href="https://www.openbible.info/geo/ancient/aa4680a/shiloh">Shiloh and Khirbet Seilun</a></li>
+<li><a href="https://biblical-archaeology.org/en/locations/tirzah/">Tirzah and Tell el-Far’ah North</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+11%3A5-12&amp;version=WEB">Rehoboam’s fortified cities</a></li>
+</ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="two-names-title">
+<h2 id="two-names-title">Two men called Abijah</h2>
+<p><strong>Israel.</strong> Jeroboam’s son Abijah is the child who dies at Tirzah. His brother Nadab succeeds Jeroboam.</p>
+<p><strong>Judah.</strong> Rehoboam’s son Abijah, called Abijam in Kings, succeeds his father in Jerusalem.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=1+Kings+14%3A17-20%2C31%3B+2+Chronicles+13%3A1-2&amp;version=WEB">Compare 1 Kings 14 and 2 Chronicles 13</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Jeroboams_Worship_Centers_Bethel_and_Dan.html">Previous chapter · Jeroboam’s Worship Centers at Bethel and Dan</a>
+<a rel="next" href="Considering_Christ_Abijam_Asa_Nadab_and_Baasha.html">Next chapter · Abijam, Asa, Nadab, and Baasha</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+15&amp;version=WEB">Next reading · Abijam, Asa, Nadab, and Baasha (1 Kings 15)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "rehoboam-fortifies-judah",
+    "passage": "2 Chronicles 11:5–12",
+    "title": "Rehoboam fortifies towns in Judah",
+    "text": "Rehoboam lives in Jerusalem and strengthens a chain of towns in Judah and Benjamin. He puts commanders and supplies in them. The list includes Bethlehem, Hebron, and Lachish.",
+    "comparison": "1 Kings 12:21–24",
+    "places": [
+      "jerusalem",
+      "bethlehem",
+      "hebron",
+      "lachish"
+    ],
+    "route": "",
+    "note": "The map shows selected towns from the list.",
+    "people": {
+      "jerusalem": "Rehoboam"
+    },
+    "kingdom": "Judah"
+  },
+  {
+    "id": "judah-builds-high-places",
+    "passage": "1 Kings 14:21–24",
+    "title": "Judah builds its own high places",
+    "text": "Rehoboam reigns from Jerusalem, the city Yahweh chose for his name. Kings says Judah also builds high places and sets up sacred pillars and Asherah poles. It describes the practice across the land.",
+    "comparison": "2 Chronicles 12:1",
+    "places": [
+      "jerusalem",
+      "judah"
+    ],
+    "route": "",
+    "note": "The chapter gives a broad setting for the high places.",
+    "people": {
+      "jerusalem": "Rehoboam"
+    },
+    "kingdom": "Judah"
+  },
+  {
+    "id": "shishak-and-shemaiah",
+    "passage": "2 Chronicles 12:1–8",
+    "title": "Shishak comes against Judah",
+    "text": "In Rehoboam’s fifth year, Shishak comes from Egypt and takes fortified cities before reaching Jerusalem. Shemaiah tells the king and leaders that they have forsaken Yahweh. They humble themselves, and Yahweh grants them some deliverance. They will still serve Shishak.",
+    "comparison": "1 Kings 14:25–26",
+    "places": [
+      "egypt",
+      "judah",
+      "jerusalem"
+    ],
+    "route": "egypt-judah",
+    "note": "Egypt toward Judah and Jerusalem · the precise route and the cities taken stay open.",
+    "people": {
+      "jerusalem": "Shemaiah, Rehoboam"
+    },
+    "kingdom": "Judah"
+  },
+  {
+    "id": "treasures-and-shields",
+    "passage": "1 Kings 14:25–28",
+    "title": "Jerusalem loses its gold shields",
+    "text": "Shishak takes treasures from both the temple and the royal palace, including the gold shields Solomon made. Rehoboam replaces them with bronze shields and places them in the care of the guard.",
+    "comparison": "2 Chronicles 12:9–12",
+    "places": [
+      "jerusalem"
+    ],
+    "route": "",
+    "note": "Jerusalem · the temple and the king’s house",
+    "people": {
+      "jerusalem": "Rehoboam"
+    },
+    "kingdom": "Judah"
+  },
+  {
+    "id": "jeroboams-wife-visits-ahijah",
+    "passage": "1 Kings 14:1–6",
+    "title": "Jeroboam sends his wife to Ahijah",
+    "text": "Jeroboam’s son Abijah falls ill. The king asks his wife to disguise herself and visit Ahijah at Shiloh. This is the same prophet who told him he would rule Israel. Although Ahijah has lost his sight, Yahweh tells him who is coming.",
+    "comparison": "1 Kings 11:29–36",
+    "places": [
+      "shiloh"
+    ],
+    "route": "",
+    "note": "The woman reaches Ahijah’s house in Shiloh. Kings leaves the exact road open.",
+    "people": {
+      "shiloh": "Ahijah"
+    },
+    "kingdom": "Israel"
+  },
+  {
+    "id": "ahijah-warns-jeroboams-house",
+    "passage": "1 Kings 14:7–16",
+    "title": "Ahijah warns Jeroboam’s house",
+    "text": "Through Ahijah, Yahweh says he raised Jeroboam up to rule but Jeroboam turned to other gods. Ahijah says the child will die when his mother comes home. He also warns that another king will cut off Jeroboam’s house and Israel will be scattered beyond the River.",
+    "comparison": "1 Kings 15:25–30",
+    "places": [
+      "shiloh"
+    ],
+    "route": "",
+    "note": "Ahijah speaks to Jeroboam’s wife at Shiloh.",
+    "people": {
+      "shiloh": "Ahijah"
+    },
+    "kingdom": "Israel"
+  },
+  {
+    "id": "return-to-tirzah",
+    "passage": "1 Kings 14:17–18",
+    "title": "Jeroboam’s wife returns to Tirzah",
+    "text": "When she crosses the threshold of the house in Tirzah, Abijah dies. Israel buries him and mourns for him, as Yahweh had said through Ahijah.",
+    "comparison": "1 Kings 14:12–13",
+    "places": [
+      "shiloh",
+      "tirzah"
+    ],
+    "route": "shiloh-tirzah",
+    "note": "Shiloh to Tirzah · the arrow gives the general direction of her return.",
+    "people": {},
+    "kingdom": "Israel"
+  },
+  {
+    "id": "the-next-two-kings",
+    "passage": "1 Kings 14:19–20, 29–31",
+    "title": "The two royal houses pass to their sons",
+    "text": "Kings records twenty-two years for Jeroboam and seventeen for Rehoboam, with continuing war between them. Rehoboam is succeeded in Judah by his son Abijam, called Abijah in Chronicles. Jeroboam’s son Nadab succeeds him in Israel.",
+    "comparison": "1 Kings 15:1–2, 25–26; 2 Chronicles 13:1–2",
+    "places": [
+      "tirzah",
+      "jerusalem"
+    ],
+    "route": "",
+    "note": "The two kingdoms have their own succession. Rehoboam’s son takes the throne while Jeroboam is still king of Israel.",
+    "people": {},
+    "kingdom": "Both kingdoms"
+  }
+];
+const placeInfo = {"tirzah": ["Tirzah", "Jeroboam’s wife comes home to Tirzah. Tell el-Far’ah North is the commonly identified site."], "shiloh": ["Shiloh", "Ahijah lives at Shiloh. Jeroboam’s wife visits him at his house. The house’s precise location stays open."], "jerusalem": ["Jerusalem", "Rehoboam rules from Jerusalem. Shemaiah comes to him and Judah’s leaders here when Shishak advances."], "bethlehem": ["Bethlehem", "Chronicles names Bethlehem among the towns Rehoboam fortifies."], "hebron": ["Hebron", "Chronicles names Hebron among the towns Rehoboam fortifies."], "lachish": ["Lachish", "Chronicles names Lachish among the towns Rehoboam fortifies."], "judah": ["Judah", "Judah is the southern kingdom. Chronicles says Shishak captured fortified cities in Judah and reached Jerusalem. It leaves those cities unnamed."], "egypt": ["Egypt", "Shishak comes from Egypt. This inset shows the direction to Egypt from Judah."]};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapRoutes = [...document.querySelectorAll('[data-route]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    point.classList.toggle('scene-place', scene.places.includes(point.dataset.point));
+    point.classList.remove('selected-place');
+  }
+  for (const line of mapRoutes) line.toggleAttribute('hidden', line.dataset.route !== scene.route);
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt] || '';
+    label.textContent = names;
+    label.toggleAttribute('hidden', !names);
+  }
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-first-divided-kings-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-kingdom').textContent = scene.kingdom;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

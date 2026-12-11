@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David’s Census and Araunah’s Threshing Floor | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+#route-stops{padding-left:1.8rem;margin:.4rem 0 .75rem}
+#route-stops li{padding:3px 0}
+#route-stops button{text-align:left;width:100%}
+#route-stops button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>David’s Census and Araunah’s Threshing Floor</h1>
+<p class="era">2 Samuel 24 · David’s reign · Exact year open</p>
+</header>
+<nav class="controls" aria-label="Chapter scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Samuel 24:1–4</p>
+<h2 id="scene-title">David orders the count</h2>
+<p id="scene-text">David tells Joab to count the people from Dan to Beersheba. Joab questions the order. David’s word prevails, and the commanders go out to count.</p>
+<p id="scene-note" class="muted">Compare how Samuel and Chronicles open the account.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Samuel+24%3A1-4&amp;version=WEB">Read 2 Samuel 24:1–4 (WEB)</a></p>
+<p><a id="cross-link" href="https://www.biblegateway.com/passage/?search=1+Chronicles+21%3A1-4&amp;version=WEB">Compare 1 Chronicles 21:1–4</a></p>
+</article>
+<aside class="panel context" id="context" aria-labelledby="context-title">
+<h2 id="context-title">Moriah in Scripture</h2>
+<dl>
+<dt>Abraham · A mountain in the land of Moriah</dt>
+<dd>Yahweh stops Abraham, and Abraham offers a ram in Isaac’s place. Genesis leaves the exact mountain open. <a href="https://www.biblegateway.com/passage/?search=Genesis+22%3A2%2C9-14&amp;version=WEB">Genesis 22:2, 9–14</a></dd>
+<dt>David · Araunah’s threshing floor</dt>
+<dd>David builds an altar. Yahweh answers with fire, and David identifies the place as the site of Yahweh’s house. Chronicles calls the owner Ornan. <a href="https://www.biblegateway.com/passage/?search=2+Samuel+24%3A18-25%3B+1+Chronicles+21%3A26-22%3A1&amp;version=WEB">2 Samuel 24:18–25 and 1 Chronicles 21:26–22:1</a></dd>
+<dt>Solomon · Mount Moriah in Jerusalem</dt>
+<dd>Solomon begins building Yahweh’s house at Ornan’s threshing floor. Chronicles names the site Mount Moriah. <a href="https://www.biblegateway.com/passage/?search=2+Chronicles+3%3A1&amp;version=WEB">2 Chronicles 3:1</a></dd>
+</dl>
+<h3>Isaac and Golgotha</h3>
+<p>Isaac carries the wood, and Abraham offers a ram in his place. In John, Jesus carries his cross to Golgotha. Paul’s words about God giving his own Son echo what God says to Abraham about his son. The exact location of Abraham’s altar stays open.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=Genesis+22%3A6-16%3B+John+19%3A17-20%3B+Romans+8%3A32&amp;version=WEB">Read Genesis 22:6–16, John 19:17–20, and Romans 8:32 together</a></p>
+</aside>
+<section class="panel context" id="route" aria-labelledby="route-title" hidden>
+<h2 id="route-title">Follow the census party</h2>
+<p>The stops follow Samuel’s order. The roads and the locations of some names are open.</p>
+<ol id="route-stops">
+<li><button type="button" aria-pressed="false" data-place="Across the Jordan to Aroer and Jazer, on the eastern leg. Samuel describes Aroer in connection with the valley of Gad.">Jordan, Aroer, and Jazer</button></li>
+<li><button type="button" aria-pressed="false" data-place="The party goes on through Gilead. The location of Tahtim Hodshi is uncertain.">Gilead and Tahtim Hodshi</button></li>
+<li><button type="button" aria-pressed="false" data-place="Dan Jaan is named next, followed by Sidon on the coast. The exact site of Dan Jaan is open.">Dan Jaan and Sidon</button></li>
+<li><button type="button" aria-pressed="false" data-place="From Sidon the account turns to the stronghold of Tyre, then mentions the cities of the Hivites and Canaanites.">Tyre and the cities</button></li>
+<li><button type="button" aria-pressed="false" data-place="The count reaches Beersheba in the south of Judah.">Beersheba</button></li>
+<li><button type="button" aria-pressed="false" data-place="The party returns to Jerusalem after nine months and twenty days.">Jerusalem</button></li>
+</ol>
+<p class="muted" id="route-note" aria-live="polite">Choose a stop to follow the party.</p>
+</section>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Davids_Mighty_Men.html">Previous chapter · David’s Mighty Men</a>
+<a rel="next" href="Considering_Christ_Solomon_Is_Anointed_at_Gihon.html">Next chapter · Solomon Is Anointed at Gihon</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+1&amp;version=WEB">Next reading · Who will succeed David? (1 Kings 1)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "the-order",
+    "verses": "1–4",
+    "title": "David orders the count",
+    "text": "David tells Joab to count the people from Dan to Beersheba. Joab questions the order. David’s word prevails, and the commanders go out to count.",
+    "note": "Samuel opens with Yahweh’s anger against Israel. Chronicles opens with Satan standing against Israel and moving David to count. Both record Joab’s objection and David’s order.",
+    "comparison": "1 Chronicles 21:1–4"
+  },
+  {
+    "id": "the-census-journey",
+    "verses": "5–9",
+    "title": "Joab’s party crosses the Jordan",
+    "text": "The census party crosses the Jordan, goes through Gilead and toward the Phoenician coast, then reaches Beersheba in the south. The men return to Jerusalem after nine months and twenty days, and Joab reports the totals.",
+    "note": "Samuel and Chronicles give different totals. Chronicles also says Joab left Levi and Benjamin out of the count.",
+    "comparison": "1 Chronicles 21:4–6"
+  },
+  {
+    "id": "david-and-gad",
+    "verses": "10–14",
+    "title": "David confesses and Gad brings three choices",
+    "text": "After the count, David says he has sinned and asks Yahweh to take away his guilt. The prophet Gad brings three choices: famine, flight before his enemies, or plague. David says he would rather fall into Yahweh’s hand because of his great mercy.",
+    "note": "Compare the wording of the famine option in the two accounts. The World English Bible gives seven years in Samuel and three in Chronicles.",
+    "comparison": "1 Chronicles 21:7–13"
+  },
+  {
+    "id": "plague-reaches-jerusalem",
+    "verses": "15–17",
+    "title": "Yahweh calls the angel to stop",
+    "text": "The plague kills seventy thousand people. As the angel reaches toward Jerusalem, Yahweh calls him to stop. David sees the angel and asks that he and his father’s house bear the judgment. He speaks of the people as sheep.",
+    "note": "Both accounts place the angel at the threshing floor. Samuel calls its owner Araunah. Chronicles calls him Ornan.",
+    "comparison": "1 Chronicles 21:14–17"
+  },
+  {
+    "id": "araunah-offers-the-floor",
+    "verses": "18–23",
+    "title": "David goes up to Araunah’s threshing floor",
+    "text": "Gad tells David to build an altar at the threshing floor. David goes up to buy the floor, and Araunah offers the oxen and the wooden equipment for the sacrifice.",
+    "note": "Chronicles adds that Ornan was threshing wheat when David came.",
+    "comparison": "1 Chronicles 21:18–23"
+  },
+  {
+    "id": "the-altar-and-the-plague",
+    "verses": "24–25",
+    "title": "David buys the floor and builds the altar",
+    "text": "David pays for the threshing floor and the oxen. He builds an altar and offers burnt offerings and peace offerings. Yahweh answers the plea for the land, and the plague ends.",
+    "note": "Samuel records fifty shekels of silver for the floor and oxen. Chronicles records six hundred shekels of gold for the place and says Yahweh answered with fire.",
+    "comparison": "1 Chronicles 21:24–30"
+  }
+];
+const get = id => document.getElementById(id);
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-2-samuel-24-census-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = '2 Samuel 24:' + scene.verses;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('scene-note').textContent = scene.note;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-link').textContent = 'Compare ' + scene.comparison;
+  get('cross-link').href = bibleUrl(scene.comparison);
+  get('route').hidden = scene.id !== 'the-census-journey';
+  get('context').hidden = !get('route').hidden;
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+for (const stop of get('route-stops').querySelectorAll('button')) {
+  stop.addEventListener('click', () => {
+    get('route-stops').querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+    stop.setAttribute('aria-pressed', 'true');
+    get('route-note').textContent = stop.dataset.place;
+  });
+}
+</script>
+</body>
+</html>

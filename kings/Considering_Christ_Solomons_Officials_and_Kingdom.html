@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solomon’s Officials and Kingdom | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.districts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.districts button{text-align:left;line-height:1.2}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Solomon’s Officials and Kingdom</h1>
+<p class="era">1 Kings 4 · Solomon’s reign · Exact years open</p>
+</header>
+<nav class="controls" aria-label="Chapter scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">1 Kings 4:1–6</p>
+<h2 id="scene-title">Solomon’s officials at court</h2>
+<p id="scene-text">The chapter opens with the people who serve at Solomon’s court. It names scribes, a recorder, priests, and officers over the army, household, and forced labor. Benaiah is still named over the army.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=1+Kings+4%3A1-6&amp;version=WEB">Read 1 Kings 4:1–6 (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<aside class="panel context" data-panel="court" aria-labelledby="court-title">
+<h2 id="court-title">Offices at the king’s court</h2>
+<dl>
+<dt>Scribes and recorder</dt><dd>Elihoreph and Ahijah are the scribes. Jehoshaphat son of Ahilud is the recorder.</dd>
+<dt>Army and priests</dt><dd>Benaiah leads the army. The roster names Zadok and Abiathar as priests. The previous chapter records Abiathar’s removal.</dd>
+<dt>Officers and household</dt><dd>Azariah son of Nathan is over the officers. Zabud son of Nathan is the king’s friend. Ahishar is over the household. Adoniram is over forced labor.</dd>
+</dl>
+</aside>
+<aside class="panel context" data-panel="districts" aria-labelledby="district-title" hidden>
+<h2 id="district-title">The twelve supply districts</h2>
+<p>Places follow the order of 1 Kings 4:8–19. Exact district boundaries and the month assigned to each officer stay open.</p>
+<div class="districts" role="group" aria-label="Supply districts">
+<button type="button" data-district="0" aria-pressed="false">Hill country of Ephraim</button>
+<button type="button" data-district="1" aria-pressed="false">Makaz and Beth Shemesh</button>
+<button type="button" data-district="2" aria-pressed="false">Arubboth and Hepher</button>
+<button type="button" data-district="3" aria-pressed="false">Heights of Dor</button>
+<button type="button" data-district="4" aria-pressed="false">Megiddo and Beth Shean</button>
+<button type="button" data-district="5" aria-pressed="false">Ramoth Gilead and Argob</button>
+<button type="button" data-district="6" aria-pressed="false">Mahanaim</button>
+<button type="button" data-district="7" aria-pressed="false">Naphtali</button>
+<button type="button" data-district="8" aria-pressed="false">Asher and Bealoth</button>
+<button type="button" data-district="9" aria-pressed="false">Issachar</button>
+<button type="button" data-district="10" aria-pressed="false">Benjamin</button>
+<button type="button" data-district="11" aria-pressed="false">Land of Gilead</button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<p><strong id="district-officer"></strong></p>
+<p id="district-places"></p>
+<p><a id="district-verse">Read the verse</a></p>
+</div>
+</aside>
+<aside class="panel context" data-panel="reach" aria-labelledby="reach-title" hidden>
+<h2 id="reach-title">Two ways Kings describes the land</h2>
+<dl>
+<dt>Tribute · 1 Kings 4:21, 24</dt>
+<dd>From the Euphrates toward Philistine lands and Egypt’s border. Verse 24 names Tiphsah and Gaza.</dd>
+<dt>Life in Judah and Israel · 1 Kings 4:25</dt>
+<dd>From Dan in the north to Beersheba in the south. The chapter describes households living safely.</dd>
+</dl>
+<hr>
+<p class="muted">These are the places named in the chapter. Exact borders stay open.</p>
+</aside>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Solomon_Asks_for_Wisdom.html">Previous chapter · Solomon Asks for Wisdom</a>
+<a rel="next" href="Considering_Christ_Solomons_Milestones_and_Joash.html">Next chapter · Solomon’s Reign and the Rescue of Joash</a>
+<a href="https://www.biblegateway.com/passage/?search=1+Kings+5&amp;version=WEB">Next reading · Solomon and Hiram prepare for the temple (1 Kings 5)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "officials-at-court",
+    "verses": "1–6",
+    "title": "Solomon’s officials at court",
+    "text": "The chapter opens with the people who serve at Solomon’s court. It names scribes, a recorder, priests, and officers over the army, household, and forced labor. Benaiah is still named over the army.",
+    "comparison": "1 Kings 2:26–27, 35",
+    "panel": "court"
+  },
+  {
+    "id": "twelve-supply-officers",
+    "verses": "7–19",
+    "title": "Twelve officers supply the household",
+    "text": "Solomon appoints twelve officers. Each supplies the king and his household for one month of the year. The list names the places each officer covers. Choose a district to see its officer and the places named in the text.",
+    "comparison": "1 Kings 4:27–28",
+    "panel": "districts"
+  },
+  {
+    "id": "reach-of-the-kingdom",
+    "verses": "20–21",
+    "title": "Kings bring tribute to Solomon",
+    "text": "Judah and Israel are described as numerous and joyful. The chapter says other kingdoms bring tribute to Solomon from the River, the Euphrates, to the land of the Philistines and the border of Egypt.",
+    "comparison": "1 Kings 4:24–25",
+    "panel": "reach"
+  },
+  {
+    "id": "provisions-and-peace",
+    "verses": "22–25",
+    "title": "The royal table and peace in the land",
+    "text": "Kings lists what the palace needs for one day, including grain, cattle, sheep, and game. It describes Solomon’s rule from Tiphsah to Gaza and pictures Judah and Israel living safely from Dan to Beersheba, each under his vine and fig tree.",
+    "comparison": "Micah 4:4",
+    "panel": "reach"
+  },
+  {
+    "id": "food-and-fodder",
+    "verses": "26–28",
+    "title": "The officers supply people and horses",
+    "text": "The officers take turns supplying the royal table. They also bring barley and straw for the horses wherever it is needed. Kings places the chariots and horsemen alongside this system of supplies.",
+    "comparison": "2 Chronicles 9:25",
+    "panel": "districts"
+  },
+  {
+    "id": "solomon-wisdom-spreads",
+    "verses": "29–34",
+    "title": "People come to hear Solomon’s wisdom",
+    "text": "God gives Solomon wisdom and understanding. Kings counts three thousand proverbs and one thousand and five songs. Solomon speaks about plants and animals, and word of his wisdom reaches other kings, who send people to hear him.",
+    "comparison": "1 Kings 3:9–12",
+    "panel": ""
+  }
+];
+const get = id => document.getElementById(id);
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-1-kings-4-officials-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = '1 Kings 4:' + scene.verses;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  for (const panel of document.querySelectorAll('[data-panel]')) {
+    panel.hidden = panel.dataset.panel !== scene.panel;
+  }
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+const districts = [
+  [
+    8,
+    "Hill country of Ephraim",
+    "Ben Hur",
+    "The hill country of Ephraim."
+  ],
+  [
+    9,
+    "Makaz and Beth Shemesh",
+    "Ben Deker",
+    "Makaz, Shaalbim, Beth Shemesh, and Elon Beth Hanan."
+  ],
+  [
+    10,
+    "Arubboth and Hepher",
+    "Ben Hesed",
+    "Arubboth, with Socoh and all the land of Hepher."
+  ],
+  [
+    11,
+    "Heights of Dor",
+    "Ben Abinadab",
+    "All the heights of Dor. Taphath, Solomon’s daughter, was his wife."
+  ],
+  [
+    12,
+    "Megiddo and Beth Shean",
+    "Baana son of Ahilud",
+    "Taanach, Megiddo, and Beth Shean near Zarethan, below Jezreel. The description reaches from Beth Shean to Abel Meholah and beyond Jokmeam."
+  ],
+  [
+    13,
+    "Ramoth Gilead and Argob",
+    "Ben Geber",
+    "Ramoth Gilead, Jair’s towns in Gilead, and Argob in Bashan."
+  ],
+  [
+    14,
+    "Mahanaim",
+    "Ahinadab son of Iddo",
+    "Mahanaim, where David had taken refuge during Absalom’s revolt."
+  ],
+  [
+    15,
+    "Naphtali",
+    "Ahimaaz",
+    "Naphtali. Basemath, Solomon’s daughter, was his wife."
+  ],
+  [
+    16,
+    "Asher and Bealoth",
+    "Baana son of Hushai",
+    "Asher and Bealoth."
+  ],
+  [
+    17,
+    "Issachar",
+    "Jehoshaphat son of Paruah",
+    "Issachar."
+  ],
+  [
+    18,
+    "Benjamin",
+    "Shimei son of Ela",
+    "Benjamin."
+  ],
+  [
+    19,
+    "Land of Gilead",
+    "Geber son of Uri",
+    "The land of Gilead, described with reference to the former kingdoms of Sihon and Og."
+  ]
+];
+const districtButtons = [...document.querySelectorAll('[data-district]')];
+
+function selectDistrict(index) {
+  const [verse, region, officer, places] = districts[index];
+  get('district-officer').textContent = officer + ' · ' + region;
+  get('district-places').textContent = places;
+  get('district-verse').textContent = 'Read 1 Kings 4:' + verse;
+  get('district-verse').href = bibleUrl('1 Kings 4:' + verse);
+  for (const [buttonIndex, button] of districtButtons.entries()) {
+    button.setAttribute('aria-pressed', String(buttonIndex === index));
+  }
+}
+for (const [index, button] of districtButtons.entries()) {
+  button.addEventListener('click', () => selectDistrict(index));
+}
+selectDistrict(0);
+</script>
+</body>
+</html>

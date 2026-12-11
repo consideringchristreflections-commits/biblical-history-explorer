@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elisha at Dothan and Samaria | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.scene-map .map-water{fill:#345f72;font-size:15px;stroke-width:2px}
+.scene-map .map-north{font-size:19px}
+.scene-map .map-river{fill:none;stroke:#729fac;stroke-width:3}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place .map-pin{fill:#a04f38}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place .map-pin{fill:#1b5b50;stroke-width:2.5;r:7}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.travel-arrow{fill:none;stroke:#695e59;stroke-width:2.5;stroke-dasharray:5 5;marker-end:url(#direction-tip)}
+.scene-map .map-kingdom,.scene-map .region-name{font-size:14px;letter-spacing:1px}
+.scene-map .map-kingdom{fill:var(--israel)}
+.scene-map .region-name{fill:var(--other)}
+.scene-map .scene-place .region-name{fill:#833c2a}
+.scene-map .selected-place .region-name{text-decoration:underline}
+.scene-map .scene-place .map-river{stroke:#357a91;stroke-width:4}
+.scene-map .selected-place .map-river{stroke:#124e43;stroke-width:5}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>Elisha at Dothan and Samaria</h1>
+<p class="era">2 Kings 6 · Israel and Aram · The dates of these episodes stay open.</p>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="passage" id="passage">2 Kings 6:1–7</p>
+<h2 id="scene-title">A borrowed iron axe head floats</h2>
+<p id="scene-text">A group of prophets asks Elisha to go with them to the Jordan, where they plan to build a larger place to live. A borrowed axe head falls into the water. Elisha asks where it fell. He throws a stick there, the iron floats, and the man reaches out and takes it.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?search=2+Kings+6%3A1-7&amp;version=WEB">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" viewBox="0 0 460 330" role="img" aria-labelledby="map-label map-description">
+<title id="map-label">Aram, Dothan, Samaria, and the Jordan River</title>
+<desc id="map-description">North is up. Dothan is north of Samaria. The Jordan River is east of both cities. A dashed arrow shows the general direction from Dothan to Samaria.</desc>
+<defs><marker id="direction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#695e59"/></marker></defs>
+<rect width="460" height="330" rx="9" fill="#f3ead5"/>
+<path d="M0 0H101Q92 50 71 98Q57 151 36 199Q21 244 5 330H0Z" fill="#cfe4e9"/>
+<g data-point="jordan">
+<path class="map-river" d="M249 60Q251 77 246 96L245 129Q239 145 245 163T240 201Q235 222 240 242L239 295"/>
+<text x="251" y="206" class="map-water">Jordan River</text>
+</g>
+<ellipse cx="245" cy="111" rx="10" ry="17" fill="#b9d8e1" stroke="#5c8490"/>
+<path d="M233 287Q244 282 249 297L252 330H225Q225 301 233 287Z" fill="#b9d8e1" stroke="#5c8490"/>
+<text x="8" y="42" class="map-water"><tspan x="8">Med.</tspan><tspan x="8" dy="18">Sea</tspan></text>
+<text x="230" y="115" text-anchor="end" class="map-water">Sea of Galilee</text>
+<text x="261" y="316" class="map-water">Dead Sea</text>
+<text x="412" y="28" class="map-north">N ↑</text>
+<text x="105" y="155" class="map-kingdom">ISRAEL</text>
+<path data-movement="south" class="travel-arrow" d="M145 193L139 219" aria-hidden="true" hidden/>
+<g data-point="aram"><text class="region-name" x="341" y="111">ARAM</text></g>
+<g data-point="dothan"><circle cx="148" cy="181" r="5" class="map-pin"/><text x="161" y="184">Dothan</text><text class="map-person" data-person-at="dothan" x="161" y="203" hidden></text></g>
+<g data-point="samaria"><circle cx="145" cy="232" r="5" class="map-pin"/><text x="158" y="237">Samaria</text><text class="map-person" data-person-at="samaria" x="158" y="256" hidden></text></g>
+</svg>
+<p class="muted map-caption">Dashed arrow · general direction from Dothan to Samaria<br>The site along the Jordan stays open.</p>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="israel">Israel · North</span>
+<span data-realm="other">Aram (Syria)</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Place sources</summary>
+<ul><li><a href="https://ebible.org/engwebu/2KI06.htm">The places named in 2 Kings 6</a></li>
+<li><a href="https://www.openbible.info/geo/modern/m8774a2/tel-dotan">Dothan and its identification with Tel Dotan</a></li></ul>
+</details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Two prayers to open eyes</h2>
+<p>At Dothan, Elisha’s servant sees the army and is afraid. When Yahweh opens his eyes, he sees what surrounds Elisha. Later, when the soldiers’ eyes are opened, they see where Elisha has led them. Watch how the king and Elisha respond once everyone can see where they are.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Kings+6%3A15-23&amp;version=WEB">Read both prayers and the king’s response</a></p>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Naaman_and_Elisha.html">Previous chapter · Naaman and Elisha</a>
+<a rel="next" href="Considering_Christ_The_Siege_of_Samaria_Ends.html">Next chapter · The Siege of Samaria Ends</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+7&amp;version=WEB">Next reading · The siege of Samaria ends (2 Kings 7)</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "the-borrowed-axe-head",
+    "passage": "2 Kings 6:1–7",
+    "title": "A borrowed iron axe head floats",
+    "text": "A group of prophets asks Elisha to go with them to the Jordan, where they plan to build a larger place to live. A borrowed axe head falls into the water. Elisha asks where it fell. He throws a stick there, the iron floats, and the man reaches out and takes it.",
+    "places": [
+      "jordan"
+    ],
+    "note": "Kings names the Jordan River. The site along the river stays open.",
+    "people": {},
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "elisha-warns-the-king",
+    "passage": "2 Kings 6:8–12",
+    "title": "Elisha warns the king of Israel",
+    "text": "Aram is at war with Israel. More than once, Elisha warns Israel’s king about a place where the Arameans are coming. The king of Aram suspects someone in his own circle is giving away his plans. A servant tells him it is Elisha who knows what he says in private.",
+    "places": [
+      "aram",
+      "samaria"
+    ],
+    "note": "Samaria marks Israel’s capital. Kings leaves the camps and the places in the warnings unnamed.",
+    "people": {},
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "dothan-is-surrounded",
+    "passage": "2 Kings 6:13–15",
+    "title": "The army of Aram surrounds Dothan",
+    "text": "The king of Aram hears that Elisha is in Dothan. He sends soldiers, horses, and chariots. They surround the city at night. Early in the morning, Elisha’s servant sees the army and asks what they will do.",
+    "places": [
+      "aram",
+      "dothan"
+    ],
+    "note": "Dothan is north of Samaria. The chapter leaves the army’s starting point and road open.",
+    "people": {
+      "dothan": "Elisha"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "the-servants-eyes-open",
+    "passage": "2 Kings 6:16–17",
+    "title": "Yahweh opens the servant’s eyes",
+    "text": "Elisha tells his servant that those with them are more than those with the army. He prays for Yahweh to open the servant’s eyes. The servant sees the mountain full of horses and chariots of fire around Elisha.",
+    "places": [
+      "dothan"
+    ],
+    "note": "The servant sees the mountain from the Dothan setting. The account leaves its precise location open.",
+    "people": {
+      "dothan": "Elisha"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "elisha-leads-them-to-samaria",
+    "passage": "2 Kings 6:18–20",
+    "title": "Elisha leads the soldiers to Samaria",
+    "text": "As the soldiers come down toward him, Elisha prays. Yahweh strikes them with blindness, and Elisha leads them to Samaria. There he prays again. Their eyes open, and they see they are inside Israel’s capital.",
+    "places": [
+      "dothan",
+      "samaria"
+    ],
+    "note": "The arrow shows the general direction from Dothan south to Samaria. The road stays open.",
+    "people": {
+      "samaria": "Elisha"
+    },
+    "movement": "south",
+    "comparison": null
+  },
+  {
+    "id": "a-feast-in-samaria",
+    "passage": "2 Kings 6:21–23",
+    "title": "The captives eat and are sent home",
+    "text": "Israel’s king asks whether he should kill the captives. Elisha tells him to give them food and water. The king prepares a great feast and sends them back to their master. Kings says the raiding bands then stop coming into Israel.",
+    "places": [
+      "samaria",
+      "aram"
+    ],
+    "note": "The feast is in Samaria. The captives go back to their master in Aram.",
+    "people": {
+      "samaria": "Elisha, King of Israel"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "ben-hadad-besieges-samaria",
+    "passage": "2 Kings 6:24–30",
+    "title": "Ben-Hadad besieges Samaria",
+    "text": "Later, Ben-Hadad of Aram brings his army against Samaria. Food grows scarce and prices soar. As the king walks along the wall, a woman calls to him for help. She tells him how desperate the famine has become and what happened to her child. The king tears his clothes, and the people see sackcloth underneath.",
+    "places": [
+      "aram",
+      "samaria"
+    ],
+    "note": "Kings names Samaria as the city under siege. The year of the siege stays open.",
+    "people": {
+      "samaria": "King of Israel"
+    },
+    "movement": null,
+    "comparison": null
+  },
+  {
+    "id": "the-king-turns-against-elisha",
+    "passage": "2 Kings 6:31–33",
+    "title": "The king sends a messenger to Elisha",
+    "text": "The king vows to kill Elisha that day. Elisha is sitting with the elders when the messenger approaches and tells them to hold the door shut. The chapter ends with a question about waiting for Yahweh any longer. Elisha’s answer opens the next chapter.",
+    "places": [
+      "samaria"
+    ],
+    "note": "The account moves from Samaria’s wall to Elisha’s house. The exact house site stays open.",
+    "people": {
+      "samaria": "Elisha"
+    },
+    "movement": null,
+    "comparison": "2 Kings 7:1–2"
+  }
+];
+
+const placeInfo = {
+  "aram": [
+    "Aram (region)",
+    "Called Syria in the WEB. Its king sends troops to Dothan, and later Ben-Hadad leads a siege of Samaria."
+  ],
+  "dothan": [
+    "Dothan",
+    "Usually identified with Tel Dotan, north of Samaria. The army surrounds the city here."
+  ],
+  "samaria": [
+    "Samaria",
+    "The capital of Israel. It is the destination of the soldiers Elisha leads away from Dothan and the city Ben-Hadad later besieges."
+  ],
+  "jordan": [
+    "Jordan River",
+    "The group goes to the Jordan to gather timber. Kings leaves the place where the axe head falls open."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {Elisha: 'israel', 'King of Israel': 'israel'};
+const mapArrows = [...document.querySelectorAll('[data-movement]')];
+
+function renderGeography(scene) {
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place to see what happened there.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const arrow of mapArrows) {
+    arrow.toggleAttribute('hidden', arrow.dataset.movement !== scene.movement);
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place);
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-elisha-at-dothan-and-samaria-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>

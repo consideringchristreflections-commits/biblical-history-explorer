@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fall of Jerusalem | Considering Christ</title>
+<style>
+:root{color-scheme:light;--ink:#214651;--navy:#173b49;--muted:#52666c;--paper:#fffefa;--line:#d7d9d0;--wash:#f4f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,3vw,36px) 36px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);line-height:1.16}
+h1{font-size:clamp(2rem,5vw,3.15rem);margin:.12em 0}
+h2{font-size:1.55rem;margin:.18em 0 .55em}
+p{margin:.28em 0 .75em}
+a{color:#1b5970;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #aab9b7;border-radius:7px;padding:7px 11px;min-height:44px}
+button{cursor:pointer;font-weight:650}
+button:not(:disabled):hover{background:#e0ece7;border-color:#557b6e}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #1b7193;outline-offset:2px}
+.project,.passage,.era,.muted{color:var(--muted)}
+.project,.era{font-size:.92rem}
+.project{margin:0;font-weight:700}
+.era{margin:0 0 18px}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:end}
+.controls label{display:block;font-weight:700;margin-bottom:3px}
+.controls select{width:100%;text-overflow:ellipsis}
+.progress{margin:0 0 12px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+button[aria-pressed="true"]{background:#e0ece7;border-color:#557b6e}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.context h2{font-size:1.2rem}
+.context dl{margin:0}
+.context dt{font-weight:700;margin-top:12px}
+.context dd{margin:2px 0 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:14px}}
+blockquote{margin:10px 0;padding:6px 10px;border-left:3px solid #648372;background:#f4f5ed}
+blockquote footer{color:var(--muted);font-size:.9rem}
+details{margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.side-panels{display:grid;gap:14px;min-width:0}
+.scene-map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.scene-map text{font:700 17px system-ui,sans-serif;fill:#415558;paint-order:stroke;stroke:#f3ead5;stroke-width:3px;stroke-linejoin:round}
+.map-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-map .scene-place text{fill:#833c2a}
+.scene-map .selected-place text{fill:#124e43;font-weight:850}
+.place-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#map-note{margin-top:6px}
+.scene-map .map-person{fill:#50436b;font-size:15px;font-weight:750;stroke-width:3px}
+:root{--israel:#804613;--judah:#184f87;--other:#4c5565}
+[data-realm="israel"]{--realm-color:var(--israel)}
+[data-realm="judah"]{--realm-color:var(--judah)}
+[data-realm="other"]{--realm-color:var(--other)}
+[data-realm="babylon"]{--realm-color:#7b3d53}
+.scene-map .map-person tspan{fill:var(--realm-color)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0;font-size:.87rem}
+.map-key span{color:var(--realm-color);font-weight:750}
+.map-key span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.35em}
+.map-caption{font-size:.86rem;margin-top:6px}
+.local-places p{padding:7px 10px;border-left:3px solid var(--line);background:#f4f5ed;font-size:.92rem}
+.local-places p.selected-place{border-color:#1b5b50;background:#e0ece7}
+.water-line{fill:none;stroke:#729fac;stroke-width:3}
+.scene-map .water-label{fill:#345f72;font-size:15px}
+.city-pin{fill:#605f4d;stroke:#f3ead5;stroke-width:2}
+.scene-place .city-pin{fill:#833c2a}
+.selected-place .city-pin{fill:#124e43;r:7}
+.sea-shape{fill:#b9d8e1;stroke:#5c8490}
+.scene-place .sea-shape{stroke:#833c2a;stroke-width:2}
+.selected-place .sea-shape{stroke:#124e43;stroke-width:3}
+.scene-map g[data-point]:not(.scene-place){opacity:.63}
+.context dl{margin:0 0 12px}
+.context dt{font-weight:750}
+.context dd{margin:0 0 9px}
+.reigns{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.reigns p{flex:1 1 160px;background:var(--paper);border-left:4px solid var(--judah);margin:0;padding:7px 9px}
+.region-wash{fill:#d4a657;fill-opacity:.24;stroke:#9b7b4b;stroke-dasharray:4 3}
+.scene-place .region-wash{fill-opacity:.44}
+.selected-place .region-wash{stroke:#124e43;stroke-width:2}
+.milestones dt{font-weight:750}
+.milestones dd{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="project">Considering Christ · Biblical History Explorer</p>
+<h1>The Fall of Jerusalem</h1>
+<p class="era">2 Kings 25 · Jeremiah 39 and 52 · Ezekiel 33</p>
+<div class="reigns" aria-label="Chronology">
+<p><strong>597 BC</strong> · Jehoiachin is taken to Babylon. The Temple still stands.</p>
+<p><strong>587 or 586 BC</strong> · Jerusalem falls in Zedekiah’s eleventh year. The Temple is burned.</p>
+</div>
+</header>
+<nav class="controls" aria-label="Timeline scenes">
+<button type="button" id="previous">Back</button>
+<div><label for="scene-select">Scene</label><select id="scene-select"></select></div>
+<button type="button" id="next">Next</button>
+</nav>
+<p class="progress muted" id="progress"></p>
+<div class="layout">
+<article class="panel" aria-live="polite" aria-atomic="true">
+<p class="era" id="scene-date">Zedekiah’s eleventh year · fourth month, ninth day</p>
+<p class="passage" id="passage">2 Kings 25:2–4</p>
+<h2 id="scene-title">Famine in Jerusalem and a breach in the wall</h2>
+<p id="scene-text">Jerusalem has run out of bread. On the ninth day of the fourth month the famine is severe, and the wall is breached. Jeremiah records that Babylonian officers enter and sit at the Middle Gate.</p>
+<p><a id="read" href="https://www.biblegateway.com/passage/?version=WEB&amp;search=2%20Kings%2025%3A2-4">Read the passage (WEB)</a></p>
+<p id="cross-reference" hidden><a id="cross-link">Related reading</a></p>
+</article>
+<div class="side-panels">
+<section class="panel context" aria-labelledby="geography-title">
+<h2 id="geography-title">Places in this scene</h2>
+<svg class="scene-map" id="local-map" viewBox="0 0 420 305" role="img" aria-labelledby="local-title local-description">
+<title id="local-title">Jerusalem and the plains of Jericho</title>
+<desc id="local-description">North is up. The plains of Jericho are northeast of Jerusalem, by the Jordan. City settings are listed below.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M0 0H102Q85 69 60 118Q35 172 13 262L0 285Z" fill="#cfe4e9"/>
+<path d="M292 0Q285 40 298 86Q303 118 289 161" class="water-line"/>
+<path d="M281 155Q295 151 303 177L301 232L290 271L276 229Z" class="sea-shape"/>
+<text x="10" y="39" class="water-label"><tspan x="10">Med.</tspan><tspan x="10" dy="17">Sea</tspan></text>
+<text x="308" y="213" class="water-label">Dead Sea</text>
+<text x="375" y="25">N ↑</text>
+<g data-point="jericho"><ellipse cx="271" cy="95" rx="23" ry="19" class="region-wash"/><text x="263" y="70" text-anchor="end">Plains of Jericho</text><text class="map-person" data-person-at="jericho" x="235" y="102" text-anchor="end" hidden></text></g>
+<g data-point="jerusalem"><circle cx="214" cy="156" r="5" class="city-pin"/><text x="200" y="157" text-anchor="end">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="200" y="179" text-anchor="end" hidden></text></g>
+</svg>
+<svg class="scene-map" id="regional-map" viewBox="0 0 420 305" role="img" aria-labelledby="regional-title regional-description" hidden>
+<title id="regional-title">Jerusalem, Riblah, and Babylonia</title>
+<desc id="regional-description">North is up. Riblah is far north of Jerusalem, and Babylon is far to the east. Shading in Judah and Babylonia indicates general areas.</desc>
+<rect width="420" height="305" rx="9" fill="#f3ead5"/>
+<path d="M0 0H164Q160 52 123 92Q112 120 105 150Q100 175 64 201Q34 190 0 215Z" fill="#cfe4e9"/>
+
+<path d="M179 0Q184 28 176 57Q167 85 225 101Q273 122 305 161Q328 190 360 202L420 236" class="water-line"/>
+<text x="12" y="103" class="water-label"><tspan x="12">Mediterranean</tspan><tspan x="12" dy="17">Sea</tspan></text>
+<text x="261" y="117" class="water-label">Euphrates</text>
+<text x="375" y="25">N ↑</text>
+<g data-point="jerusalem"><circle cx="128" cy="175" r="5" class="city-pin"/><text x="141" y="176">Jerusalem</text><text class="map-person" data-person-at="jerusalem" x="142" y="196" hidden></text></g>
+<g data-point="riblah"><circle cx="167" cy="86" r="5" class="city-pin"/><text x="181" y="76">Riblah</text><text class="map-person" data-person-at="riblah" x="181" y="91" hidden></text></g>
+<g data-point="judah"><ellipse cx="127" cy="221" rx="27" ry="18" class="region-wash"/><text x="159" y="228">Judah</text></g>
+<g data-point="babylon"><circle cx="331" cy="186" r="5" class="city-pin"/><text x="344" y="190">Babylon</text></g>
+<g data-point="exiles"><ellipse cx="348" cy="233" rx="37" ry="19" class="region-wash"/><text x="345" y="260" text-anchor="end">Exiles in Babylonia</text><text class="map-person" data-person-at="exiles" x="345" y="280" text-anchor="end" hidden></text></g>
+</svg>
+<p class="muted map-caption">Approximate locations and directions. Shading marks general areas.</p>
+<div class="local-places" aria-label="Settings within Jerusalem">
+<p data-point="middle" hidden><strong>Middle Gate</strong> · Where the Babylonian officers sit</p>
+<p data-point="garden" hidden><strong>Gate by the king’s garden</strong> · Where Zedekiah leaves the city</p>
+<p data-point="temple" hidden><strong>Yahweh’s house</strong> · Solomon’s Temple</p>
+<p data-point="palace" hidden><strong>King’s house</strong> · The royal palace</p>
+<p data-point="guard" hidden><strong>Court of the guard</strong> · Where Jeremiah is held</p>
+</div>
+<div class="map-key" role="group" aria-label="Name colors on the map">
+<span data-realm="judah">Judah and the exiles</span><span data-realm="babylon">Babylon</span>
+</div>
+<p id="scene-place" class="muted"></p>
+<div class="place-buttons" id="place-buttons" role="group" aria-label="Places for the selected scene"></div>
+<p id="map-note" class="muted" aria-live="polite"></p>
+<details><summary>Scripture and chronology sources</summary>
+<ul>
+<li><a href="https://ebible.org/eng-web/2KI25.htm">2 Kings 25 · The siege and fall</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=Jeremiah+39%3B+Jeremiah+52&amp;version=WEB">Jeremiah 39 and 52 · The fall and its aftermath</a></li>
+<li><a href="https://www.biblegateway.com/passage/?search=Ezekiel+33%3A21-22&amp;version=WEB">Ezekiel 33:21–22 · The fall report</a></li>
+<li><a href="https://www.andrews.edu/library/car/cardigital/Periodicals/AUSS/1996-2/1996-2-12.pdf#page=17">Chronology discussion of 587 and 586 BC</a></li>
+<li><a href="https://search.biblegateway.com/resources/encyclopedia-of-the-bible/Riblah">Riblah on the Orontes</a></li>
+</ul></details>
+</section>
+<aside class="panel context" aria-labelledby="word-title">
+<h2 id="word-title">Reading the dates</h2>
+<dl class="milestones">
+<dt>Fourth month</dt><dd>In Zedekiah’s eleventh year, the wall is breached on the ninth day.</dd>
+<dt>Fifth month</dt><dd>Kings gives the seventh day for Nebuzaradan’s arrival. Jeremiah 52 gives the tenth. Both accounts place the burning in the fifth month.</dd>
+</dl>
+<p><a href="https://www.biblegateway.com/passage/?search=2+Kings+25%3A8-10%3B+Jeremiah+52%3A12-14&amp;version=WEB">Compare the two accounts</a></p>
+<details><summary>From the siege date to the fall report</summary>
+<p>Yahweh tells Ezekiel to record the day the siege begins in Ezekiel 24:1–2. In chapter 33 the news comes from a survivor, and Ezekiel’s mouth is opened, just as Yahweh had said.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=Ezekiel+24%3A1-2%3B+Ezekiel+24%3A25-27%3B+Ezekiel+33%3A21-22&amp;version=WEB">Read the three passages together</a></p>
+</details>
+<details><summary>Lamentations gives voice to the grief</summary>
+<p>Lamentations opens with the image of a once-crowded city sitting alone like a widow. Chapter 4 remembers the hunger inside Jerusalem during the siege.</p>
+<p><a href="https://www.biblegateway.com/passage/?search=Lamentations+1%3A1-6%3B+Lamentations+4%3A1-10&amp;version=WEB">Read Lamentations 1:1–6 and 4:1–10</a></p>
+</details>
+</aside>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Reading series">
+<a href="index.html">All kings and prophets chapters</a>
+<a rel="prev" href="Considering_Christ_Zedekiahs_Revolt_and_the_Siege_of_Jerusalem.html">Previous chapter · Zedekiah’s Revolt and the Siege of Jerusalem</a>
+<a rel="next" href="Considering_Christ_Gedaliah_at_Mizpah_and_the_People_Left_in_Judah.html">Next chapter · Gedaliah at Mizpah and the People Left in Judah</a>
+<a href="https://www.biblegateway.com/passage/?search=2+Kings+25%3A22-26%3B+Jeremiah+40-43&amp;version=WEB">Next reading · Gedaliah and the people left in Judah</a>
+</nav>
+</main>
+<script>
+const scenes = [
+  {
+    "id": "the-wall-is-breached",
+    "date": "Zedekiah’s eleventh year · fourth month, ninth day",
+    "passage": "2 Kings 25:2–4",
+    "title": "Famine in Jerusalem and a breach in the wall",
+    "text": "Jerusalem has run out of bread. On the ninth day of the fourth month the famine is severe, and the wall is breached. Jeremiah records that Babylonian officers enter and sit at the Middle Gate.",
+    "places": [
+      "jerusalem",
+      "middle"
+    ],
+    "people": {
+      "jerusalem": "Zedekiah"
+    },
+    "note": "The Middle Gate is named in Jeremiah. The map gives the location of the city.",
+    "comparison": "Jeremiah 39:1–3",
+    "regional": false
+  },
+  {
+    "id": "zedekiah-captured",
+    "date": "After the breach",
+    "passage": "Jeremiah 39:4–5",
+    "title": "Zedekiah flees toward the Jordan Valley",
+    "text": "Zedekiah and his troops leave Jerusalem at night by the gate between two walls near the king’s garden. They head toward the Arabah. The Babylonian army catches Zedekiah in the plains of Jericho, and his troops scatter.",
+    "places": [
+      "jerusalem",
+      "garden",
+      "jericho"
+    ],
+    "people": {
+      "jericho": "Zedekiah"
+    },
+    "note": "The plains of Jericho are northeast of Jerusalem in the Jordan Valley. The text names the direction of escape and the area of capture.",
+    "comparison": "2 Kings 25:4–5",
+    "regional": false
+  },
+  {
+    "id": "zedekiah-taken-to-riblah",
+    "date": "After Zedekiah’s capture",
+    "passage": "Jeremiah 52:9–11",
+    "title": "Nebuchadnezzar judges Zedekiah at Riblah",
+    "text": "The Babylonians take Zedekiah north to Riblah, where Nebuchadnezzar passes judgment on him. Zedekiah sees his sons killed and is then blinded. He is bound and taken to Babylon, where Jeremiah 52 says he remains in prison until his death.",
+    "places": [
+      "jerusalem",
+      "riblah",
+      "babylon"
+    ],
+    "people": {
+      "riblah": "Zedekiah, Nebuchadnezzar"
+    },
+    "note": "Riblah in the land of Hamath is far north of Judah. Babylon is farther east. The exact route between the places is open.",
+    "comparison": "2 Kings 25:6–7",
+    "regional": true
+  },
+  {
+    "id": "temple-and-city-burned",
+    "date": "Fifth month · Nebuchadnezzar’s nineteenth year",
+    "passage": "2 Kings 25:8–10",
+    "title": "The Temple and palace are burned",
+    "text": "Nebuzaradan, a commander in Babylon’s service, comes to Jerusalem. He burns Yahweh’s house, the king’s house, and the houses of Jerusalem. The Babylonian troops tear down the city walls.",
+    "places": [
+      "jerusalem",
+      "temple",
+      "palace"
+    ],
+    "people": {
+      "jerusalem": "Nebuzaradan"
+    },
+    "note": "The Temple and palace are distinct sites in Jerusalem. See the date note for the two accounts of Nebuzaradan’s arrival.",
+    "comparison": "Jeremiah 52:12–14",
+    "regional": false
+  },
+  {
+    "id": "vessels-carried-away",
+    "date": "After the city falls",
+    "passage": "2 Kings 25:13–17",
+    "title": "The remaining Temple articles are taken",
+    "text": "The Babylonians break up the bronze pillars, stands, and great basin called the Sea. They carry the bronze and other Temple articles to Babylon. This brings us back to Jeremiah’s warning about the vessels still in Jerusalem after the exile of 597 BC.",
+    "places": [
+      "jerusalem",
+      "temple",
+      "babylon"
+    ],
+    "people": {},
+    "note": "Jerusalem is where the vessels were kept. Babylon is the destination of the metal and other articles.",
+    "comparison": "Jeremiah 27:19–22",
+    "regional": true
+  },
+  {
+    "id": "captives-and-those-left",
+    "date": "After the city falls",
+    "passage": "Jeremiah 39:8–10",
+    "title": "Many are taken away. Some remain to work the land.",
+    "text": "Nebuzaradan takes many of the people who remain in the city and those who had gone over to Babylon. Some of the poorest people stay in Judah and receive vineyards and fields. Kings also records that several leaders are taken to Riblah and put to death.",
+    "places": [
+      "jerusalem",
+      "judah",
+      "riblah",
+      "babylon"
+    ],
+    "people": {},
+    "note": "The passages describe people taken to Babylon, prisoners brought to Riblah, and people left to work the land in Judah.",
+    "comparison": "2 Kings 25:11–12",
+    "regional": true
+  },
+  {
+    "id": "jeremiah-released",
+    "date": "In the aftermath of the fall",
+    "passage": "Jeremiah 39:11–18",
+    "title": "Jeremiah is released from the court of the guard",
+    "text": "On Nebuchadnezzar’s orders, Babylonian officers take Jeremiah out of the court of the guard and entrust him to Gedaliah. The chapter also records the promise Yahweh gave Ebed-melech before the fall. He would escape with his life because he had trusted Yahweh.",
+    "places": [
+      "jerusalem",
+      "guard"
+    ],
+    "people": {
+      "jerusalem": "Jeremiah"
+    },
+    "note": "The court of the guard is within Jerusalem. Jeremiah 40 continues with Jeremiah and Gedaliah after the fall.",
+    "comparison": "",
+    "regional": false
+  },
+  {
+    "id": "word-reaches-ezekiel",
+    "date": "Twelfth year of the exile · tenth month, fifth day",
+    "passage": "Ezekiel 33:21–22",
+    "title": "A survivor brings Ezekiel news of the fall",
+    "text": "A man who escaped from Jerusalem tells Ezekiel that the city has been struck down. By the time the survivor arrives that morning, Yahweh has opened Ezekiel’s mouth, as he had promised. Ezekiel dates the report by the years of the exile.",
+    "places": [
+      "jerusalem",
+      "exiles"
+    ],
+    "people": {
+      "exiles": "Ezekiel"
+    },
+    "note": "The news reaches Ezekiel in Babylonia. The route and precise meeting place are open.",
+    "comparison": "Ezekiel 24:25–27",
+    "regional": true
+  }
+];
+const placeInfo = {
+  "jerusalem": [
+    "Jerusalem",
+    "The capital of Judah. Babylon breaches its wall and burns the Temple and palace."
+  ],
+  "middle": [
+    "Middle Gate",
+    "Babylonian officers take their seats here after the breach, according to Jeremiah 39:3."
+  ],
+  "garden": [
+    "Gate by the king’s garden",
+    "Zedekiah leaves at night through a gate between two walls by the king’s garden."
+  ],
+  "jericho": [
+    "Plains of Jericho",
+    "The Babylonian army overtakes Zedekiah here in the Jordan Valley. The shading marks the area."
+  ],
+  "riblah": [
+    "Riblah",
+    "A town far north of Jerusalem on the Orontes, in the land of Hamath. Zedekiah is brought before Nebuchadnezzar here."
+  ],
+  "temple": [
+    "Yahweh’s house",
+    "Solomon’s Temple is burned. Babylon takes the remaining articles and bronze."
+  ],
+  "palace": [
+    "King’s house",
+    "Nebuzaradan also burns the royal palace and other houses in Jerusalem."
+  ],
+  "babylon": [
+    "Babylon",
+    "Zedekiah and many captives are taken here. Babylon also receives what is carried away from the Temple."
+  ],
+  "judah": [
+    "Judah’s fields and vineyards",
+    "Some of Judah’s poorest people remain in the land to work fields and vineyards."
+  ],
+  "guard": [
+    "Court of the guard",
+    "Jeremiah is held here during the siege, then taken out and entrusted to Gedaliah."
+  ],
+  "exiles": [
+    "Exiles in Babylonia",
+    "Ezekiel hears the report among the exiles. The shading marks the general area."
+  ]
+};
+const get = id => document.getElementById(id);
+const mapPoints = [...document.querySelectorAll('[data-point]')];
+const mapPeople = [...document.querySelectorAll('[data-person-at]')];
+const realmByName = {
+  Zedekiah: 'judah', Jeremiah: 'judah', Ezekiel: 'judah',
+  Nebuchadnezzar: 'babylon', Nebuzaradan: 'babylon'
+};
+
+function renderGeography(scene) {
+  get('local-map').toggleAttribute('hidden', scene.regional);
+  get('regional-map').toggleAttribute('hidden', !scene.regional);
+  const buttons = get('place-buttons');
+  buttons.replaceChildren();
+  get('scene-place').textContent = scene.note;
+  get('map-note').textContent = 'Select a place for its connection to the passage.';
+  for (const point of mapPoints) {
+    const inScene = scene.places.includes(point.dataset.point);
+    if (point.closest('.local-places')) point.toggleAttribute('hidden', !inScene);
+    point.classList.toggle('scene-place', inScene);
+    point.classList.remove('selected-place');
+  }
+  for (const label of mapPeople) {
+    const names = scene.people[label.dataset.personAt]?.split(', ') || [];
+    label.replaceChildren();
+    for (const [index, name] of names.entries()) {
+      const span = document.createElementNS(label.namespaceURI, 'tspan');
+      span.dataset.realm = realmByName[name];
+      span.setAttribute('x', label.getAttribute('x'));
+      if (index) span.setAttribute('dy', '16');
+      span.textContent = name;
+      label.append(span);
+    }
+    label.toggleAttribute('hidden', names.length === 0);
+  }
+
+  for (const place of scene.places) {
+    const [name, note] = placeInfo[place];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.place = place;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const other of buttons.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const point of mapPoints) {
+        point.classList.toggle('selected-place', point.dataset.point === place && !point.closest('svg[hidden]'));
+      }
+      get('map-note').textContent = note;
+    });
+    buttons.append(button);
+  }
+}
+const select = get('scene-select');
+const previous = get('previous');
+const next = get('next');
+const storageKey = 'considering-christ-the-fall-of-jerusalem-scene';
+const bibleUrl = passage => 'https://www.biblegateway.com/passage/?version=WEB&search=' +
+  encodeURIComponent(passage.replaceAll('–', '-'));
+let sceneIndex = 0;
+
+function savedScene() {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+function render(index) {
+  sceneIndex = index;
+  const scene = scenes[index];
+  const passage = scene.passage;
+  select.value = scene.id;
+  previous.disabled = index === 0;
+  next.disabled = index === scenes.length - 1;
+  get('progress').textContent = 'Scene ' + (index + 1) + ' of ' + scenes.length;
+  get('scene-date').textContent = scene.date;
+  get('passage').textContent = passage;
+  get('scene-title').textContent = scene.title;
+  get('scene-text').textContent = scene.text;
+  get('read').textContent = 'Read ' + passage + ' (WEB)';
+  get('read').href = bibleUrl(passage);
+  get('cross-reference').hidden = !scene.comparison;
+  if (scene.comparison) {
+    get('cross-link').textContent = 'Related reading · ' + scene.comparison;
+    get('cross-link').href = bibleUrl(scene.comparison);
+  }
+  renderGeography(scene);
+  try {
+    localStorage.setItem(storageKey, scene.id);
+  } catch {
+    // The address still identifies the scene when browser storage is unavailable.
+  }
+}
+
+function syncScene() {
+  const id = location.hash ? location.hash.slice(1) : savedScene();
+  const index = scenes.findIndex(scene => scene.id === id);
+  render(index < 0 ? 0 : index);
+  if (location.hash !== '#' + scenes[sceneIndex].id) {
+    history.replaceState(null, '', '#' + scenes[sceneIndex].id);
+  }
+}
+
+function showScene(index) {
+  location.hash = scenes[index].id;
+  render(index);
+}
+
+for (const scene of scenes) {
+  select.add(new Option(scene.title, scene.id));
+}
+select.addEventListener('change', () => showScene(select.selectedIndex));
+previous.addEventListener('click', () => showScene(sceneIndex - 1));
+next.addEventListener('click', () => showScene(sceneIndex + 1));
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#' + scenes[sceneIndex].id) syncScene();
+});
+syncScene();
+</script>
+</body>
+</html>
